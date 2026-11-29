@@ -1,0 +1,104 @@
+import type { Feeling, StationId } from "./session";
+
+/**
+ * approved    = sudah divalidasi penyusun bahan ajar.
+ * draft       = disusun dari bahan ajar/umum, menunggu validasi guru.
+ * placeholder = isian sementara yang wajib diganti.
+ */
+export type ContentStatus = "approved" | "draft" | "placeholder";
+
+export interface FeedbackContent {
+  correct: string;
+  incorrect: string;
+  hint?: string;
+}
+
+export interface ChoiceOption {
+  id: string;
+  label: string;
+}
+
+export interface ChoiceQuestion {
+  id: string;
+  prompt: string;
+  /** Teks/huruf besar yang ditampilkan sebagai fokus soal (opsional). */
+  display?: string;
+  options: ChoiceOption[];
+  correctOptionId: string;
+  audioSrc?: string;
+  feedback: FeedbackContent;
+  contentStatus: ContentStatus;
+}
+
+export interface ActivityDefinition {
+  id: string;
+  title: string;
+  /** Instruksi singkat yang ditampilkan saat aktivitas belum selesai. */
+  todoHint: string;
+}
+
+export interface StationDefinition {
+  id: StationId;
+  number: 1 | 2 | 3 | 4;
+  title: string;
+  shortTitle: string;
+  path: string;
+  goal: string;
+  intro: string;
+  theme: "coral" | "forest" | "sky" | "lavender";
+  requiredActivities: ActivityDefinition[];
+}
+
+export type LetterGroup = "vowel" | "similar" | "digraph";
+
+export interface LetterItem {
+  id: string;
+  character: string;
+  group: LetterGroup;
+  audioSrc?: string;
+  description?: string;
+  contentStatus: ContentStatus;
+}
+
+export interface SyllableQuestion {
+  id: string;
+  word: string;
+  imageSrc?: string;
+  imageLabel: string;
+  meaningHint: string;
+  availableSyllables: string[];
+  correctSyllables: string[];
+  audioSrc?: string;
+  syllableAudio: Record<string, string | undefined>;
+  feedback: FeedbackContent;
+  contentStatus: ContentStatus;
+}
+
+export interface VocabularyItem {
+  word: string;
+  meaning: string;
+  imageSrc?: string;
+  contentStatus: ContentStatus;
+}
+
+export interface StoryContent {
+  id: string;
+  title: string;
+  theme: "family" | "health" | "environment";
+  sentences: string[];
+  imageSrc?: string;
+  imageLabel: string;
+  audioSrc?: string;
+  vocabulary: VocabularyItem[];
+  discussionPrompts: string[];
+  questions: ChoiceQuestion[];
+  contentStatus: ContentStatus;
+}
+
+export interface FeelingOption {
+  id: Exclude<Feeling, null>;
+  label: string;
+  emoji: string;
+  message: string;
+  audioSrc?: string;
+}

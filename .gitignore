@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.vite
+.playwright-mcp
+
+# PDF bahan ajar tidak dipublikasikan ke repository publik
+docs/source/
