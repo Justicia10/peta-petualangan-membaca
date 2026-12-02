@@ -19,6 +19,7 @@ const statusText: Record<StationStatus, string> = {
 
 interface MapLocationProps {
   station: StationDefinition;
+  index?: number;
   status: StationStatus;
   recommended: boolean;
   x: number;
@@ -26,15 +27,16 @@ interface MapLocationProps {
 }
 
 /** Lokasi pos di peta. Semua pos dapat dibuka; status ditunjukkan dengan ikon + teks. */
-export function MapLocation({ station, status, recommended, x, y }: MapLocationProps) {
+export function MapLocation({ station, status, recommended, x, y, index = 0 }: MapLocationProps) {
   const StatusIcon = status === "completed" ? CheckCircle2 : status === "in-progress" ? Footprints : CircleDashed;
   return (
     <Link
       to={station.path}
-      style={{ left: `${x}%`, top: `${y}%` }}
+      style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${120 + index * 110}ms` }}
       aria-label={`Pos ${station.number}: ${station.title}. ${statusText[status]}${recommended ? ". Disarankan berikutnya" : ""}`}
       className={cn(
         "group absolute flex w-[190px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 rounded-card text-center",
+        "animate-fade-in",
       )}
     >
       {recommended && (

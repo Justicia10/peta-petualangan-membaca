@@ -61,7 +61,7 @@ export function Stage({ children, className, backdrop }: { children: ReactNode; 
       <div className="adventure-bg relative min-h-screen">
         {backdrop && <div className="absolute inset-0 overflow-hidden">{backdrop}</div>}
         <div id="stage-root" className={cn("relative flex min-h-screen flex-col", className)}>
-          {children}
+          <div className="flex min-h-screen flex-col animate-page-in">{children}</div>
         </div>
       </div>
     );
@@ -83,7 +83,8 @@ export function Stage({ children, className, backdrop }: { children: ReactNode; 
         }}
         className={cn("absolute flex flex-col overflow-hidden", className)}
       >
-        {children}
+        {/* Transisi lembut setiap kali berpindah halaman. */}
+        <div className="flex h-full flex-col animate-page-in">{children}</div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ export type ButtonSize = "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-button font-extrabold select-none " +
-  "transition-[transform,box-shadow,filter] duration-150 ease-out hover:-translate-y-0.5 hover:brightness-105 " +
+  "transition-[transform,translate,scale,box-shadow,filter] duration-150 ease-out hover:-translate-y-0.5 hover:brightness-105 " +
   "active:translate-y-[3px] active:shadow-none disabled:opacity-55 disabled:hover:translate-y-0 disabled:active:translate-y-0 " +
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-info";
 

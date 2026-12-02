@@ -62,7 +62,7 @@ export function SyllableBuilder({ question, isLast, onSolved, onWrong, onNext }:
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 animate-tab-in">
       <div className="flex flex-wrap items-center gap-4">
         <ImageOrPlaceholder src={question.imageSrc} label={question.imageLabel} className="size-28 shrink-0 border-4 border-leaf" />
         <div className="min-w-0 flex-1">

@@ -84,6 +84,7 @@ export function Station4Page() {
           })}
         </div>
 
+        <div key={step} className="flex min-h-0 flex-1 flex-col gap-3 animate-tab-in">
         {step === 1 && (
           <>
             <RetellBoard
@@ -127,7 +128,7 @@ export function Station4Page() {
                 ))}
               </ol>
             </div>
-            <div className="flex flex-1 flex-col justify-center gap-4 rounded-[22px] bg-cream p-5">
+            <div key={question.id} className="flex flex-1 flex-col justify-center gap-4 rounded-[22px] bg-cream p-5 animate-tab-in">
               <p id={`eval-${question.id}`} className="text-[26px] font-extrabold leading-snug">
                 {questionIndex + 1}. {question.prompt}
               </p>
@@ -202,6 +203,7 @@ export function Station4Page() {
             </div>
           </section>
         )}
+        </div>
       </div>
 
       <RemedialDialog

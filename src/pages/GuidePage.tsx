@@ -52,10 +52,11 @@ export function GuidePage() {
         </div>
 
         <section
+          key={tab}
           role="tabpanel"
           id={`panel-${tab}`}
           aria-labelledby={`tab-${tab}`}
-          className="min-h-0 flex-1 overflow-y-auto rounded-[28px] bg-surface p-4 shadow-popup"
+          className="min-h-0 flex-1 overflow-y-auto rounded-[28px] bg-surface p-4 shadow-popup animate-tab-in"
         >
           {tab === "howTo" ? (
             <ul className="grid gap-3 sm:grid-cols-2">

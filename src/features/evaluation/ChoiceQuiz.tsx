@@ -99,7 +99,7 @@ export function ChoiceQuiz({
         label={`Soal ${index + 1} dari ${questions.length}`}
         tone={tone}
       />
-      <div>
+      <div key={question.id} className="animate-tab-in">
         <p className="text-[16px] font-bold text-muted">
           Soal {index + 1} dari {questions.length}
         </p>

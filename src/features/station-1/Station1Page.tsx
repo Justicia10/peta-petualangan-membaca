@@ -78,7 +78,8 @@ export function Station1Page() {
           className="flex flex-col items-center justify-center gap-3 rounded-[26px] bg-linear-to-b from-sun to-orange p-5 text-center shadow-card"
         >
           <p
-            className="flex size-40 items-center justify-center rounded-full bg-surface text-[110px] font-black leading-none shadow-card"
+            key={selected.id}
+            className="flex size-40 items-center justify-center rounded-full bg-surface text-[110px] font-black leading-none shadow-card animate-bounce-in"
             aria-label={`Huruf ${selected.character}`}
           >
             {selected.character}

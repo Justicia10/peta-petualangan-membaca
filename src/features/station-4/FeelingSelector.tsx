@@ -32,7 +32,7 @@ export function FeelingSelector({ value, onChange, legend }: FeelingSelectorProp
                 onChange={() => onChange(feeling.id)}
                 className="sr-only"
               />
-              <span className="text-[44px] leading-none" aria-hidden="true">
+              <span className={cn("text-[44px] leading-none", selected && "animate-wiggle")} aria-hidden="true">
                 {feeling.emoji}
               </span>
               <span className="text-[18px] font-extrabold leading-tight">{feeling.label}</span>
