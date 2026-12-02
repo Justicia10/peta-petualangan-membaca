@@ -166,19 +166,21 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
 
 describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
   const answerQuiz = async (user: ReturnType<typeof renderApp>["user"], wrong: string[] = []) => {
-    for (const question of EVALUATION_QUIZ) {
+    for (const [index, question] of EVALUATION_QUIZ.entries()) {
       const group = screen.getByRole("group", { name: new RegExp(question.prompt.replace(/[?.]/g, "\\$&")) });
       const option = wrong.includes(question.id)
         ? question.options.find((o) => o.id !== question.correctOptionId)!
         : question.options.find((o) => o.id === question.correctOptionId)!;
       await user.click(within(group).getByRole("button", { name: option.label }));
+      const isLast = index === EVALUATION_QUIZ.length - 1;
+      await user.click(screen.getByRole("button", { name: isLast ? "Lanjut ke Perasaan" : "Soal Berikutnya" }));
     }
   };
 
   it("Kirim Cerita: urutan salah → coba lagi; urutan tepat → kuis terbuka", async () => {
     seedSession();
     const { user } = renderApp("/pos/puncak-tantangan");
-    expect(screen.getByText(/Kuis terbuka setelah cerita kalian tepat/)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Misi 2/ })).toBeDisabled();
     for (const text of ["Ibu menyapu", "Dina bangun", "Dina membantu", "Dina mencuci"]) {
       await user.click(screen.getByRole("button", { name: new RegExp(text) }));
     }
@@ -190,14 +192,15 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     }
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
     expect(screen.getByText(/Cerita kalian sudah tepat!/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Lanjut ke Kuis Evaluasi" }));
     expect(screen.getByRole("group", { name: /Mana huruf d/ })).toBeInTheDocument();
   });
 
   it("TC-012/L-09: skor < 70 membuka pop-up remedial dengan Ulang Kuis", async () => {
     seedSession({ retellDone: true });
     const { user } = renderApp("/pos/puncak-tantangan");
-    expect(screen.getByRole("button", { name: /Lihat Skor/ })).toBeDisabled();
     await answerQuiz(user, ["e1", "e2"]);
+    expect(screen.getByRole("button", { name: /Lihat Skor/ })).toBeDisabled();
     await user.click(screen.getByRole("radio", { name: /Mulai Bisa/ }));
     expect(screen.getByText(/Sedikit latihan lagi/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Lihat Skor/ }));
@@ -216,7 +219,7 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     expect(screen.getByText("Petualang Membaca Hebat")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Sertifikat Penghargaan" })).toHaveTextContent("Regu Pelangi");
     expect(screen.getByText(/SKOR KAMU:/)).toHaveTextContent("80");
-    expect(screen.getByRole("button", { name: /Unduh \/ Cetak Sertifikat/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Cetak Sertifikat/ })).toBeInTheDocument();
     const stored = readStored();
     expect(stored.progress?.evaluation.score).toBe(80);
     expect(stored.reflection?.feeling).toBe("happy");

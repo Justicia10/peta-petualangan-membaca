@@ -26,40 +26,39 @@ export function MapPage() {
   const passed = isPassingScore(progress?.evaluation.score ?? null);
 
   return (
-    <AdventureLayout showMapButton={false} className="py-4">
-      <div className="mb-3 grid items-end gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="min-w-0">
-          <h1 className="text-h1 font-black text-night">
+    <AdventureLayout showMapButton={false}>
+      <div className="grid min-h-0 flex-1 grid-cols-[340px_minmax(0,1fr)] gap-4">
+        <aside className="flex min-h-0 flex-col gap-3">
+          <h1 className="truncate text-[28px] font-black leading-tight text-night">
             Halo, <span className="text-orange-dark">{session?.groupName}</span>! 👋
           </h1>
-          <GuideBubble line="peta" autoPlay size="md" className="-mt-2 max-w-[760px]" />
-        </div>
-        <div className="mb-4 flex flex-col items-stretch gap-2">
+          <GuideBubble line="peta" autoPlay layout="stack" />
           <ProgressIndicator value={countCompletedStations(progress)} max={STATION_ORDER.length} label="Jumlah pos selesai" />
-          <div className="flex flex-wrap gap-2">
-            <ButtonLink to={ROUTES.guide} variant="grape" icon={<BookOpenCheck size={20} aria-hidden="true" />}>
-              Panduan & CP/ITP
-            </ButtonLink>
-            <Button variant="ghost" onClick={() => setSessionOpen(true)} icon={<Settings2 size={20} aria-hidden="true" />}>
-              Sesi
-            </Button>
-          </div>
-          {passed ? (
-            <ButtonLink to={ROUTES.certificate} size="lg" variant="honey" icon={<Award size={22} aria-hidden="true" />}>
-              Lihat Sertifikat
-            </ButtonLink>
-          ) : (
-            recommended && (
-              <ButtonLink to={recommended.path} size="lg" variant="mission" icon={<ArrowRight size={22} aria-hidden="true" />}>
-                Mulai Petualangan {recommended.number}
+          <div className="mt-auto flex flex-col gap-2">
+            {passed ? (
+              <ButtonLink to={ROUTES.certificate} size="lg" variant="honey" icon={<Award size={22} aria-hidden="true" />}>
+                Lihat Sertifikat
               </ButtonLink>
-            )
-          )}
+            ) : (
+              recommended && (
+                <ButtonLink to={recommended.path} size="lg" variant="mission" icon={<ArrowRight size={22} aria-hidden="true" />}>
+                  Mulai Petualangan {recommended.number}
+                </ButtonLink>
+              )
+            )}
+            <div className="grid grid-cols-[1fr_auto] gap-2">
+              <ButtonLink to={ROUTES.guide} variant="grape" className="whitespace-nowrap px-3 text-[16px]" icon={<BookOpenCheck size={20} aria-hidden="true" />}>
+                Panduan & CP/ITP
+              </ButtonLink>
+              <Button variant="secondary" onClick={() => setSessionOpen(true)} icon={<Settings2 size={20} aria-hidden="true" />}>
+                Sesi
+              </Button>
+            </div>
+          </div>
+        </aside>
+        <div className="flex min-h-0 items-center">
+          <AdventureMap progress={progress} recommended={passed ? null : recommendedId} />
         </div>
-      </div>
-
-      <div className="mx-auto max-w-[1040px]">
-        <AdventureMap progress={progress} recommended={passed ? null : recommendedId} />
       </div>
 
       <Modal open={sessionOpen} title="Sesi Petualangan" onClose={() => setSessionOpen(false)}>

@@ -52,20 +52,30 @@ export function RetellBoard({ done, text, onTextChange, onCorrect, onWrong }: Re
   };
 
   return (
-    <section aria-labelledby="judul-cerita-ulang" className="flex flex-col gap-3 rounded-[28px] border-4 border-grape/40 bg-surface p-5 shadow-card">
+    <section aria-labelledby="judul-cerita-ulang" className="flex flex-col gap-2.5 rounded-[26px] border-4 border-grape/40 bg-surface p-4 shadow-card">
       <h2 id="judul-cerita-ulang" className="flex items-center gap-2 text-h3 font-black text-grape-dark">
         <span className="rounded-full bg-grape-dark px-3 py-0.5 text-[16px] text-white">Misi 1</span> Menceritakan Kembali
       </h2>
       {locked ? (
         <p className="flex items-center gap-2 text-[19px] font-bold text-success-dark">
-          <CheckCircle2 size={24} aria-hidden="true" /> Cerita kalian sudah tepat! Lanjut ke Kuis Evaluasi di bawah.
+          <CheckCircle2 size={24} aria-hidden="true" /> Cerita kalian sudah tepat! Ayo lanjut ke Kuis Evaluasi.
         </p>
       ) : (
         <>
-          <p className="text-[18px]">
-            Ceritakan kembali isi cerita <strong>“Rumah Sehat Dina”</strong> bersama kelompok. Sambil bercerita, klik kartu
-            sesuai urutan kejadiannya.
-          </p>
+          {result === "incorrect" ? (
+            <FeedbackPanel kind="incorrect" message={guideLine("ceritaSalah").text} className="py-2.5">
+              <Button variant="honey" onClick={reset} icon={<RotateCcw size={20} aria-hidden="true" />}>
+                Coba Lagi
+              </Button>
+            </FeedbackPanel>
+          ) : (
+            <p className="text-[17px]">
+              Ceritakan kembali isi cerita <strong>“Rumah Sehat Dina”</strong> bersama kelompok. Sambil bercerita, klik kartu
+              sesuai urutan kejadiannya.
+            </p>
+          )}
+          {result !== "incorrect" && (
+          <>
           <div className="grid gap-2 sm:grid-cols-2">
             {cards.map((event, index) => {
               const position = order.indexOf(event.id);
@@ -79,7 +89,7 @@ export function RetellBoard({ done, text, onTextChange, onCorrect, onWrong }: Re
                     setResult("idle");
                   }}
                   className={cn(
-                    "flex min-h-14 items-center gap-3 rounded-[18px] border-b-[5px] border-black/15 px-4 py-2 text-left text-[19px] font-bold shadow-card transition-transform hover:-translate-y-0.5",
+                    "flex min-h-14 items-center gap-3 rounded-[18px] border-b-[5px] border-black/15 px-3 py-2 text-left text-[18px] font-bold shadow-card transition-transform hover:-translate-y-0.5",
                     CARD_COLORS[index],
                     position !== -1 && "opacity-45 hover:translate-y-0",
                   )}
@@ -92,21 +102,12 @@ export function RetellBoard({ done, text, onTextChange, onCorrect, onWrong }: Re
               );
             })}
           </div>
-          {order.length > 0 && (
-            <ol aria-label="Urutan cerita kalian" className="flex flex-col gap-1 rounded-[18px] bg-lilac/70 p-3 text-[18px] font-bold">
-              {order.map((id, index) => (
-                <li key={id}>
-                  {index + 1}. {RETELL_EVENTS.find((event) => event.id === id)?.text}
-                </li>
-              ))}
-            </ol>
-          )}
-          <label htmlFor="tulis-cerita" className="text-[17px] font-extrabold">
+          <label htmlFor="tulis-cerita" className="text-[16px] font-extrabold">
             Tulis ceritamu dengan bahasa sendiri (boleh dikosongkan):
           </label>
           <textarea
             id="tulis-cerita"
-            rows={2}
+            rows={1}
             maxLength={300}
             value={text}
             onChange={(event) => onTextChange(event.target.value)}
@@ -124,16 +125,11 @@ export function RetellBoard({ done, text, onTextChange, onCorrect, onWrong }: Re
               Kirim Cerita
             </Button>
           </div>
+          </>
+          )}
         </>
       )}
       {result === "correct" && !done && <FeedbackPanel kind="correct" message={guideLine("ceritaBenar").text} />}
-      {result === "incorrect" && (
-        <FeedbackPanel kind="incorrect" message={guideLine("ceritaSalah").text}>
-          <Button variant="honey" onClick={reset} icon={<RotateCcw size={20} aria-hidden="true" />}>
-            Coba Lagi
-          </Button>
-        </FeedbackPanel>
-      )}
     </section>
   );
 }

@@ -216,6 +216,9 @@
   body * {
     visibility: hidden;
   }
+  #stage-root {
+    transform: none !important;
+  }
   .print-area,
   .print-area * {
     visibility: visible;

@@ -30,7 +30,7 @@ export function LetterCard({ item, selected, colorIndex, onSelect, size = "lg" }
       aria-label={`Kartu huruf ${item.character}`}
       className={cn(
         "relative flex flex-col items-center justify-center rounded-[22px] border-b-[6px] font-black text-text shadow-card transition-transform duration-150 hover:-translate-y-1 active:translate-y-0.5",
-        size === "lg" ? "h-[100px] min-w-[92px] px-3 text-[58px]" : "h-[70px] min-w-[64px] px-2 text-[38px]",
+        size === "lg" ? "h-[92px] min-w-[86px] px-3 text-[54px]" : "h-[64px] min-w-[60px] px-2 text-[36px]",
         CARD_COLORS[colorIndex % CARD_COLORS.length],
         selected && "-translate-y-1 ring-[5px] ring-night ring-offset-2",
       )}

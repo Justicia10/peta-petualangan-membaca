@@ -40,6 +40,7 @@ src/
 | Pengaturan suara efek tidak disimpan | Preferensi perangkat sederhana; kembali “Nyala” setelah muat ulang. |
 | Font Nunito dari paket npm | Dibundel lokal, tanpa permintaan jaringan saat runtime. |
 | Palet ceria (Desember 2026) | Atas permintaan pemilik, token warna di `src/styles/index.css` diganti warna cerah (sun, orange, leaf, ocean, grape, berry) dengan tombol bergaya "permen", latar langit + awan, judul kuning bergaris tepi. Teks putih hanya di atas warna gelap agar kontras tetap memadai. |
+| Panggung satu layar (`Stage`) | Setiap layar dirancang pada kanvas 1280×680 lalu diskalakan agar pas di layar mana pun (laptop 1366×768 sampai monitor 1920×1080) tanpa gulir, seperti slide. Pop-up dirender di dalam panggung. Di bawah lebar 820 px (ponsel) layout mengalir biasa. Pos 4 dibagi tiga langkah (Cerita Ulang → Kuis satu soal per layar → Perasaan & Skor) agar muat. |
 | Satu sumber naskah pemandu | `src/data/narration.json` dipakai komponen `GuideBubble` dan script audio, sehingga teks layar = isi suara. |
 | Skor & sertifikat | `calculateScore` (0–100) dan `PASS_SCORE = 70` dari storyboard; sertifikat dicetak lewat `window.print()` dengan CSS cetak khusus. |
 

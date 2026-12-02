@@ -22,8 +22,14 @@ export function GuidePage() {
   const [tab, setTab] = useState<Tab>("howTo");
   return (
     <AdventureLayout>
-      <div className="mx-auto flex max-w-[1000px] flex-col gap-4">
-        <GuideBubble line="panduan" autoPlay />
+      <div className="grid min-h-0 flex-1 grid-cols-[270px_minmax(0,1fr)] gap-4">
+        <aside className="flex flex-col gap-3">
+          <GuideBubble line="panduan" autoPlay layout="stack" />
+          <ButtonLink to={ROUTES.map} size="lg" className="mt-auto" icon={<BookOpenText size={22} aria-hidden="true" />}>
+            Kembali ke Peta
+          </ButtonLink>
+        </aside>
+        <div className="flex min-h-0 flex-col gap-3">
         <div role="tablist" aria-label="Panduan" className="grid grid-cols-2 gap-3">
           {(Object.keys(GUIDE_TABS) as Tab[]).map((key) => (
             <button
@@ -34,7 +40,7 @@ export function GuidePage() {
               aria-controls={`panel-${key}`}
               onClick={() => setTab(key)}
               className={cn(
-                "min-h-14 rounded-[20px] border-4 px-4 text-[19px] font-black transition-transform",
+                "min-h-12 rounded-[20px] border-4 px-4 text-[18px] font-black transition-transform",
                 tab === key
                   ? "border-surface bg-grape-dark text-white shadow-[0_5px_0_#45289c]"
                   : "border-grape/30 bg-surface text-grape-dark hover:-translate-y-0.5",
@@ -49,7 +55,7 @@ export function GuidePage() {
           role="tabpanel"
           id={`panel-${tab}`}
           aria-labelledby={`tab-${tab}`}
-          className="rounded-[28px] bg-surface p-6 shadow-popup"
+          className="min-h-0 flex-1 overflow-y-auto rounded-[28px] bg-surface p-4 shadow-popup"
         >
           {tab === "howTo" ? (
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -69,17 +75,17 @@ export function GuidePage() {
               })}
             </ul>
           ) : (
-            <div className="flex flex-col gap-4 text-[17px]">
-              <section className="rounded-card bg-skylight p-4">
-                <h2 className="text-[20px] font-extrabold text-ocean-dark">Capaian Pembelajaran (Membaca & Memirsa)</h2>
+            <div className="flex flex-col gap-2 text-[14.5px] leading-[1.38]">
+              <section className="rounded-card bg-skylight px-4 py-2.5">
+                <h2 className="text-[17px] font-extrabold text-ocean-dark">Capaian Pembelajaran (Membaca & Memirsa)</h2>
                 <p>{LEARNING_GOALS.cp}</p>
               </section>
-              <section className="rounded-card bg-mist p-4">
-                <h2 className="text-[20px] font-extrabold text-leaf-dark">Tujuan Pembelajaran</h2>
+              <section className="rounded-card bg-mist px-4 py-2.5">
+                <h2 className="text-[17px] font-extrabold text-leaf-dark">Tujuan Pembelajaran</h2>
                 <p>{LEARNING_GOALS.tp}</p>
               </section>
-              <section className="rounded-card bg-lilac p-4">
-                <h2 className="mb-1 text-[20px] font-extrabold text-grape-dark">Indikator Tujuan Pembelajaran</h2>
+              <section className="rounded-card bg-lilac px-4 py-2.5">
+                <h2 className="mb-1 text-[17px] font-extrabold text-grape-dark">Indikator Tujuan Pembelajaran</h2>
                 <ol className="flex list-[lower-alpha] flex-col gap-1.5 pl-6">
                   {LEARNING_GOALS.itp.map((item) => (
                     <li key={item}>{item}</li>
@@ -90,10 +96,6 @@ export function GuidePage() {
           )}
         </section>
 
-        <div className="flex justify-center">
-          <ButtonLink to={ROUTES.map} size="lg" icon={<BookOpenText size={22} aria-hidden="true" />}>
-            Kembali ke Peta
-          </ButtonLink>
         </div>
       </div>
     </AdventureLayout>

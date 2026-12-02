@@ -80,12 +80,19 @@ export function Station2Page() {
   const [missionOpen, setMissionOpen] = useState(false);
 
   return (
-    <StationShell stationId={STATION}>
-      <section aria-labelledby="judul-blok" className="rounded-[28px] border-4 border-leaf/50 bg-surface p-5 shadow-card">
-        <h2 id="judul-blok" className="mb-3 text-h3 font-black text-leaf-dark">
+    <StationShell
+      stationId={STATION}
+      mission={
+        <Button size="lg" variant="mission" onClick={() => setMissionOpen(true)} className="min-h-14 text-[21px]" icon={<Rocket size={24} aria-hidden="true" />}>
+          {done.includes("s2-misi-kata") ? "Ulangi Misi Kata" : STATIONS[STATION].missionLabel}
+        </Button>
+      }
+    >
+      <section aria-labelledby="judul-blok" className="flex min-h-0 flex-1 flex-col rounded-[26px] border-4 border-leaf/50 bg-surface p-4 shadow-card">
+        <h2 id="judul-blok" className="mb-3 text-[22px] font-black text-leaf-dark">
           Blok suku kata bergambar — klik untuk mendengar ejaannya!
         </h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="flex flex-1 flex-wrap content-center justify-center gap-3">
           {SYLLABLE_WORDS.map((word, index) => {
             const playing = audioState.currentId === `word:${word.word}` && audioState.status === "playing";
             return (
@@ -95,20 +102,22 @@ export function Station2Page() {
                   onClick={() => audio.play(word.audioSrc, `word:${word.word}`)}
                   aria-label={`${word.correctSyllables.join("-")}, ${word.word}. Dengar ejaannya`}
                   className={cn(
-                    "flex w-full flex-col items-center gap-2 rounded-[22px] border-4 bg-cream p-3 shadow-card transition-transform hover:-translate-y-1",
+                    "flex w-[268px] items-center gap-3 rounded-[22px] border-4 bg-cream p-2.5 shadow-card transition-transform hover:-translate-y-1",
                     playing ? "border-orange" : "border-transparent",
                   )}
                 >
-                  <ImageOrPlaceholder src={word.imageSrc} label={word.imageLabel} className="h-24 w-full" />
-                  <span className="flex overflow-hidden rounded-[14px] text-[28px] font-black shadow-[0_3px_0_rgba(0,0,0,0.15)]">
-                    {word.correctSyllables.map((syllable, part) => (
-                      <span key={syllable} className={cn("px-3 py-1", SPLIT_COLORS[index][part % 2])}>
-                        {syllable}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="flex items-center gap-1 text-[17px] font-extrabold text-leaf-dark">
-                    <Volume2 size={18} aria-hidden="true" /> {word.word}
+                  <ImageOrPlaceholder src={word.imageSrc} label={word.imageLabel} className="size-28 shrink-0" />
+                  <span className="flex flex-col items-start gap-1.5">
+                    <span className="flex overflow-hidden rounded-[12px] text-[30px] font-black shadow-[0_3px_0_rgba(0,0,0,0.15)]">
+                      {word.correctSyllables.map((syllable, part) => (
+                        <span key={syllable} className={cn("px-2.5 py-0.5", SPLIT_COLORS[index][part % 2])}>
+                          {syllable}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="flex items-center gap-1 text-[17px] font-extrabold text-leaf-dark">
+                      <Volume2 size={18} aria-hidden="true" /> {word.word}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -116,12 +125,6 @@ export function Station2Page() {
           })}
         </ul>
       </section>
-
-      <div className="mt-4 flex justify-center">
-        <Button size="lg" variant="mission" onClick={() => setMissionOpen(true)} className="min-h-16 min-w-80 text-[23px]" icon={<Rocket size={26} aria-hidden="true" />}>
-          {done.includes("s2-misi-kata") ? "Ulangi Misi Kata" : STATIONS[STATION].missionLabel}
-        </Button>
-      </div>
 
       <Modal open={missionOpen} title="Misi Kata: Rangkai Suku Kata" onClose={() => setMissionOpen(false)} accent="forest" size="lg">
         <MissionWords onClose={() => setMissionOpen(false)} />

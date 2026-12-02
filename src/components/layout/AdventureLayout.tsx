@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { AdventureHeader } from "./AdventureHeader";
+import { Stage } from "./Stage";
 import { StorageNotice } from "./StorageNotice";
 
 interface AdventureLayoutProps {
@@ -8,37 +9,26 @@ interface AdventureLayoutProps {
   showHeader?: boolean;
   showMapButton?: boolean;
   showReaderTurn?: boolean;
+  /** Dipertahankan untuk kompatibilitas; semua halaman memakai latar petualangan yang sama. */
   background?: "cream" | "coral" | "forest" | "sky" | "lavender";
   className?: string;
 }
 
-/** Semua halaman memakai latar petualangan ceria; tema pos memberi pita warna di bagian atas. */
-const backgrounds = {
-  cream: "adventure-bg",
-  coral: "adventure-bg",
-  forest: "adventure-bg",
-  sky: "adventure-bg",
-  lavender: "adventure-bg",
-};
-
+/** Tata letak halaman: header mengambang + area konten yang selalu muat satu layar. */
 export function AdventureLayout({
   children,
   showHeader = true,
   showMapButton = true,
   showReaderTurn = false,
-  background = "cream",
   className,
 }: AdventureLayoutProps) {
   return (
-    <div className={cn("flex min-h-screen flex-col", backgrounds[background])}>
+    <Stage>
       {showHeader && <AdventureHeader showMapButton={showMapButton} showReaderTurn={showReaderTurn} />}
       <StorageNotice />
-      <main
-        id="konten"
-        className={cn("mx-auto w-full max-w-[var(--content-width)] flex-1 px-6 py-6 lg:px-10", className)}
-      >
+      <main id="konten" className={cn("relative flex min-h-0 w-full flex-1 flex-col px-6 pb-4 pt-3", className)}>
         {children}
       </main>
-    </div>
+    </Stage>
   );
 }

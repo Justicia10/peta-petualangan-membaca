@@ -24,26 +24,35 @@ export function Station3Page() {
   const [quizOpen, setQuizOpen] = useState(false);
 
   return (
-    <StationShell stationId={STATION}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <article aria-labelledby="judul-cerita" className="flex flex-col gap-3 rounded-[28px] border-4 border-ocean/40 bg-surface p-5 shadow-card">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="judul-cerita" className="text-h2 font-black text-ocean-dark">
-              {STORY.title}
-            </h2>
-            <StoryAudioPlayer src={STORY.audioSrc} id={`story:${STORY.id}`} title={STORY.title} />
+    <StationShell
+      stationId={STATION}
+      mission={
+        <Button size="lg" variant="mission" onClick={() => setQuizOpen(true)} className="min-h-14 text-[21px]" icon={<Rocket size={24} aria-hidden="true" />}>
+          {done.includes("s3-misi-cerita") ? "Ulangi Misi Cerita" : STATIONS[STATION].missionLabel}
+        </Button>
+      }
+    >
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4">
+        <article aria-labelledby="judul-cerita" className="flex min-h-0 flex-col gap-2 rounded-[26px] border-4 border-ocean/40 bg-surface p-4 shadow-card">
+          <div className="flex items-center gap-3">
+            <ImageOrPlaceholder src={STORY.imageSrc} label={STORY.imageLabel} className="h-[104px] w-[208px] shrink-0" />
+            <div className="flex flex-col gap-2">
+              <h2 id="judul-cerita" className="text-[28px] font-black leading-tight text-ocean-dark">
+                {STORY.title}
+              </h2>
+              <StoryAudioPlayer src={STORY.audioSrc} id={`story:${STORY.id}`} title={STORY.title} />
+            </div>
           </div>
-          <ImageOrPlaceholder src={STORY.imageSrc} label={STORY.imageLabel} className="h-40 w-full" />
-          <ol className="flex flex-col gap-1.5">
+          <ol className="flex flex-col gap-1">
             {STORY.sentences.map((sentence, index) => (
-              <li key={sentence} className="flex items-start gap-3 rounded-[18px] px-2 py-1 odd:bg-skylight/60">
+              <li key={sentence} className="flex items-start gap-3 rounded-[16px] px-2 py-0.5 odd:bg-skylight/60">
                 <span
                   aria-hidden="true"
-                  className="mt-2 flex size-8 shrink-0 items-center justify-center rounded-full bg-ocean-dark text-[16px] font-black text-white"
+                  className="mt-1.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-ocean-dark text-[15px] font-black text-white"
                 >
                   {index + 1}
                 </span>
-                <p className="text-[26px] font-semibold leading-[1.6] tracking-[0.01em]">
+                <p className="text-[24px] font-semibold leading-[1.5]">
                   {splitSentence(sentence, STORY.vocabulary).map((part, partIndex) =>
                     part.vocabulary ? (
                       <VocabularyPopup key={partIndex} item={part.vocabulary} text={part.text} />
@@ -57,28 +66,22 @@ export function Station3Page() {
           </ol>
         </article>
 
-        <aside className="flex flex-col gap-4">
-          <section aria-labelledby="judul-circ" className="flex flex-col gap-3 rounded-[28px] bg-skylight p-5 shadow-card">
-            <h2 id="judul-circ" className="flex items-center gap-2 text-h3 font-black text-ocean-dark">
-              <Users size={26} aria-hidden="true" /> Langkah Diskusi CIRC
-            </h2>
-            <ol className="flex flex-col gap-2">
-              {CIRC_STEPS.map((step, index) => (
-                <li key={step} className="flex items-center gap-3 rounded-[18px] bg-surface p-3 text-[18px] font-bold shadow-card">
-                  <span className={`flex size-9 shrink-0 items-center justify-center rounded-full text-white ${STEP_COLORS[index]}`}>
-                    {index + 1}
-                  </span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-            {hasMembers && <ReaderTurn />}
-          </section>
-
-          <Button size="lg" variant="mission" onClick={() => setQuizOpen(true)} className="min-h-16 text-[23px]" icon={<Rocket size={26} aria-hidden="true" />}>
-            {done.includes("s3-misi-cerita") ? "Ulangi Misi Cerita" : STATIONS[STATION].missionLabel}
-          </Button>
-        </aside>
+        <section aria-labelledby="judul-circ" className="flex min-h-0 flex-col gap-2 rounded-[26px] bg-skylight p-4 shadow-card">
+          <h2 id="judul-circ" className="flex items-center gap-2 text-[21px] font-black text-ocean-dark">
+            <Users size={24} aria-hidden="true" /> Langkah Diskusi CIRC
+          </h2>
+          <ol className="flex flex-col gap-2">
+            {CIRC_STEPS.map((step, index) => (
+              <li key={step} className="flex items-center gap-3 rounded-[16px] bg-surface p-2.5 text-[16px] font-bold shadow-card">
+                <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-white ${STEP_COLORS[index]}`}>
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          {hasMembers && <ReaderTurn className="mt-auto flex-wrap" />}
+        </section>
       </div>
 
       <Modal open={quizOpen} title="Misi Cerita: Soal Cerita" onClose={() => setQuizOpen(false)} accent="sky" size="lg">

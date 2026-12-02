@@ -41,50 +41,51 @@ export function Station1Page() {
   );
 
   return (
-    <StationShell stationId={STATION}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <section aria-labelledby="judul-kartu" className="flex flex-col gap-3 rounded-[28px] border-4 border-orange/40 bg-surface p-5 shadow-card">
-          <h2 id="judul-kartu" className="text-h3 font-black text-orange-dark">
+    <StationShell
+      stationId={STATION}
+      mission={
+        <Button size="lg" variant="mission" onClick={() => setQuizOpen(true)} className="min-h-14 text-[21px]" icon={<Rocket size={24} aria-hidden="true" />}>
+          {done.includes("s1-misi-bunyi") ? "Ulangi Misi Bunyi" : STATIONS[STATION].missionLabel}
+        </Button>
+      }
+    >
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-4">
+        <section aria-labelledby="judul-kartu" className="flex flex-col gap-2 rounded-[26px] border-4 border-orange/40 bg-surface p-4 shadow-card">
+          <h2 id="judul-kartu" className="text-[22px] font-black text-orange-dark">
             Kartu Huruf — ketuk dan dengarkan!
           </h2>
           <div>
-            <h3 className="mb-2 text-[17px] font-extrabold text-muted">Huruf vokal</h3>
+            <h3 className="mb-1 text-[16px] font-extrabold text-muted">Huruf vokal</h3>
             <div className="flex flex-wrap gap-2">{VOWELS.map((item) => card(item, "md"))}</div>
           </div>
           <div>
-            <h3 className="mb-2 flex items-center gap-2 text-[17px] font-extrabold">
+            <h3 className="mb-1 flex items-center gap-2 text-[16px] font-extrabold">
               <Sparkles size={18} aria-hidden="true" className="text-berry-dark" /> Huruf mirip — sering tertukar!
             </h3>
-            <div className="flex flex-wrap gap-3">{SIMILAR_LETTERS.map((item) => card(item))}</div>
+            <div className="flex flex-wrap gap-3 pt-1">{SIMILAR_LETTERS.map((item) => card(item))}</div>
           </div>
           <div>
-            <h3 className="mb-2 flex items-center gap-2 text-[17px] font-extrabold">
+            <h3 className="mb-1 flex items-center gap-2 text-[16px] font-extrabold">
               <Ear size={18} aria-hidden="true" className="text-ocean-dark" /> Huruf gandengan (konsonan ganda)
             </h3>
             <div className="flex flex-wrap gap-3">{DIGRAPHS.map((item) => card(item))}</div>
           </div>
         </section>
 
-        <aside className="flex flex-col gap-4">
-          <section
-            aria-live="polite"
-            aria-label="Huruf yang dipilih"
-            className="flex flex-col items-center gap-2 rounded-[28px] bg-linear-to-b from-sun to-orange p-5 text-center shadow-card"
+        <section
+          aria-live="polite"
+          aria-label="Huruf yang dipilih"
+          className="flex flex-col items-center justify-center gap-3 rounded-[26px] bg-linear-to-b from-sun to-orange p-5 text-center shadow-card"
+        >
+          <p
+            className="flex size-40 items-center justify-center rounded-full bg-surface text-[110px] font-black leading-none shadow-card"
+            aria-label={`Huruf ${selected.character}`}
           >
-            <p
-              className="flex size-36 items-center justify-center rounded-full bg-surface text-[100px] font-black leading-none shadow-card"
-              aria-label={`Huruf ${selected.character}`}
-            >
-              {selected.character}
-            </p>
-            {selected.description && <p className="text-[20px] font-extrabold">{selected.description}</p>}
-            <AudioButton src={selected.audioSrc} id={`letter:${selected.id}`} label={`Dengar bunyi huruf ${selected.character}`} />
-          </section>
-
-          <Button size="lg" variant="mission" onClick={() => setQuizOpen(true)} className="min-h-16 text-[23px]" icon={<Rocket size={26} aria-hidden="true" />}>
-            {done.includes("s1-misi-bunyi") ? "Ulangi Misi Bunyi" : STATIONS[STATION].missionLabel}
-          </Button>
-        </aside>
+            {selected.character}
+          </p>
+          {selected.description && <p className="text-[20px] font-extrabold leading-snug">{selected.description}</p>}
+          <AudioButton src={selected.audioSrc} id={`letter:${selected.id}`} label={`Dengar bunyi huruf ${selected.character}`} />
+        </section>
       </div>
 
       <Modal open={quizOpen} title="Misi Bunyi: Latihan Bunyi" onClose={() => setQuizOpen(false)} accent="coral" size="lg">

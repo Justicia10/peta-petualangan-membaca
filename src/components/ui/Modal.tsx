@@ -84,7 +84,7 @@ export function Modal({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3">
       <div className="absolute inset-0 bg-text/45 animate-fade-in" aria-hidden="true" onClick={onClose} />
       <div
         ref={panelRef}
@@ -93,12 +93,12 @@ export function Modal({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          "relative flex max-h-[calc(100vh-32px)] w-full flex-col overflow-hidden rounded-popup bg-surface shadow-popup animate-pop-in",
-          size === "lg" ? "max-w-[760px]" : "max-w-[560px]",
+          "relative flex max-h-full w-full flex-col overflow-hidden rounded-popup bg-surface shadow-popup animate-pop-in",
+          size === "lg" ? "max-w-[860px]" : "max-w-[560px]",
         )}
       >
         <div className={cn("h-3 w-full shrink-0", accents[accent])} aria-hidden="true" />
-        <div className="flex items-start justify-between gap-4 px-8 pt-6">
+        <div className="flex items-start justify-between gap-4 px-7 pt-4">
           <h2 id={titleId} className="text-h3 font-extrabold">
             {title}
           </h2>
@@ -111,10 +111,11 @@ export function Modal({
             {closeLabel}
           </button>
         </div>
-        <div className="overflow-y-auto px-8 py-5">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-3 border-t border-border px-8 py-5">{footer}</div>}
+        <div className="overflow-y-auto px-7 py-4">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-3 border-t border-border px-7 py-3">{footer}</div>}
       </div>
     </div>,
-    document.body,
+    // Dirender di dalam panggung agar ikut terskala dan selalu muat di layar.
+    document.getElementById("stage-root") ?? document.body,
   );
 }

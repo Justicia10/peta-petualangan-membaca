@@ -5,6 +5,7 @@ import { ROUTES } from "../app/routes";
 import { SoundToggle } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
 import { CoverScene } from "../components/illustrations/CoverScene";
+import { Stage } from "../components/layout/Stage";
 import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
 import { ConfirmationDialog } from "../components/ui/ConfirmationDialog";
@@ -58,8 +59,8 @@ export function CoverPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#bfe5ff]">
-      <CoverScene className="absolute inset-0 h-full w-full" />
+    <Stage backdrop={<CoverScene className="h-full w-full" />}>
+    <div className="relative flex h-full min-h-[680px] flex-col">
       <div className="relative z-10">
         <StorageNotice />
       </div>
@@ -67,7 +68,7 @@ export function CoverPage() {
         <SoundToggle />
       </div>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[var(--content-width)] flex-1 flex-col items-center gap-4 px-6 pb-4 pt-8 text-center">
+      <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center">
         <div className="animate-pop-in">
           <p className="mx-auto mb-1 inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-1 text-[16px] font-extrabold text-grape-dark shadow-card">
             <Sparkles size={18} aria-hidden="true" /> {OPENING.topic}
@@ -194,5 +195,6 @@ export function CoverPage() {
         }}
       />
     </div>
+    </Stage>
   );
 }

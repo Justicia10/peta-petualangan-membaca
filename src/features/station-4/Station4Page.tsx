@@ -1,28 +1,29 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Lock, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Trophy } from "lucide-react";
 import { ROUTES } from "../../app/routes";
 import { AudioButton } from "../../components/audio/AudioButton";
 import { FeedbackPanel } from "../../components/feedback/FeedbackPanel";
-import { GuideBubble } from "../../components/guide/GuideBubble";
 import { StationShell } from "../../components/layout/StationShell";
 import { Button } from "../../components/ui/Button";
 import { QuizOption } from "../../components/ui/QuizOption";
 import { EVALUATION_QUIZ, FEELING_PROMPT, FEELINGS } from "../../data/station4";
 import { useAudioManager } from "../../hooks/useAudio";
 import { useSession } from "../../hooks/useSession";
+import { cn } from "../../utils/cn";
 import { calculateScore, isPassingScore } from "../../utils/progress";
 import { FeelingSelector } from "./FeelingSelector";
 import { RemedialDialog } from "./RemedialDialog";
 import { RetellBoard } from "./RetellBoard";
 
 const STATION = "puncak-tantangan" as const;
+type Step = 1 | 2 | 3;
+const STEP_LABELS: Record<Step, string> = { 1: "Cerita Ulang", 2: "Kuis Evaluasi", 3: "Perasaan & Skor" };
 
-/** L-07: Pos 4 – Puncak Tantangan, Misi Menceritakan Kembali, Evaluasi, & Refleksi. */
+/** L-07: Pos 4 – Puncak Tantangan, dibagi tiga langkah agar muat satu layar. */
 export function Station4Page() {
   const navigate = useNavigate();
   const audio = useAudioManager();
-  const quizRef = useRef<HTMLElement>(null);
   const { state, completeActivity, recordAttempt, setRetellText, setFeeling, setEvaluationAnswer, submitScore, resetEvaluation } =
     useSession();
   const progress = state.progress;
@@ -33,7 +34,14 @@ export function Station4Page() {
   const feelingOption = FEELINGS.find((option) => option.id === feeling);
   const answeredCount = EVALUATION_QUIZ.filter((question) => answers[question.id]).length;
   const allAnswered = answeredCount === EVALUATION_QUIZ.length;
+
+  const [step, setStep] = useState<Step>(retellDone ? 2 : 1);
+  const [questionIndex, setQuestionIndex] = useState(0);
   const [remedialScore, setRemedialScore] = useState<number | null>(null);
+  const question = EVALUATION_QUIZ[questionIndex];
+  const isLastQuestion = questionIndex === EVALUATION_QUIZ.length - 1;
+
+  const canOpen = (target: Step) => target === 1 || retellDone;
 
   const showScore = () => {
     const score = calculateScore(EVALUATION_QUIZ, answers);
@@ -42,114 +50,168 @@ export function Station4Page() {
     else setRemedialScore(score);
   };
 
-  const retryQuiz = () => {
-    resetEvaluation();
-    setRemedialScore(null);
-    quizRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-  };
-
-  // Setelah cerita ulang tepat, pemandu mengarahkan ke kuis evaluasi.
-  const wasRetellDone = useRef(retellDone);
-  useEffect(() => {
-    if (retellDone && !wasRetellDone.current) {
-      wasRetellDone.current = true;
-      quizRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-    }
-  }, [retellDone]);
-
   const missing = [
-    !retellDone && "selesaikan Misi Menceritakan Kembali",
     !allAnswered && `jawab semua soal kuis (${answeredCount}/${EVALUATION_QUIZ.length})`,
     !feeling && "pilih perasaan kalian",
   ].filter(Boolean) as string[];
 
   return (
     <StationShell stationId={STATION}>
-      <div className="flex flex-col gap-4">
-        <RetellBoard
-          done={retellDone}
-          text={progress?.retellText ?? ""}
-          onTextChange={setRetellText}
-          onCorrect={() => completeActivity(STATION, "s4-cerita-ulang")}
-          onWrong={() => recordAttempt(STATION)}
-        />
+      <div className="flex min-h-0 flex-1 flex-col gap-3">
+        <div role="tablist" aria-label="Langkah Puncak Tantangan" className="grid shrink-0 grid-cols-3 gap-2">
+          {([1, 2, 3] as Step[]).map((value) => {
+            const finished = (value === 1 && retellDone) || (value === 2 && allAnswered) || (value === 3 && Boolean(feeling));
+            return (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={step === value}
+                disabled={!canOpen(value)}
+                onClick={() => setStep(value)}
+                className={cn(
+                  "flex min-h-12 items-center justify-center gap-2 rounded-[18px] border-[3px] px-3 text-[16px] font-black",
+                  step === value
+                    ? "border-surface bg-grape-dark text-white shadow-[0_4px_0_#45289c]"
+                    : "border-grape/30 bg-surface text-grape-dark",
+                  !canOpen(value) && "opacity-50",
+                )}
+              >
+                {finished ? <CheckCircle2 size={18} aria-hidden="true" /> : !canOpen(value) ? <Lock size={16} aria-hidden="true" /> : null}
+                Misi {value}: {STEP_LABELS[value]}
+              </button>
+            );
+          })}
+        </div>
 
-        <section
-          ref={quizRef}
-          aria-labelledby="judul-kuis-evaluasi"
-          className="relative flex scroll-mt-24 flex-col gap-4 rounded-[28px] border-4 border-ocean/40 bg-surface p-5 shadow-card"
-        >
-          <h2 id="judul-kuis-evaluasi" className="flex items-center gap-2 text-h3 font-black text-ocean-dark">
-            <span className="rounded-full bg-ocean-dark px-3 py-0.5 text-[16px] text-white">Misi 2</span> Kuis Evaluasi Akhir
-          </h2>
-          {retellDone ? (
-            <>
-              <GuideBubble line="evaluasi" />
-              <ol className="flex flex-col gap-4">
-                {EVALUATION_QUIZ.map((question, number) => (
-                  <li key={question.id} className="rounded-[22px] bg-cream p-4">
-                    <p id={`eval-${question.id}`} className="mb-3 text-[20px] font-extrabold">
-                      {number + 1}. {question.prompt}
-                    </p>
-                    <div role="group" aria-labelledby={`eval-${question.id}`} className="flex flex-wrap gap-3">
-                      {question.options.map((option, optionIndex) => (
-                        <QuizOption
-                          key={option.id}
-                          label={option.label}
-                          colorIndex={optionIndex}
-                          state={answers[question.id] === option.id ? "selected" : "idle"}
-                          onSelect={() => setEvaluationAnswer(question.id, option.id)}
-                        />
-                      ))}
-                    </div>
+        {step === 1 && (
+          <>
+            <RetellBoard
+              done={retellDone}
+              text={progress?.retellText ?? ""}
+              onTextChange={setRetellText}
+              onCorrect={() => completeActivity(STATION, "s4-cerita-ulang")}
+              onWrong={() => recordAttempt(STATION)}
+            />
+            {retellDone && (
+              <Button size="lg" variant="mission" onClick={() => setStep(2)} className="self-end" icon={<ArrowRight size={22} aria-hidden="true" />}>
+                Lanjut ke Kuis Evaluasi
+              </Button>
+            )}
+          </>
+        )}
+
+        {step === 2 && (
+          <section aria-labelledby="judul-kuis-evaluasi" className="flex flex-1 flex-col gap-3 rounded-[26px] border-4 border-ocean/40 bg-surface p-5 shadow-card">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="judul-kuis-evaluasi" className="text-[22px] font-black text-ocean-dark">
+                Kuis Evaluasi Akhir
+              </h2>
+              <ol className="flex gap-2" aria-label="Nomor soal">
+                {EVALUATION_QUIZ.map((item, index) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => setQuestionIndex(index)}
+                      aria-label={`Soal ${index + 1}${answers[item.id] ? ", sudah dijawab" : ""}`}
+                      aria-current={index === questionIndex ? "step" : undefined}
+                      className={cn(
+                        "flex size-10 items-center justify-center rounded-full border-[3px] text-[17px] font-black",
+                        index === questionIndex ? "border-ocean-dark bg-ocean-dark text-white" : "border-ocean/40",
+                        answers[item.id] && index !== questionIndex && "bg-sun",
+                      )}
+                    >
+                      {index + 1}
+                    </button>
                   </li>
                 ))}
               </ol>
-            </>
-          ) : (
-            <p className="flex items-center gap-2 rounded-[18px] bg-skylight p-4 text-[18px] font-bold">
-              <Lock size={22} aria-hidden="true" /> Kuis terbuka setelah cerita kalian tepat. Ayo selesaikan Misi 1 dulu!
-            </p>
-          )}
-        </section>
+            </div>
+            <div className="flex flex-1 flex-col justify-center gap-4 rounded-[22px] bg-cream p-5">
+              <p id={`eval-${question.id}`} className="text-[26px] font-extrabold leading-snug">
+                {questionIndex + 1}. {question.prompt}
+              </p>
+              <div role="group" aria-labelledby={`eval-${question.id}`} className="flex flex-wrap gap-3">
+                {question.options.map((option, optionIndex) => (
+                  <QuizOption
+                    key={option.id}
+                    label={option.label}
+                    colorIndex={optionIndex}
+                    large={option.label.length <= 2}
+                    state={answers[question.id] === option.id ? "selected" : "idle"}
+                    onSelect={() => setEvaluationAnswer(question.id, option.id)}
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <Button
+                variant="secondary"
+                onClick={() => setQuestionIndex(Math.max(0, questionIndex - 1))}
+                disabled={questionIndex === 0}
+                icon={<ArrowLeft size={20} aria-hidden="true" />}
+              >
+                Soal Sebelumnya
+              </Button>
+              <span className="text-[16px] font-bold text-muted">
+                Terjawab {answeredCount} dari {EVALUATION_QUIZ.length}
+              </span>
+              {isLastQuestion ? (
+                <Button variant="mission" onClick={() => setStep(3)} icon={<ArrowRight size={20} aria-hidden="true" />}>
+                  Lanjut ke Perasaan
+                </Button>
+              ) : (
+                <Button variant="ocean" onClick={() => setQuestionIndex(questionIndex + 1)} icon={<ArrowRight size={20} aria-hidden="true" />}>
+                  Soal Berikutnya
+                </Button>
+              )}
+            </div>
+          </section>
+        )}
 
-        <section aria-labelledby="judul-perasaan" className="flex flex-col gap-3 rounded-[28px] bg-linear-to-br from-lilac to-peach p-5 shadow-card">
-          <h2 id="judul-perasaan" className="flex items-center gap-2 text-h3 font-black text-grape-dark">
-            <span className="rounded-full bg-berry-dark px-3 py-0.5 text-[16px] text-white">Misi 3</span> Jurnal Perasaan
-          </h2>
-          <FeelingSelector
-            legend={FEELING_PROMPT}
-            value={feeling}
-            onChange={(id) => {
-              setFeeling(id);
-              audio.play(FEELINGS.find((option) => option.id === id)?.audioSrc, `feeling:${id}`, "effect");
-            }}
-          />
-          {feelingOption && (
-            <FeedbackPanel kind="info" message={feelingOption.message}>
-              <AudioButton src={feelingOption.audioSrc} id={`feeling:${feelingOption.id}`} label="Dengar pesan" showUnavailable={false} />
-            </FeedbackPanel>
-          )}
-        </section>
-
-        <section className="flex flex-col items-center gap-2 rounded-[28px] border-4 border-sun bg-surface p-5 text-center shadow-card">
-          <Button
-            size="lg"
-            variant="honey"
-            onClick={showScore}
-            disabled={missing.length > 0}
-            className="min-h-16 min-w-80 text-[24px]"
-            icon={<Trophy size={28} aria-hidden="true" />}
-          >
-            Lihat Skor & Selesai
-          </Button>
-          {missing.length > 0 && <p className="text-[17px] font-semibold text-muted">Sebelum melihat skor, {missing.join(", ")}.</p>}
-        </section>
+        {step === 3 && (
+          <section aria-labelledby="judul-perasaan" className="flex flex-1 flex-col gap-3 rounded-[26px] bg-linear-to-br from-lilac to-peach p-5 shadow-card">
+            <h2 id="judul-perasaan" className="text-[22px] font-black text-grape-dark">
+              Jurnal Perasaan
+            </h2>
+            <FeelingSelector
+              legend={FEELING_PROMPT}
+              value={feeling}
+              onChange={(id) => {
+                setFeeling(id);
+                audio.play(FEELINGS.find((option) => option.id === id)?.audioSrc, `feeling:${id}`, "effect");
+              }}
+            />
+            {feelingOption && (
+              <FeedbackPanel kind="info" message={feelingOption.message} className="py-3">
+                <AudioButton src={feelingOption.audioSrc} id={`feeling:${feelingOption.id}`} label="Dengar pesan" showUnavailable={false} />
+              </FeedbackPanel>
+            )}
+            <div className="mt-auto flex flex-col items-center gap-1">
+              <Button
+                size="lg"
+                variant="honey"
+                onClick={showScore}
+                disabled={missing.length > 0}
+                className="min-h-14 min-w-80 text-[23px]"
+                icon={<Trophy size={26} aria-hidden="true" />}
+              >
+                Lihat Skor & Selesai
+              </Button>
+              {missing.length > 0 && <p className="text-[16px] font-semibold text-muted">Sebelum melihat skor, {missing.join(", ")}.</p>}
+            </div>
+          </section>
+        )}
       </div>
 
       <RemedialDialog
         score={remedialScore}
-        onRetryQuiz={retryQuiz}
+        onRetryQuiz={() => {
+          resetEvaluation();
+          setRemedialScore(null);
+          setQuestionIndex(0);
+          setStep(2);
+        }}
         onRetryMaterial={() => {
           resetEvaluation();
           navigate(ROUTES.map);
