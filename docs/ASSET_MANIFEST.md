@@ -2,9 +2,13 @@
 
 Semua aset disimpan lokal di `public/` dan ikut ter-build ke `dist/`, sehingga aplikasi tetap berjalan tanpa internet. Daftar resmi ada di `AVAILABLE_ASSETS` ([`src/data/assetManifest.ts`](../src/data/assetManifest.ts)); uji `assetManifest.test.ts` gagal jika ada path terdaftar yang filenya hilang.
 
-## Audio — 56 klip MP3, suara anak Bahasa Indonesia
+## Audio — 56 klip MP3, Bahasa Indonesia
 
-Dibuat dengan [`scripts/generate-audio.py`](../scripts/generate-audio.py): suara neural Microsoft **id-ID-GadisNeural** dengan nada dinaikkan (+45 Hz) agar terdengar seperti suara anak — layanan ini tidak menyediakan suara anak Bahasa Indonesia asli, jadi hasilnya pendekatan. Naskah pemandu diambil dari `src/data/narration.json`. Hanya teks materi yang dikirim ke layanan suara.
+Dibuat dengan [`scripts/generate-audio.py`](../scripts/generate-audio.py) (paket `edge-tts`):
+- **Suara pemandu, narasi cerita, umpan balik:** Microsoft **en-US-EmmaMultilingualNeural** ("Emma ceria", pilihan pemilik) berbicara Bahasa Indonesia, nada dinaikkan sedikit (+30 Hz).
+- **Pelafalan huruf, suku kata, dan kata:** **id-ID-GadisNeural** (penutur asli Indonesia, +20 Hz) agar bunyi pendek seperti "ba", "ju", "hat" dilafalkan benar, tidak berlogat Inggris.
+
+Naskah pemandu diambil dari `src/data/narration.json`. Hanya teks materi yang dikirim ke layanan suara.
 
 | Path | Isi |
 |---|---|
