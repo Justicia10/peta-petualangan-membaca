@@ -216,7 +216,7 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     await answerQuiz(user, ["e1"]);
     await user.click(screen.getByRole("radio", { name: /Senang & Lancar/ }));
     await user.click(screen.getByRole("button", { name: /Lihat Skor/ }));
-    expect(screen.getByText("Petualang Membaca Hebat")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Sertifikat Penghargaan" })).toHaveTextContent("Petualang Membaca Hebat");
     expect(screen.getByRole("region", { name: "Sertifikat Penghargaan" })).toHaveTextContent("Regu Pelangi");
     expect(screen.getByText(/SKOR KAMU:/)).toHaveTextContent("80");
     expect(screen.getByRole("button", { name: /Cetak Sertifikat/ })).toBeInTheDocument();
