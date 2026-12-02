@@ -1,13 +1,13 @@
 import { useMemo } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
-import { Award, Map, Printer, Star } from "lucide-react";
+import { Map, Printer } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { GuideBubble } from "../components/guide/GuideBubble";
 import { AdventureLayout } from "../components/layout/AdventureLayout";
 import { Button, ButtonLink } from "../components/ui/Button";
-import { DEVELOPER } from "../data/developer";
-import { CERTIFICATE } from "../data/journey";
 import { STATIONS } from "../data/stations";
+import { CertificateCard } from "../features/certificate/CertificateCard";
 import { useSession } from "../hooks/useSession";
 import { isPassingScore } from "../utils/progress";
 
@@ -62,44 +62,20 @@ export function CertificatePage() {
   return (
     <AdventureLayout>
       <Confetti />
+      {/* Versi cetak: di luar panggung yang diskalakan, berukuran tetap A4 lanskap. */}
+      {createPortal(
+        <div className="print-only" aria-hidden="true">
+          <CertificateCard name={name} score={score} date={date} variant="print" className="h-full w-full" />
+        </div>,
+        document.body,
+      )}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_310px] gap-4">
         <div className="flex min-h-0 flex-col items-center gap-3">
           <p className="no-print animate-pop-in rounded-[22px] bg-leaf-dark px-7 py-2 text-center text-[26px] font-black text-white shadow-[0_5px_0_#1b5e2a]">
             ⭐ SKOR KAMU: <span className="text-[36px] text-sun">{score}</span> — BERHASIL! ⭐
           </p>
 
-          <section
-            aria-label="Sertifikat Penghargaan"
-            className="print-area relative w-full flex-1 rounded-[28px] bg-linear-to-br from-sun via-orange to-berry p-3 shadow-popup"
-          >
-            <div className="relative flex h-full flex-col items-center justify-center gap-1.5 rounded-[20px] border-4 border-dashed border-sun bg-surface px-8 py-4 text-center">
-              <Star size={30} aria-hidden="true" className="absolute left-5 top-5 fill-sun text-sun-dark" />
-              <Star size={30} aria-hidden="true" className="absolute right-5 top-5 fill-sun text-sun-dark" />
-              <p className="text-[16px] font-extrabold uppercase tracking-[0.25em] text-grape-dark">{CERTIFICATE.title}</p>
-              <h1 className="title-candy text-[50px] font-black leading-tight">{CERTIFICATE.award}</h1>
-              <p className="text-[17px] font-semibold text-muted">{CERTIFICATE.givenTo}</p>
-              <p className="border-b-4 border-sun px-6 text-[44px] font-black leading-tight text-night">{name}</p>
-              <p className="max-w-[640px] text-[19px] font-semibold">{CERTIFICATE.body}</p>
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-6">
-                <span className="flex size-20 flex-col items-center justify-center rounded-full border-4 border-sun-dark bg-sun text-text shadow-card">
-                  <Award size={30} aria-hidden="true" />
-                  <span className="text-[11px] font-black">LENCANA EMAS</span>
-                </span>
-                <div className="text-left text-[15px]">
-                  <p>
-                    <strong>Skor akhir:</strong> {score}
-                  </p>
-                  <p>
-                    <strong>Tanggal:</strong> {date}
-                  </p>
-                  <p>
-                    <strong>Pengembang:</strong> {DEVELOPER.name}
-                  </p>
-                </div>
-                <p className="rotate-[-4deg] rounded-[16px] bg-leaf-dark px-4 py-2 text-[20px] font-black text-white">{CERTIFICATE.praise}</p>
-              </div>
-            </div>
-          </section>
+          <CertificateCard name={name} score={score} date={date} className="w-full flex-1" />
         </div>
 
         <aside className="no-print flex min-h-0 flex-col gap-3">

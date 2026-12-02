@@ -267,30 +267,37 @@
   animation: float-soft 3.2s ease-in-out 2;
 }
 
-/* Cetak sertifikat: hanya area sertifikat yang dicetak. */
+/* Cetak sertifikat: hanya versi cetak (.print-only) yang tampil, A4 lanskap, warna tetap. */
+.print-only {
+  display: none;
+}
 @media print {
   @page {
     size: A4 landscape;
-    margin: 10mm;
+    margin: 0;
   }
-  body * {
-    visibility: hidden;
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0;
   }
-  #stage-root {
-    transform: none !important;
-  }
-  .print-area,
-  .print-area * {
-    visibility: visible;
-  }
-  .print-area {
-    position: absolute;
-    inset: 0;
-    margin: 0 !important;
-    box-shadow: none !important;
-  }
-  .no-print {
+  #root {
     display: none !important;
+  }
+  .print-only {
+    display: block;
+    box-sizing: border-box;
+    width: 297mm;
+    height: 210mm;
+    padding: 10mm;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-only * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    animation: none !important;
   }
 }
 
