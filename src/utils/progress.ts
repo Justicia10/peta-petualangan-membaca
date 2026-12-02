@@ -1,5 +1,5 @@
-import { STATION_ORDER, STATIONS } from "../data/stations";
-import type { ActivityDefinition, StationDefinition } from "../types/content";
+import { PASS_SCORE, STATION_ORDER, STATIONS } from "../data/stations";
+import type { ActivityDefinition, ChoiceQuestion, StationDefinition } from "../types/content";
 import type { LearningProgress, StationId, StationProgress } from "../types/session";
 
 export function createEmptyStationProgress(): StationProgress {
@@ -12,8 +12,8 @@ export function createInitialProgress(): LearningProgress {
       STATION_ORDER.map((id) => [id, createEmptyStationProgress()]),
     ) as Record<StationId, StationProgress>,
     currentReaderIndex: 0,
-    mission: { mode: null, text: "" },
-    checkpointPassed: false,
+    retellText: "",
+    evaluation: { answers: {}, score: null },
     journeyCompletedAt: null,
   };
 }
@@ -56,15 +56,15 @@ export function getPendingActivities(progress: LearningProgress | null): Pending
   });
 }
 
-export interface CheckpointResult {
-  ready: boolean;
-  pending: PendingActivity[];
+/** Skor kuis evaluasi akhir 0–100 (dibulatkan) dari jawaban yang benar. */
+export function calculateScore(questions: ChoiceQuestion[], answers: Record<string, string>): number {
+  if (questions.length === 0) return 0;
+  const correct = questions.filter((question) => answers[question.id] === question.correctOptionId).length;
+  return Math.round((correct / questions.length) * 100);
 }
 
-/** Checkpoint memeriksa aktivitas wajib, bukan sekadar kunjungan halaman. */
-export function evaluateCheckpoint(progress: LearningProgress | null): CheckpointResult {
-  const pending = getPendingActivities(progress);
-  return { ready: pending.length === 0, pending };
+export function isPassingScore(score: number | null): boolean {
+  return score !== null && score >= PASS_SCORE;
 }
 
 export function countCompletedStations(progress: LearningProgress | null): number {

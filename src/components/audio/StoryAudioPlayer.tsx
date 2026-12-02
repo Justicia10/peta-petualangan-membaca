@@ -38,14 +38,14 @@ export function StoryAudioPlayer({ src, id, title }: StoryAudioPlayerProps) {
   return (
     <div className="flex flex-wrap items-center gap-3" aria-label={`Audio narasi ${title}`} role="group">
       <Button
-        variant="secondary"
+        variant="ocean"
         onClick={onPlayPause}
         icon={playing ? <Pause size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}
       >
-        {playing ? "Jeda" : paused ? "Lanjut Putar" : "Putar Cerita"}
+        {playing ? "Jeda" : paused ? "Lanjut Putar" : "Dengarkan Cerita"}
       </Button>
       <Button
-        variant="ghost"
+        variant="secondary"
         onClick={() => (isCurrent ? manager.replay() : manager.play(src, id))}
         icon={<RotateCcw size={20} aria-hidden="true" />}
       >

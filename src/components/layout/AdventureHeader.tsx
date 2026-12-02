@@ -16,20 +16,20 @@ export function AdventureHeader({ showMapButton = true, showReaderTurn = false }
   const { state } = useSession();
   const session = state.activeSession;
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b-4 border-sun bg-surface/95 shadow-card backdrop-blur">
       <div className="mx-auto flex min-h-[var(--header-height)] max-w-[var(--content-width)] flex-wrap items-center gap-x-4 gap-y-2 px-6 py-2 lg:px-10">
         <Link to={session ? ROUTES.map : ROUTES.cover} className="flex items-center gap-2 rounded-button pr-2">
           <CompassLogo size={40} />
-          <span className="hidden text-[18px] font-extrabold leading-tight sm:block">
-            Peta Petualangan
+          <span className="hidden text-[19px] font-black leading-tight sm:block">
+            <span className="text-ocean-dark">Peta Petualangan</span>
             <br />
-            <span className="text-forest">Membaca</span>
+            <span className="text-orange-dark">Membaca</span>
           </span>
         </Link>
         {session && (
-          <p className="flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-[16px] font-bold">
+          <p className="flex items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-[16px] font-extrabold text-text">
             <Users size={18} aria-hidden="true" />
-            <span className="sr-only">Regu: </span>
+            <span className="sr-only">Nama: </span>
             {session.groupName}
           </p>
         )}

@@ -1,34 +1,43 @@
-import { Check } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import type { LetterItem } from "../../types/content";
 import { cn } from "../../utils/cn";
+
+const CARD_COLORS = [
+  "bg-[#ff8787] border-[#e03131]",
+  "bg-[#ffa94d] border-[#e8590c]",
+  "bg-[#ffd43b] border-[#f08c00]",
+  "bg-[#69db7c] border-[#2b8a3e]",
+  "bg-[#74c0fc] border-[#1971c2]",
+  "bg-[#b197fc] border-[#6741d9]",
+  "bg-[#f783ac] border-[#c2255c]",
+];
 
 interface LetterCardProps {
   item: LetterItem;
   selected: boolean;
-  opened: boolean;
+  colorIndex: number;
   onSelect: () => void;
   size?: "md" | "lg";
 }
 
-/** Kartu huruf: klik untuk menyorot dan (jika ada) mendengar pelafalan. */
-export function LetterCard({ item, selected, opened, onSelect, size = "lg" }: LetterCardProps) {
+/** Kartu huruf warna-warni bersuara: klik untuk menyorot dan mendengar pelafalan. */
+export function LetterCard({ item, selected, colorIndex, onSelect, size = "lg" }: LetterCardProps) {
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      aria-label={`Kartu huruf ${item.character}${opened ? ", sudah dibuka" : ""}`}
+      aria-label={`Kartu huruf ${item.character}`}
       className={cn(
-        "relative flex flex-col items-center justify-center rounded-card border-[3px] bg-surface font-extrabold shadow-card transition-transform duration-150 hover:-translate-y-1",
-        size === "lg" ? "h-[104px] min-w-[96px] px-3 text-[60px]" : "h-[72px] min-w-[64px] px-2 text-[38px]",
-        selected ? "-translate-y-1 border-[#c8735c] bg-peach ring-4 ring-coral/60" : "border-sand hover:border-coral",
+        "relative flex flex-col items-center justify-center rounded-[22px] border-b-[6px] font-black text-text shadow-card transition-transform duration-150 hover:-translate-y-1 active:translate-y-0.5",
+        size === "lg" ? "h-[100px] min-w-[92px] px-3 text-[58px]" : "h-[70px] min-w-[64px] px-2 text-[38px]",
+        CARD_COLORS[colorIndex % CARD_COLORS.length],
+        selected && "-translate-y-1 ring-[5px] ring-night ring-offset-2",
       )}
     >
-      <span className="leading-none">{item.character}</span>
-      {opened && (
-        <span className="absolute right-1.5 top-1.5 flex size-6 items-center justify-center rounded-full bg-success text-white">
-          <Check size={16} aria-hidden="true" />
-        </span>
+      <span className="leading-none [text-shadow:0_2px_0_rgba(255,255,255,0.5)]">{item.character}</span>
+      {item.audioSrc && (
+        <Volume2 size={16} aria-hidden="true" className="absolute right-1.5 top-1.5 opacity-70" />
       )}
     </button>
   );

@@ -97,10 +97,9 @@ export const STORY: StoryContent = {
   contentStatus: "approved",
 };
 
-/** Instruksi CIRC (disusun dari storyboard Pos 3). */
+/** Langkah diskusi CIRC (storyboard L-06, panel kanan). */
 export const CIRC_STEPS = [
-  "Satu teman membaca satu kalimat dengan suara jelas.",
-  "Teman lain menyimak dan membantu jika ada kata yang sulit.",
-  "Ganti giliran sampai semua kalimat dibaca.",
-  "Diskusikan pertanyaan bersama, lalu jawab Soal Cerita.",
+  "Baca bergantian: satu teman membaca satu kalimat.",
+  "Teman yang lain menyimak dengan baik.",
+  "Klik kata bergaris bawah jika belum tahu artinya.",
 ];

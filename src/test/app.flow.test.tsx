@@ -1,51 +1,54 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { EVALUATION_QUIZ } from "../data/station4";
 import { STORAGE_KEY } from "../services/storage";
 import { readStored, renderApp, seedSession } from "./renderApp";
 
-describe("Cover & kelompok", () => {
-  it("FR-01: cover menampilkan judul, tombol Mulai, dan kontrol suara", async () => {
-    const { user } = renderApp("/");
+describe("L-01 Pembuka & identitas", () => {
+  it("FR-01: judul, identitas pengembang, kontrol suara, dan tombol Mulai", () => {
+    renderApp("/");
     expect(screen.getByRole("heading", { name: "Peta Petualangan Membaca" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Suara Efek/ })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Mulai" }));
-    expect(screen.getByRole("heading", { name: "Identitas & Kelompok" })).toBeInTheDocument();
+    expect(screen.getByText("Rahima Aliya Noor Sya'ban")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Tentang Pengembang" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Suara Pemandu/ })).toBeInTheDocument();
+    expect(screen.getByText(/Halo teman-teman! Sudah siap mau belajar/)).toBeInTheDocument();
   });
 
-  it("TC-001/TC-002/TC-003: validasi ramah tampil dan sesi tidak dimulai", async () => {
-    const { user } = renderApp("/kelompok");
-    await user.click(screen.getByRole("button", { name: "Lanjut ke Peta" }));
-    const alert = screen.getByRole("alert");
-    expect(alert).toHaveTextContent("Nama regu belum diisi");
-    expect(alert).toHaveTextContent("4–5 anggota");
-    expect(alert).toHaveTextContent("Pilih ketua");
+  it("TC-001: klik Mulai lalu Lanjut dengan nama kosong menampilkan pengingat", async () => {
+    const { user } = renderApp("/");
+    await user.click(screen.getByRole("button", { name: "Mulai" }));
+    expect(screen.getByText(/Yey, kalian hebat! Semangat sekali!/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Lanjut" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/belum tertulis/);
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
-  it("TC-004: sesi valid tersimpan dan peta terbuka; urutan membaca dapat diubah", async () => {
-    const { user } = renderApp("/kelompok");
-    await user.type(screen.getByLabelText("Nama regu"), "Pelangi");
-    for (const [index, name] of ["Ani", "Budi", "Citra", "Dodi"].entries()) {
-      await user.type(screen.getByRole("textbox", { name: new RegExp(`^Anggota ${index + 1}`) }), name);
-    }
-    await user.click(screen.getByRole("button", { name: "Turunkan urutan anggota 1" }));
-    await user.click(screen.getByRole("radio", { name: "Pilih Citra sebagai ketua" }));
-    await user.click(screen.getByRole("button", { name: "Lanjut ke Peta" }));
-
-    expect(screen.getByRole("heading", { name: /Peta Utama/ })).toBeInTheDocument();
+  it("TC-004: nama terisi → sesi tersimpan dan peta terbuka dengan sapaan personal", async () => {
+    const { user } = renderApp("/");
+    await user.click(screen.getByRole("button", { name: "Mulai" }));
+    await user.type(screen.getByLabelText("Nama Siswa / Nama Kelompok"), "Regu Pelangi");
+    await user.type(screen.getByRole("textbox", { name: "Anggota 1" }), "Ani");
+    await user.type(screen.getByRole("textbox", { name: "Anggota 2" }), "Budi");
+    await user.click(screen.getByRole("button", { name: "Lanjut" }));
+    expect(screen.getByRole("heading", { name: /Halo, Regu Pelangi/ })).toBeInTheDocument();
     const stored = readStored();
-    expect(stored.activeSession?.groupName).toBe("Pelangi");
-    expect(stored.activeSession?.leader).toBe("Citra");
-    expect(stored.activeSession?.readingOrder).toEqual(["Budi", "Ani", "Citra", "Dodi"]);
+    expect(stored.activeSession?.groupName).toBe("Regu Pelangi");
+    expect(stored.activeSession?.readingOrder).toEqual(["Ani", "Budi"]);
   });
 
-  it("halaman pos tanpa sesi diarahkan ke formulir kelompok", () => {
+  it("halaman Tentang Pengembang menampilkan identitas", () => {
+    renderApp("/pengembang");
+    expect(screen.getByRole("heading", { name: /Tentang Pengembang/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Rahima Aliya Noor Sya'ban" })).toBeInTheDocument();
+  });
+
+  it("halaman pos tanpa sesi diarahkan ke halaman pembuka", () => {
     renderApp("/pos/gerbang-huruf");
-    expect(screen.getByRole("heading", { name: "Identitas & Kelompok" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mulai" })).toBeInTheDocument();
   });
 });
 
-describe("Peta", () => {
+describe("L-02 Peta & L-03 Panduan", () => {
   it("TC-005: keempat pos tampil dan dapat dibuka", async () => {
     seedSession();
     const { user } = renderApp("/peta");
@@ -54,26 +57,35 @@ describe("Peta", () => {
     expect(links).toHaveLength(4);
     expect(links[0]).toHaveAccessibleName(/Pos 1.*Belum dimulai.*Disarankan/);
     await user.click(within(map).getByRole("link", { name: /Pos 3/ }));
-    expect(screen.getByRole("heading", { name: /Kampung Kata/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Kampung Cerita/ })).toBeInTheDocument();
   });
 
-  it("TC-015: sesi dipulihkan setelah muat ulang dan tombol Lanjutkan Sesi tersedia", () => {
+  it("Panduan & CP/ITP memiliki dua tab dan tombol Kembali ke Peta", async () => {
+    seedSession();
+    const { user } = renderApp("/peta");
+    await user.click(screen.getByRole("link", { name: /Panduan & CP\/ITP/ }));
+    expect(screen.getByRole("tab", { name: "Cara Bermain & Tombol" })).toHaveAttribute("aria-selected", "true");
+    await user.click(screen.getByRole("tab", { name: /Tujuan Belajar/ }));
+    expect(screen.getByText("Indikator Tujuan Pembelajaran")).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Kembali ke Peta" }));
+    expect(screen.getByRole("heading", { name: /Halo, Regu Pelangi/ })).toBeInTheDocument();
+  });
+
+  it("TC-015: sesi dipulihkan dan tombol Lanjutkan tersedia", () => {
     seedSession();
     renderApp("/");
-    expect(screen.getByRole("button", { name: "Lanjutkan Sesi" })).toBeInTheDocument();
-    expect(screen.getByText(/Regu Pelangi/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Lanjutkan Petualangan" })).toBeInTheDocument();
   });
 
-  it("TC-016: mulai kelompok baru meminta konfirmasi lalu menghapus sesi lama", async () => {
+  it("TC-016: mulai dengan nama baru meminta konfirmasi lalu menghapus sesi lama", async () => {
     seedSession({ completeAll: true });
     const { user } = renderApp("/");
-    await user.click(screen.getByRole("button", { name: "Mulai Kelompok Baru" }));
-    const dialog = screen.getByRole("dialog");
-    await user.click(within(dialog).getByRole("button", { name: "Batal" }));
+    await user.click(screen.getByRole("button", { name: "Mulai dengan Nama Baru" }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Batal" }));
     expect(window.localStorage.getItem(STORAGE_KEY)).not.toBeNull();
-    await user.click(screen.getByRole("button", { name: "Mulai Kelompok Baru" }));
+    await user.click(screen.getByRole("button", { name: "Mulai dengan Nama Baru" }));
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Ya, Mulai Baru" }));
-    expect(screen.getByRole("heading", { name: "Identitas & Kelompok" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Nama Siswa / Nama Kelompok")).toBeInTheDocument();
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
@@ -85,153 +97,135 @@ describe("Peta", () => {
   });
 });
 
-describe("Pos 1", () => {
-  it("TC-006/TC-018: kartu huruf merespons, audio tersedia, gagal putar ditangani ramah", async () => {
+describe("Pos 1–3: pembahasan lalu misi", () => {
+  it("TC-006/TC-018: kartu huruf merespons; gagal putar ditangani ramah", async () => {
     seedSession();
     const { user, manager } = renderApp("/pos/gerbang-huruf");
+    expect(screen.getByText(/Di Pos 1 ini kita bahas huruf dulu ya!/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Kartu huruf q" }));
-    expect(screen.getByRole("button", { name: /^Kartu huruf q/ })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText(/perut bulat di kiri atas/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Kartu huruf q" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Huruf yang dipilih")).toHaveTextContent(/lengkungan berlawanan/);
     expect(manager.getState().currentSrc).toMatch(/audio\/letters\/q\.mp3$/);
-    // Di jsdom elemen audio tidak tersedia → diperlakukan seperti file gagal dimuat.
     await user.click(screen.getByRole("button", { name: "Dengar bunyi huruf q" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Suara belum bisa diputar");
-    expect(screen.queryByText("Audio belum tersedia")).toBeNull();
   });
 
-  it("membuka keenam kartu fokus menyelesaikan aktivitas kenali huruf", async () => {
+  it("TC-007/TC-008/TC-011: Misi Bunyi memberi umpan balik pemandu, bisa coba lagi, pos selesai", async () => {
     seedSession();
     const { user } = renderApp("/pos/gerbang-huruf");
-    for (const id of ["b", "d", "p", "q", "ng", "ny"]) {
-      await user.click(screen.getByRole("button", { name: new RegExp(`^Kartu huruf ${id}`) }));
-    }
-    expect(readStored().progress?.stations["gerbang-huruf"].completedActivityIds).toContain("s1-kenali-huruf");
-  });
-
-  it("TC-007/TC-008/TC-011: kuis memberi umpan balik, bisa coba lagi, dan pos selesai", async () => {
-    seedSession();
-    const { user } = renderApp("/pos/gerbang-huruf");
-    for (const id of ["b", "d", "p", "q", "ng", "ny"]) {
-      await user.click(screen.getByRole("button", { name: new RegExp(`^Kartu huruf ${id}`) }));
-    }
-    await user.click(screen.getByRole("button", { name: "Mulai Latihan Bunyi" }));
+    await user.click(screen.getByRole("button", { name: "Mulai Misi Bunyi" }));
     const dialog = screen.getByRole("dialog");
-
     await user.click(within(dialog).getByRole("button", { name: "d" }));
-    expect(within(dialog).getByText("Coba lagi")).toBeInTheDocument();
-    expect(within(dialog).getByText(/Petunjuk:/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/yang ini masih salah ya/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
 
     const answers = ["b", "d", "p", "q", "a", "ng", "ny"];
     for (const [index, answer] of answers.entries()) {
       await user.click(within(dialog).getByRole("button", { name: answer }));
-      expect(within(dialog).getByText("Benar!")).toBeInTheDocument();
-      await user.click(
-        within(dialog).getByRole("button", { name: index === answers.length - 1 ? "Selesai" : "Soal Berikutnya" }),
-      );
+      expect(within(dialog).getByText(/Wah, pintar sekali!/)).toBeInTheDocument();
+      await user.click(within(dialog).getByRole("button", { name: index === answers.length - 1 ? "Selesai" : "Soal Berikutnya" }));
     }
-    expect(within(dialog).getByText("Latihan selesai!")).toBeInTheDocument();
+    expect(within(dialog).getByRole("link", { name: /Lanjut ke Pos 2/ })).toBeInTheDocument();
     const station = readStored().progress?.stations["gerbang-huruf"];
     expect(station?.completed).toBe(true);
     expect(station?.attempts).toBe(1);
   });
-});
 
-describe("Pos 2", () => {
-  it("TC-009: merangkai suku kata dengan klik, hapus, dan periksa", async () => {
+  it("TC-009: Misi Kata merangkai suku kata dengan klik, hapus, dan periksa", async () => {
     seedSession();
     const { user } = renderApp("/pos/hutan-suku-kata");
-    await user.click(screen.getByRole("button", { name: "Suku kata ju" }));
-    await user.click(screen.getByRole("button", { name: "Suku kata ba" }));
-    await user.click(screen.getByRole("button", { name: "Periksa" }));
-    expect(screen.getByText(/Susunannya belum pas/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Coba Lagi" }));
-
-    await user.click(screen.getByRole("button", { name: "Suku kata ci" }));
-    await user.click(screen.getByRole("button", { name: "Hapus Satu" }));
-    await user.click(screen.getByRole("button", { name: "Suku kata ba" }));
-    await user.click(screen.getByRole("button", { name: "Suku kata ju" }));
-    await user.click(screen.getByRole("button", { name: "Periksa" }));
-    expect(screen.getByText(/ba-ju menjadi baju/)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Gambar baju" })).toHaveAttribute("src", expect.stringMatching(/kata-baju\.svg$/));
+    await user.click(screen.getByRole("button", { name: "Mulai Misi Kata" }));
+    const dialog = screen.getByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "Suku kata ju" }));
+    await user.click(within(dialog).getByRole("button", { name: "Suku kata ba" }));
+    await user.click(within(dialog).getByRole("button", { name: "Periksa" }));
+    expect(within(dialog).getByText(/susunan ini masih salah ya/)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
+    await user.click(within(dialog).getByRole("button", { name: "Suku kata ci" }));
+    await user.click(within(dialog).getByRole("button", { name: "Hapus Satu" }));
+    await user.click(within(dialog).getByRole("button", { name: "Suku kata ba" }));
+    await user.click(within(dialog).getByRole("button", { name: "Suku kata ju" }));
+    await user.click(within(dialog).getByRole("button", { name: "Periksa" }));
+    expect(within(dialog).getByText(/Keren banget!/)).toBeInTheDocument();
   });
-});
 
-describe("Pos 3", () => {
-  it("FR-06: kata sulit membuka arti, audio cerita punya fallback, baca bergantian", async () => {
+  it("FR-06: kata sulit membuka arti; tombol Dengarkan Cerita & Mulai Misi Cerita tersedia", async () => {
     seedSession();
     const { user } = renderApp("/pos/kampung-cerita");
-    expect(screen.getByRole("img", { name: /Ilustrasi Dina/ })).toHaveAttribute("src", expect.stringMatching(/cerita-rumah-sehat\.svg$/));
-    await user.click(screen.getByRole("button", { name: "Putar Cerita" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Suara cerita belum bisa diputar");
     await user.click(screen.getByRole("button", { name: /^sabun/ }));
     expect(screen.getByRole("dialog", { name: "Arti kata sabun" })).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog", { name: "Arti kata sabun" })).toBeNull();
-
-    expect(screen.getAllByText("Ani").length).toBeGreaterThan(0);
-    for (let i = 0; i < 4; i += 1) await user.click(screen.getByRole("button", { name: "Sudah dibaca" }));
-    expect(screen.getByText("Dibaca Ani")).toBeInTheDocument();
-    expect(screen.getByText("Dibaca Dodi")).toBeInTheDocument();
-    expect(readStored().progress?.stations["kampung-cerita"].completedActivityIds).toContain("s3-baca-bergantian");
+    await user.click(screen.getByRole("button", { name: "Dengarkan Cerita" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Suara cerita belum bisa diputar");
+    expect(screen.getAllByText(/Giliran membaca/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Mulai Misi Cerita" })).toBeInTheDocument();
   });
 });
 
-describe("Pos 4, checkpoint, apresiasi, refleksi", () => {
-  it("TC-012: checkpoint belum tuntas menampilkan penyemangat dan daftar misi", async () => {
+describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
+  const answerQuiz = async (user: ReturnType<typeof renderApp>["user"], wrong: string[] = []) => {
+    for (const question of EVALUATION_QUIZ) {
+      const group = screen.getByRole("group", { name: new RegExp(question.prompt.replace(/[?.]/g, "\\$&")) });
+      const option = wrong.includes(question.id)
+        ? question.options.find((o) => o.id !== question.correctOptionId)!
+        : question.options.find((o) => o.id === question.correctOptionId)!;
+      await user.click(within(group).getByRole("button", { name: option.label }));
+    }
+  };
+
+  it("Kirim Cerita: urutan salah → coba lagi; urutan tepat → kuis terbuka", async () => {
     seedSession();
     const { user } = renderApp("/pos/puncak-tantangan");
-    await user.click(screen.getByRole("button", { name: /Periksa Kesiapan/ }));
-    const dialog = screen.getByRole("dialog", { name: "Sedikit lagi!" });
-    expect(within(dialog).getByText(/Selesaikan semua soal Latihan Bunyi/)).toBeInTheDocument();
-    expect(readStored()?.progress?.checkpointPassed ?? false).toBe(false);
+    expect(screen.getByText(/Kuis terbuka setelah cerita kalian tepat/)).toBeInTheDocument();
+    for (const text of ["Ibu menyapu", "Dina bangun", "Dina membantu", "Dina mencuci"]) {
+      await user.click(screen.getByRole("button", { name: new RegExp(text) }));
+    }
+    await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
+    expect(screen.getByText(/cerita kalian masih salah atau belum pas/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Coba Lagi" }));
+    for (const text of ["Dina bangun", "Dina mencuci", "Ibu menyapu", "Dina membantu"]) {
+      await user.click(screen.getByRole("button", { name: new RegExp(text) }));
+    }
+    await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
+    expect(screen.getByText(/Cerita kalian sudah tepat!/)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /Mana huruf d/ })).toBeInTheDocument();
   });
 
-  it("FR-07: perasaan memberi pesan sesuai pilihan; misi menulis divalidasi", async () => {
-    seedSession();
+  it("TC-012/L-09: skor < 70 membuka pop-up remedial dengan Ulang Kuis", async () => {
+    seedSession({ retellDone: true });
     const { user } = renderApp("/pos/puncak-tantangan");
-    await user.click(screen.getByRole("radio", { name: /Masih Bingung/ }));
-    expect(screen.getByText(/Tidak apa-apa merasa bingung/)).toBeInTheDocument();
-    await user.click(screen.getByRole("radio", { name: "Menulis" }));
-    await user.click(screen.getByRole("button", { name: "Simpan Tulisan" }));
-    expect(screen.getByText("Tulis paling sedikit satu kata, ya.")).toBeInTheDocument();
-    await user.type(screen.getByLabelText(/Tulis 1–2 kata/), "Aku cuci tangan.");
-    await user.click(screen.getByRole("button", { name: "Simpan Tulisan" }));
-    const stored = readStored();
-    expect(stored.progress?.mission).toEqual({ mode: "write", text: "Aku cuci tangan." });
-    expect(stored.reflection?.feeling).toBe("confused");
+    expect(screen.getByRole("button", { name: /Lihat Skor/ })).toBeDisabled();
+    await answerQuiz(user, ["e1", "e2"]);
+    await user.click(screen.getByRole("radio", { name: /Mulai Bisa/ }));
+    expect(screen.getByText(/Sedikit latihan lagi/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Lihat Skor/ }));
+    const dialog = screen.getByRole("dialog", { name: "Tetap semangat!" });
+    expect(dialog).toHaveTextContent("SKOR KAMU: 60");
+    await user.click(within(dialog).getByRole("button", { name: "Ulang Kuis" }));
+    expect(readStored().progress?.evaluation).toEqual({ answers: {}, score: null });
   });
 
-  it("TC-013/TC-014: semua tuntas → apresiasi → jurnal tersimpan → selesai", async () => {
-    seedSession({ completeAll: true });
+  it("TC-013/L-08: skor ≥ 70 membuka sertifikat dengan nama kelompok", async () => {
+    seedSession({ retellDone: true });
     const { user } = renderApp("/pos/puncak-tantangan");
-    await user.click(screen.getByRole("button", { name: /Periksa Kesiapan/ }));
-    expect(screen.getByRole("heading", { name: "Kalian Hebat!" })).toBeInTheDocument();
-    expect(screen.getByText("Misi Pengayaan")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("link", { name: "Isi Jurnal Refleksi" }));
-    await user.click(screen.getByRole("button", { name: /Simpan Jurnal/ }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Pilih perasaan");
-
+    await answerQuiz(user, ["e1"]);
     await user.click(screen.getByRole("radio", { name: /Senang & Lancar/ }));
-    await user.type(screen.getByLabelText(/paling kalian sukai/), "Merangkai suku kata");
-    await user.click(screen.getByRole("checkbox", { name: /Kampung Cerita/ }));
-    await user.type(screen.getByLabelText(/janji latihan/), "Membaca setiap hari");
-    await user.click(screen.getByRole("button", { name: /Simpan Jurnal/ }));
-
-    expect(screen.getByRole("heading", { name: "Petualangan Selesai!" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Lihat Skor/ }));
+    expect(screen.getByText("Petualang Membaca Hebat")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Sertifikat Penghargaan" })).toHaveTextContent("Regu Pelangi");
+    expect(screen.getByText(/SKOR KAMU:/)).toHaveTextContent("80");
+    expect(screen.getByRole("button", { name: /Unduh \/ Cetak Sertifikat/ })).toBeInTheDocument();
     const stored = readStored();
-    expect(stored.reflection).toMatchObject({
-      feeling: "happy",
-      note: "Merangkai suku kata",
-      practiceAreas: ["kampung-cerita"],
-      commitment: "Membaca setiap hari",
-    });
-    expect(stored.progress?.journeyCompletedAt).toBeTruthy();
+    expect(stored.progress?.evaluation.score).toBe(80);
+    expect(stored.reflection?.feeling).toBe("happy");
+    expect(stored.progress?.stations["puncak-tantangan"].completed).toBe(true);
   });
 
-  it("apresiasi terkunci sebelum checkpoint tuntas", () => {
-    seedSession();
-    renderApp("/apresiasi");
-    expect(screen.getByRole("heading", { name: "Apresiasi belum terbuka" })).toBeInTheDocument();
+  it("sertifikat terkunci jika skor belum mencapai 70", () => {
+    seedSession({ score: 40 });
+    renderApp("/sertifikat");
+    expect(screen.getByRole("heading", { name: "Sertifikat belum terbuka" })).toBeInTheDocument();
   });
 });

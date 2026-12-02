@@ -2,6 +2,8 @@
 
 > Dokumen ini adalah sumber instruksi utama untuk pengembangan aplikasi **Peta Petualangan Membaca**. Baca seluruh dokumen ini sebelum mengubah kode. Jika ada konflik antara asumsi implementasi dan kebutuhan pembelajaran di sini, utamakan kebutuhan pembelajaran dan tandai konflik tersebut untuk ditinjau.
 
+> **Pembaruan 3 Desember 2026 (storyboard revisi "STORYBOARD RAHIMA ALIYA"):** alur mengikuti layar L-01–L-09 (identitas cukup Nama Siswa/Nama Kelompok; tiap pos pembahasan dulu lalu misi; Pos 4 berisi Kirim Cerita, Kuis Evaluasi Akhir berskor 0–100, sertifikat jika skor ≥ 70, pop-up remedial jika < 70). Ambang skor 70 ditetapkan penyusun bahan ajar sehingga menggantikan larangan ambang numerik di §2.5/§4.4/FR-08. Halaman depan memuat identitas pengembang (Rahima Aliya Noor Sya'ban) dan halaman "Tentang Pengembang". Suara pemandu berupa suara anak; palet warna dibuat lebih ceria (lihat `docs/TECHNICAL_ARCHITECTURE.md`).
+>
 > **Pembaruan keputusan pemilik proyek (29 November 2026):** materi pada `src/data/` ditetapkan final (`approved`) dan lencana draf dihapus. Audio dibuat dengan suara TTS Bahasa Indonesia dan ilustrasi SVG dibuat sendiri (lihat `docs/ASSET_MANIFEST.md`). Aplikasi dideploy ke GitHub Pages. Ketentuan §1.6, §1.7, dan §11 tentang draf/placeholder digantikan oleh keputusan ini.
 
 ## 1. Peran dan aturan kerja Claude Code

@@ -7,7 +7,6 @@ const sampleState = () => ({
   activeSession: {
     id: "s1",
     groupName: "Pelangi",
-    leader: "Ani",
     members: ["Ani", "Budi", "Citra", "Dodi"],
     readingOrder: ["Ani", "Budi", "Citra", "Dodi"],
     createdAt: "2026-01-01T00:00:00.000Z",
@@ -21,12 +20,12 @@ afterEach(() => vi.restoreAllMocks());
 describe("storage", () => {
   it("TC-015: state tersimpan dapat dipulihkan", () => {
     const state = sampleState();
-    state.progress.stations["gerbang-huruf"].completedActivityIds = ["s1-kenali-huruf"];
+    state.progress.stations["gerbang-huruf"].completedActivityIds = ["s1-misi-bunyi"];
     expect(saveState(state)).toBe(true);
     const loaded = loadState();
     expect(loaded.status).toBe("restored");
     expect(loaded.state.activeSession?.groupName).toBe("Pelangi");
-    expect(loaded.state.progress?.stations["gerbang-huruf"].completedActivityIds).toEqual(["s1-kenali-huruf"]);
+    expect(loaded.state.progress?.stations["gerbang-huruf"].completedActivityIds).toEqual(["s1-misi-bunyi"]);
   });
 
   it("tanpa data → status empty", () => {
@@ -41,13 +40,14 @@ describe("storage", () => {
   });
 
   it("bentuk data salah dianggap rusak", () => {
-    expect(parseState(JSON.stringify({ schemaVersion: 1, activeSession: { id: 3 }, progress: null, reflection: null })).status).toBe(
+    expect(parseState(JSON.stringify({ schemaVersion: 2, activeSession: { id: 3 }, progress: null, reflection: null })).status).toBe(
       "corrupted",
     );
   });
 
-  it("versi skema tidak dikenal ditangani", () => {
+  it("versi skema lama/tidak dikenal ditangani", () => {
     expect(parseState(JSON.stringify({ schemaVersion: 99 })).status).toBe("unsupported-version");
+    expect(parseState(JSON.stringify({ schemaVersion: 1 })).status).toBe("unsupported-version");
   });
 
   it("localStorage gagal → saveState mengembalikan false tanpa melempar", () => {

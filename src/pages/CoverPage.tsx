@@ -1,100 +1,197 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import { Play, UsersRound, Volume2 } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router";
+import { ArrowRight, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { SoundToggle } from "../components/audio/SoundToggle";
+import { GuideBubble } from "../components/guide/GuideBubble";
 import { CoverScene } from "../components/illustrations/CoverScene";
-import { CompassLogo } from "../components/layout/CompassLogo";
 import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
 import { ConfirmationDialog } from "../components/ui/ConfirmationDialog";
-import { OPENING_AUDIO } from "../data/assetManifest";
+import { guideLine } from "../data/assetManifest";
+import { DEVELOPER } from "../data/developer";
 import { OPENING } from "../data/journey";
 import { useAudioManager } from "../hooks/useAudio";
 import { useSession } from "../hooks/useSession";
+import type { NarrationKey } from "../types/content";
+import { filledMembers, hasErrors, MAX_MEMBERS, validateIdentity, type IdentityErrors } from "../utils/groupValidation";
 import { countCompletedStations } from "../utils/progress";
+import { cn } from "../utils/cn";
 
+type Stage = "greet" | "name";
+
+/** L-01: Halaman Pembuka & Identitas Kelompok. */
 export function CoverPage() {
   const navigate = useNavigate();
   const audio = useAudioManager();
-  const { state, resetSession } = useSession();
-  const [confirmNew, setConfirmNew] = useState(false);
+  const { state, startSession, resetSession } = useSession();
   const session = state.activeSession;
+  const [stage, setStage] = useState<Stage>("greet");
+  const [guide, setGuide] = useState<NarrationKey>("sapaan");
+  const [name, setName] = useState("");
+  const [members, setMembers] = useState<string[]>(Array(MAX_MEMBERS).fill(""));
+  const [errors, setErrors] = useState<IdentityErrors>({});
+  const [confirmNew, setConfirmNew] = useState(false);
 
-  const start = () => {
-    // Audio hanya diputar setelah klik (tidak ada autoplay).
-    audio.play(OPENING_AUDIO.start, "effect:start", "effect");
-    navigate(session ? ROUTES.map : ROUTES.group);
+  const say = (key: NarrationKey) => {
+    setGuide(key);
+    audio.play(guideLine(key).audioSrc, `guide:${key}`, "effect");
   };
 
-  const startNewGroup = () => {
-    resetSession();
-    setConfirmNew(false);
-    navigate(ROUTES.group);
+  const start = () => {
+    setStage("name");
+    say("setelahMulai");
+  };
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const result = validateIdentity(name, members);
+    setErrors(result);
+    if (hasErrors(result)) {
+      if (result.name) say("namaKosong");
+      return;
+    }
+    const filled = filledMembers(members);
+    startSession({ groupName: name.trim().replace(/\s+/g, " "), members: filled, readingOrder: filled });
+    say("namaTerisi");
+    navigate(ROUTES.map);
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
-      <StorageNotice />
-      <div className="relative flex flex-1 flex-col">
-        <CoverScene className="absolute inset-0 h-full w-full" />
-        <div className="absolute right-6 top-5 z-10 flex gap-2">
-          {OPENING_AUDIO.greeting && (
-            <Button
-              variant="secondary"
-              onClick={() => audio.play(OPENING_AUDIO.greeting, "opening:greeting")}
-              icon={<Volume2 size={20} aria-hidden="true" />}
-            >
-              Dengar Sapaan
-            </Button>
-          )}
-          <SoundToggle />
-        </div>
-        <main className="relative z-10 mx-auto flex w-full max-w-[var(--content-width)] flex-1 flex-col items-center px-6 pb-10 pt-10 text-center lg:pt-12">
-          <div className="flex flex-col items-center gap-3 rounded-popup bg-surface/90 px-10 py-7 shadow-popup backdrop-blur-sm animate-pop-in">
-            <CompassLogo size={64} />
-            <h1 className="text-display font-extrabold text-text">{OPENING.title}</h1>
-            <p className="text-h3 font-bold text-forest">{OPENING.subtitle}</p>
-          </div>
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#bfe5ff]">
+      <CoverScene className="absolute inset-0 h-full w-full" />
+      <div className="relative z-10">
+        <StorageNotice />
+      </div>
+      <div className="absolute right-5 top-4 z-20">
+        <SoundToggle />
+      </div>
 
-          <div className="mt-auto flex flex-col items-center gap-3 pt-10">
+      <main className="relative z-10 mx-auto flex w-full max-w-[var(--content-width)] flex-1 flex-col items-center gap-4 px-6 pb-4 pt-8 text-center">
+        <div className="animate-pop-in">
+          <p className="mx-auto mb-1 inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-1 text-[16px] font-extrabold text-grape-dark shadow-card">
+            <Sparkles size={18} aria-hidden="true" /> {OPENING.topic}
+          </p>
+          <h1 className="title-candy text-[58px] font-black leading-[1.1]">{OPENING.title}</h1>
+          <p className="mt-2 inline-block rounded-full bg-ocean-dark px-5 py-1.5 text-[20px] font-extrabold text-white shadow-[0_4px_0_#114a80]">
+            {OPENING.subtitle}
+          </p>
+        </div>
+
+        <section className="grid w-full max-w-[980px] items-end gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <GuideBubble line={session ? "sapaan" : guide} mood={stage === "name" ? "cheer" : "wave"} size="lg" className="text-left" />
+
+          <div className="mb-4 rounded-[28px] border-4 border-surface bg-surface/95 p-5 text-left shadow-popup">
             {session ? (
-              <div className="flex flex-col items-center gap-3 rounded-card bg-surface/95 p-5 shadow-card">
+              <div className="flex flex-col gap-3">
                 <p className="text-[18px]">
-                  Sesi tersimpan: <strong>Regu {session.groupName}</strong> · {countCompletedStations(state.progress)} dari 4
-                  pos selesai
+                  Halo, <strong className="text-orange-dark">{session.groupName}</strong>! Petualanganmu tersimpan ·{" "}
+                  {countCompletedStations(state.progress)} dari 4 pos selesai.
                 </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  <Button size="lg" onClick={start} icon={<Play size={22} aria-hidden="true" />}>
-                    Lanjutkan Sesi
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="secondary"
-                    onClick={() => setConfirmNew(true)}
-                    icon={<UsersRound size={22} aria-hidden="true" />}
-                  >
-                    Mulai Kelompok Baru
-                  </Button>
-                </div>
+                <Button size="lg" onClick={() => navigate(ROUTES.map)} icon={<Play size={22} aria-hidden="true" />}>
+                  Lanjutkan Petualangan
+                </Button>
+                <Button variant="secondary" onClick={() => setConfirmNew(true)} icon={<UsersRound size={20} aria-hidden="true" />}>
+                  Mulai dengan Nama Baru
+                </Button>
+              </div>
+            ) : stage === "greet" ? (
+              <div className="flex flex-col items-center gap-3 py-2 text-center">
+                <p className="text-[18px] font-bold">Siap berpetualang membaca hari ini?</p>
+                <Button size="lg" onClick={start} className="min-w-60 text-[26px]" icon={<Play size={26} aria-hidden="true" />}>
+                  {OPENING.startLabel}
+                </Button>
               </div>
             ) : (
-              <Button size="lg" onClick={start} className="min-w-56 text-[24px]" icon={<Play size={26} aria-hidden="true" />}>
-                {OPENING.startLabel}
-              </Button>
+              <form onSubmit={submit} noValidate className="flex flex-col gap-3 animate-fade-in">
+                <label htmlFor="nama-kelompok" className="text-[20px] font-extrabold text-ocean-dark">
+                  {OPENING.nameLabel}
+                </label>
+                <input
+                  id="nama-kelompok"
+                  value={name}
+                  maxLength={40}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder={OPENING.namePlaceholder}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "nama-error" : undefined}
+                  autoComplete="off"
+                  autoFocus
+                  className={cn(
+                    "w-full rounded-input border-[3px] bg-surface px-4 py-3 text-[22px] font-bold focus:border-ocean focus:outline-none",
+                    errors.name ? "border-error" : "border-sun",
+                  )}
+                />
+                {errors.name && (
+                  <p id="nama-error" role="alert" className="text-[16px] font-bold text-error">
+                    {errors.name}
+                  </p>
+                )}
+                <details className="rounded-card bg-lilac/70 px-4 py-2">
+                  <summary className="cursor-pointer text-[16px] font-extrabold text-grape-dark">
+                    + {OPENING.membersLabel}
+                  </summary>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {members.map((value, index) => (
+                      <input
+                        key={index}
+                        aria-label={`Anggota ${index + 1}`}
+                        placeholder={`Anggota ${index + 1}`}
+                        value={value}
+                        maxLength={20}
+                        onChange={(event) => {
+                          const next = [...members];
+                          next[index] = event.target.value;
+                          setMembers(next);
+                        }}
+                        className="rounded-input border-2 border-grape/30 bg-surface px-3 py-2 text-[17px] focus:border-grape focus:outline-none"
+                      />
+                    ))}
+                  </div>
+                  {errors.members && (
+                    <p role="alert" className="mt-1 text-[15px] font-bold text-error">
+                      {errors.members}
+                    </p>
+                  )}
+                </details>
+                <Button type="submit" size="lg" icon={<ArrowRight size={22} aria-hidden="true" />}>
+                  {OPENING.continueLabel}
+                </Button>
+              </form>
             )}
           </div>
-        </main>
-      </div>
+        </section>
+
+        <footer className="mt-auto flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/90 py-2 pl-3 pr-2 shadow-card">
+          <span className="flex size-9 items-center justify-center rounded-full bg-berry text-white" aria-hidden="true">
+            <UserRound size={20} />
+          </span>
+          <p className="text-[16px]">
+            <span className="font-semibold text-muted">Dikembangkan oleh: </span>
+            <strong>{DEVELOPER.name}</strong>
+          </p>
+          <Link
+            to={ROUTES.developer}
+            className="rounded-full bg-grape-dark px-4 py-1.5 text-[15px] font-extrabold text-white shadow-[0_3px_0_#45289c] hover:brightness-110"
+          >
+            Tentang Pengembang
+          </Link>
+        </footer>
+      </main>
 
       <ConfirmationDialog
         open={confirmNew}
-        title="Mulai kelompok baru?"
-        message={`Progres dan refleksi Regu ${session?.groupName ?? ""} akan dihapus dari perangkat ini. Lanjutkan?`}
+        title="Mulai dengan nama baru?"
+        message={`Progres ${session?.groupName ?? ""} akan dihapus dari perangkat ini. Lanjutkan?`}
         confirmLabel="Ya, Mulai Baru"
         danger
         onCancel={() => setConfirmNew(false)}
-        onConfirm={startNewGroup}
+        onConfirm={() => {
+          resetSession();
+          setConfirmNew(false);
+          setStage("name");
+          say("setelahMulai");
+        }}
       />
     </div>
   );

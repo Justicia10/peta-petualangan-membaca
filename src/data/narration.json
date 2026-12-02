@@ -1,0 +1,79 @@
+{
+  "sapaan": {
+    "text": "Halo teman-teman! Sudah siap mau belajar? Kalau sudah siap, coba klik Mulai ya!"
+  },
+  "setelahMulai": {
+    "text": "Yey, kalian hebat! Semangat sekali! Nah, selanjutnya kita beri nama terlebih dahulu. Sekarang tulis nama kalian atau nama kelompok ya. Kalau sudah, klik Lanjut ya!"
+  },
+  "namaKosong": {
+    "text": "Ups, nama kalian belum tertulis nih! Yuk ketik nama kalian atau nama kelompok dulu ya, lalu klik Lanjut!"
+  },
+  "namaTerisi": {
+    "text": "Yey, kalian hebat! Sekarang kalian lanjut ke tahap petualangan pertama ya!"
+  },
+  "peta": {
+    "text": "Ini adalah Peta Petualangan kita! Di setiap pos nanti kita belajar pembahasannya dulu, baru mengerjakan misinya. Sekarang, coba klik Pos 1: Gerbang Huruf ya!",
+    "speech": "Ini adalah Peta Petualangan kita! Di setiap pos nanti kita belajar pembahasannya dulu, baru mengerjakan misinya. Sekarang, coba klik Pos satu, Gerbang Huruf ya!"
+  },
+  "panduan": {
+    "text": "Ketuk gambar speaker kalau kalian ingin mendengar penjelasan pemandu ya. Kalau sudah paham, klik Kembali ke Peta!"
+  },
+  "pos1Pembahasan": {
+    "text": "Di Pos 1 ini kita bahas huruf dulu ya! Lihat, huruf b punya perut di kanan bawah seperti bola, sedangkan d perutnya di kiri bawah. Huruf p tangkainya turun ke bawah, dan q tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan ng dan ny seperti pada nga-ji dan nya-pu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya!",
+    "speech": "Di Pos satu ini kita bahas huruf dulu ya! Lihat, huruf be, punya perut di kanan bawah seperti bola, sedangkan de, perutnya di kiri bawah. Huruf pe, tangkainya turun ke bawah, dan ki, tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan, nga, dan nya, seperti pada ngaji, dan nyapu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya!"
+  },
+  "pos1Benar": { "text": "Wah, pintar sekali! Kalian sudah paham bentuk dan bunyinya!" },
+  "pos1Salah": {
+    "text": "Wah, yang ini masih salah ya. Tidak apa-apa! Ingat lagi pembahasan tadi, klik tombol suaranya sekali lagi, lalu coba pilih lagi ya! Pasti bisa!"
+  },
+  "pos1Selesai": {
+    "text": "Wah, pintar sekali! Kalian sudah paham bentuk dan bunyinya! Yuk klik Lanjut ke Pos 2!",
+    "speech": "Wah, pintar sekali! Kalian sudah paham bentuk dan bunyinya! Yuk klik Lanjut ke Pos dua!"
+  },
+  "pos2Pembahasan": {
+    "text": "Sekarang kita bahas suku kata dulu ya! Kalau huruf-huruf digabung, jadilah suku kata. Contohnya: ba digabung ju dibaca baju; cu digabung ci dibaca cuci; nga digabung ji dibaca ngaji; nya digabung pu dibaca nyapu; dan se digabung hat dibaca sehat. Klik gambarnya untuk mendengar bunyi suku katanya dulu, baru klik Mulai Misi Kata ya!",
+    "speech": "Sekarang kita bahas suku kata dulu ya! Kalau huruf-huruf digabung, jadilah suku kata. Contohnya: ba, digabung ju, dibaca baju. Cu, digabung ci, dibaca cuci. Nga, digabung ji, dibaca ngaji. Nya, digabung pu, dibaca nyapu. Dan se, digabung hat, dibaca sehat. Klik gambarnya untuk mendengar bunyi suku katanya dulu, baru klik Mulai Misi Kata ya!"
+  },
+  "pos2Benar": { "text": "Keren banget! Kalian hebat menggabungkan suku katanya!" },
+  "pos2Salah": {
+    "text": "Hmm, susunan ini masih salah ya. Jangan menyerah! Lihat gambarnya dan ingat contoh pembahasan suku kata tadi, lalu coba pilih lagi bersama temanmu ya!"
+  },
+  "pos2Selesai": {
+    "text": "Keren banget! Kalian hebat menggabungkan suku katanya! Yuk klik Lanjut ke Pos 3!",
+    "speech": "Keren banget! Kalian hebat menggabungkan suku katanya! Yuk klik Lanjut ke Pos tiga!"
+  },
+  "pos3Pembahasan": {
+    "text": "Kita sampai di Kampung Cerita! Sebelum menjawab soal, baca dulu ceritanya bergantian bersama teman satu kelompokmu ya, teman yang lain menyimak. Kalau ada kata yang belum tahu artinya, klik katanya untuk melihat penjelasan, atau klik Dengarkan Cerita. Sudah paham isinya? Klik Mulai Misi Cerita ya!"
+  },
+  "pos3Benar": { "text": "Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak!" },
+  "pos3Salah": {
+    "text": "Jawaban itu masih salah ya, teman-teman. Tidak apa-apa! Yuk baca lagi kalimat ceritanya pelan-pelan bersama kelompokmu, lalu coba jawab lagi ya!"
+  },
+  "pos3Selesai": {
+    "text": "Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak! Yuk klik Lanjut ke Pos 4!",
+    "speech": "Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak! Yuk klik Lanjut ke Pos empat!"
+  },
+  "pos4Misi": {
+    "text": "Selamat datang di Puncak Tantangan! Sekarang coba ceritakan kembali isi cerita tadi dengan bahasa kalian sendiri bersama kelompok ya! Kalau sudah, klik Kirim Cerita supaya aku tahu kalian sudah menjawab!"
+  },
+  "ceritaBenar": { "text": "Yey, hebat sekali! Cerita kalian pas dan jelas! Apresiasi buat kalian!" },
+  "ceritaSalah": {
+    "text": "Wah, cerita kalian masih salah atau belum pas sama isinya ya. Tidak apa-apa! Yuk coba ulang lagi ceritanya pelan-pelan bersama temanmu ya!"
+  },
+  "evaluasi": {
+    "text": "Sekarang kerjakan kuis evaluasinya, pilih gambar wajah perasaan kalian, lalu klik Lihat Skor ya!"
+  },
+  "berhasil": {
+    "text": "Yey, Good job! Skor kalian di atas 70 dan kalian berhasil! Ini sertifikat hebat untuk kalian! Terus rajin membaca di sekolah dan di rumah ya! Sampai jumpa lagi!",
+    "speech": "Yey, gud job! Skor kalian di atas tujuh puluh dan kalian berhasil! Ini sertifikat hebat untuk kalian! Terus rajin membaca di sekolah dan di rumah ya! Sampai jumpa lagi!"
+  },
+  "remedial": {
+    "text": "Skor kalian belum mencapai 70 ya. Tidak apa-apa, tetap semangat! Namanya juga sedang belajar. Yuk klik Ulang Kuis untuk mencoba menjawab lagi, atau klik Ulang Materi untuk berlatih dari pos peta lagi ya! Pasti berhasil!",
+    "speech": "Skor kalian belum mencapai tujuh puluh ya. Tidak apa-apa, tetap semangat! Namanya juga sedang belajar. Yuk klik Ulang Kuis untuk mencoba menjawab lagi, atau klik Ulang Materi untuk berlatih dari pos peta lagi ya! Pasti berhasil!"
+  },
+  "perasaanHappy": { "text": "Wah, hebat sekali! Kalian membaca dengan lancar. Terus semangat, ya!" },
+  "perasaanLearning": { "text": "Bagus! Kalian sudah mulai bisa. Sedikit latihan lagi pasti makin lancar." },
+  "perasaanConfused": {
+    "text": "Tidak apa-apa merasa bingung. Itu tanda kalian sedang belajar. Ayo minta bantuan guru dan coba lagi bersama!"
+  }
+}

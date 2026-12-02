@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { STATION1_QUIZ } from "../data/station1";
 import { SYLLABLE_WORDS } from "../data/station2";
-import { isChoiceCorrect, isSyllableOrderCorrect } from "./answers";
-import { countSentences, validateMissionText } from "./mission";
+import { isChoiceCorrect, isRetellOrderCorrect, isSyllableOrderCorrect } from "./answers";
 import { splitSentence } from "./vocabulary";
 
 describe("pemeriksaan jawaban", () => {
@@ -38,15 +37,11 @@ describe("pemeriksaan jawaban", () => {
   });
 });
 
-describe("misi menulis", () => {
-  it("menerima 1–2 kalimat", () => {
-    expect(validateMissionText("Aku cuci tangan.")).toBeNull();
-    expect(validateMissionText("Aku sehat. Aku senang.")).toBeNull();
-  });
-  it("menolak tulisan kosong atau lebih dari 2 kalimat", () => {
-    expect(validateMissionText("   ")).not.toBeNull();
-    expect(validateMissionText("Satu. Dua. Tiga.")).not.toBeNull();
-    expect(countSentences("Satu. Dua!")).toBe(2);
+describe("misi menceritakan kembali", () => {
+  it("urutan alur cerita harus tepat", () => {
+    expect(isRetellOrderCorrect(["bangun", "cuci", "sapu", "bantu"])).toBe(true);
+    expect(isRetellOrderCorrect(["cuci", "bangun", "sapu", "bantu"])).toBe(false);
+    expect(isRetellOrderCorrect(["bangun"])).toBe(false);
   });
 });
 

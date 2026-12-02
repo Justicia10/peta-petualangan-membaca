@@ -1,54 +1,68 @@
 import { useState } from "react";
-import { ArrowRight, RotateCcw, Trophy, Users } from "lucide-react";
+import { ArrowRight, RotateCcw, Users } from "lucide-react";
 import { AudioButton } from "../../components/audio/AudioButton";
 import { FeedbackPanel } from "../../components/feedback/FeedbackPanel";
-import { Button } from "../../components/ui/Button";
+import { GuideBubble } from "../../components/guide/GuideBubble";
+import { Button, ButtonLink } from "../../components/ui/Button";
 import { ProgressIndicator } from "../../components/ui/ProgressIndicator";
 import { QuizOption } from "../../components/ui/QuizOption";
-import { useFeedbackSound } from "../../hooks/useAudio";
-import type { ChoiceQuestion } from "../../types/content";
+import { guideLine } from "../../data/assetManifest";
+import { useAudioManager } from "../../hooks/useAudio";
+import type { ChoiceQuestion, NarrationKey } from "../../types/content";
 import { isChoiceCorrect } from "../../utils/answers";
+
+export interface QuizVoice {
+  correct: NarrationKey;
+  incorrect: NarrationKey;
+  complete: NarrationKey;
+}
 
 interface ChoiceQuizProps {
   questions: ChoiceQuestion[];
-  /** Huruf besar untuk soal yang pilihannya berupa huruf. */
+  voice: QuizVoice;
   largeOptions?: boolean;
   tone?: "forest" | "coral" | "sky" | "lavender";
   onWrongAnswer?: () => void;
   onComplete: () => void;
   onClose: () => void;
-  completeMessage: string;
+  next?: { path: string; label: string };
 }
 
 /**
- * Kuis pilihan ganda: satu soal per layar. Jawaban keliru menampilkan petunjuk
- * dan tombol Coba Lagi; kuis selesai setelah semua soal dijawab benar.
+ * Misi pilihan ganda: satu soal per layar. Benar → centang hijau + suara pujian pemandu;
+ * keliru → koreksi lembut + suara penyemangat + petunjuk, lalu coba lagi.
  */
 export function ChoiceQuiz({
   questions,
+  voice,
   largeOptions = false,
   tone = "forest",
   onWrongAnswer,
   onComplete,
   onClose,
-  completeMessage,
+  next,
 }: ChoiceQuizProps) {
+  const audio = useAudioManager();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
-  const playFeedback = useFeedbackSound();
+
+  const speak = (key: NarrationKey) => audio.play(guideLine(key).audioSrc, `guide:${key}`, "effect");
 
   if (finished) {
     return (
-      <div className="flex flex-col items-center gap-4 py-4 text-center">
-        <span className="flex size-20 items-center justify-center rounded-full bg-honey animate-star" aria-hidden="true">
-          <Trophy size={40} />
-        </span>
-        <p className="text-h3 font-extrabold">Latihan selesai!</p>
-        <p className="text-body">{completeMessage}</p>
-        <Button size="lg" onClick={onClose} data-autofocus>
-          Kembali ke Pos
-        </Button>
+      <div className="flex flex-col gap-4 py-2">
+        <GuideBubble line={voice.complete} mood="cheer" />
+        <div className="flex flex-wrap justify-end gap-3">
+          <Button variant="secondary" onClick={onClose}>
+            Kembali ke Pos
+          </Button>
+          {next && (
+            <ButtonLink to={next.path} size="lg" variant="mission" icon={<ArrowRight size={22} aria-hidden="true" />} data-autofocus>
+              {next.label}
+            </ButtonLink>
+          )}
+        </div>
       </div>
     );
   }
@@ -62,14 +76,15 @@ export function ChoiceQuiz({
     if (answered) return;
     setSelected(optionId);
     const ok = isChoiceCorrect(question, optionId);
-    playFeedback(ok);
+    speak(ok ? voice.correct : voice.incorrect);
     if (!ok) onWrongAnswer?.();
   };
 
-  const next = () => {
+  const goNext = () => {
     if (isLast) {
       setFinished(true);
       onComplete();
+      speak(voice.complete);
       return;
     }
     setIndex(index + 1);
@@ -78,15 +93,12 @@ export function ChoiceQuiz({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <ProgressIndicator
-          value={index}
-          max={questions.length}
-          label={`Soal ${index + 1} dari ${questions.length}`}
-          tone={tone}
-          className="min-w-48 flex-1"
-        />
-      </div>
+      <ProgressIndicator
+        value={index}
+        max={questions.length}
+        label={`Soal ${index + 1} dari ${questions.length}`}
+        tone={tone}
+      />
       <div>
         <p className="text-[16px] font-bold text-muted">
           Soal {index + 1} dari {questions.length}
@@ -95,7 +107,7 @@ export function ChoiceQuiz({
           {question.prompt}
         </p>
         {question.display && (
-          <p className="mt-2 inline-block rounded-button bg-cream px-4 py-2 text-[30px] font-extrabold tracking-wide">
+          <p className="mt-2 inline-block rounded-button bg-sun/40 px-4 py-2 text-[30px] font-extrabold tracking-wide">
             {question.display}
           </p>
         )}
@@ -111,7 +123,7 @@ export function ChoiceQuiz({
         aria-labelledby={`soal-${question.id}`}
         className={largeOptions ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : "grid gap-3 sm:grid-cols-3"}
       >
-        {question.options.map((option) => {
+        {question.options.map((option, optionIndex) => {
           let state: "idle" | "correct" | "incorrect" | "dimmed" = "idle";
           if (answered) {
             if (option.id === selected) state = correct ? "correct" : "incorrect";
@@ -122,6 +134,7 @@ export function ChoiceQuiz({
               key={option.id}
               label={option.label}
               state={state}
+              colorIndex={optionIndex}
               large={largeOptions}
               disabled={answered}
               onSelect={() => choose(option.id)}
@@ -132,11 +145,11 @@ export function ChoiceQuiz({
       {answered && (
         <FeedbackPanel
           kind={correct ? "correct" : "incorrect"}
-          message={correct ? question.feedback.correct : question.feedback.incorrect}
+          message={guideLine(correct ? voice.correct : voice.incorrect).text}
           hint={correct ? undefined : question.feedback.hint}
         >
           {correct ? (
-            <Button onClick={next} icon={<ArrowRight size={20} aria-hidden="true" />} data-autofocus>
+            <Button onClick={goNext} icon={<ArrowRight size={20} aria-hidden="true" />} data-autofocus>
               {isLast ? "Selesai" : "Soal Berikutnya"}
             </Button>
           ) : (

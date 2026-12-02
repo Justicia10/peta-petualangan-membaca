@@ -1,103 +1,95 @@
-import type { ChoiceQuestion, FeelingOption } from "../types/content";
-import { audioAsset, PLANNED_AUDIO } from "./assetManifest";
+import type { ChoiceQuestion, FeelingOption, RetellEvent } from "../types/content";
+import { guideLine } from "./assetManifest";
 
 /**
- * Materi Pos 4 — Puncak Tantangan, Evaluasi & Refleksi.
- * Label perasaan (Senang & Lancar, Mulai Bisa, Masih Bingung) dan teks pertanyaan
- * perasaan diambil dari storyboard. Seluruh materi berstatus final (approved).
+ * Materi Pos 4 — Puncak Tantangan, Misi Menceritakan Kembali, Evaluasi & Refleksi (L-07).
+ * Label perasaan dan naskah pemandu mengikuti storyboard.
  */
-export const FEELING_PROMPT =
-  "Hebat! Bagaimana perasaanmu setelah berpetualang membaca hari ini?";
+export const FEELING_PROMPT = "Bagaimana perasaan kalian setelah berpetualang membaca hari ini?";
 
-export const FEELINGS: FeelingOption[] = [
-  {
-    id: "happy",
-    label: "Senang & Lancar",
-    emoji: "😄",
-    message: "Wah, hebat sekali! Kalian membaca dengan lancar. Terus semangat, ya!",
-    audioSrc: audioAsset(PLANNED_AUDIO.feeling("happy")),
-  },
-  {
-    id: "learning",
-    label: "Mulai Bisa",
-    emoji: "🙂",
-    message: "Bagus! Kalian sudah mulai bisa. Sedikit latihan lagi pasti makin lancar.",
-    audioSrc: audioAsset(PLANNED_AUDIO.feeling("learning")),
-  },
-  {
-    id: "confused",
-    label: "Masih Bingung",
-    emoji: "🤔",
-    message:
-      "Tidak apa-apa merasa bingung. Itu tanda kalian sedang belajar. Ayo minta bantuan guru dan coba lagi bersama!",
-    audioSrc: audioAsset(PLANNED_AUDIO.feeling("confused")),
-  },
-];
-
-export const MISSION = {
-  title: "Misi Tim Puncak",
-  description: "Pilih satu misi dan kerjakan bersama kelompok.",
-  oral: {
-    label: "Cerita Ulang",
-    steps: [
-      "Ingat lagi cerita di Kampung Cerita.",
-      "Setiap teman menceritakan satu bagian dengan kata-kata sendiri.",
-      "Teman lain menyimak dengan baik.",
-    ],
-    confirmLabel: "Kami sudah bercerita ulang",
-  },
-  write: {
-    label: "Menulis",
-    instruction: "Tulis 1–2 kata atau kalimat sederhana tentang cerita atau pelajaran hari ini.",
-    placeholder: "Contoh: Aku cuci tangan.",
-    maxLength: 160,
-  },
-  contentStatus: "approved" as const,
+const feeling = (
+  id: FeelingOption["id"],
+  label: string,
+  emoji: string,
+  key: "perasaanHappy" | "perasaanLearning" | "perasaanConfused",
+): FeelingOption => {
+  const line = guideLine(key);
+  return { id, label, emoji, message: line.text, audioSrc: line.audioSrc };
 };
 
+export const FEELINGS: FeelingOption[] = [
+  feeling("happy", "Senang & Lancar", "😄", "perasaanHappy"),
+  feeling("learning", "Mulai Bisa", "🙂", "perasaanLearning"),
+  feeling("confused", "Masih Bingung", "🤔", "perasaanConfused"),
+];
+
+/**
+ * Misi Menceritakan Kembali: kelompok menyusun alur cerita "Rumah Sehat Dina"
+ * sesuai urutan kejadian, lalu klik Kirim Cerita. Urutan di sini adalah kunci jawaban.
+ */
+export const RETELL_EVENTS: RetellEvent[] = [
+  { id: "bangun", text: "Dina bangun pagi-pagi." },
+  { id: "cuci", text: "Dina mencuci tangan dengan sabun." },
+  { id: "sapu", text: "Ibu menyapu halaman rumah." },
+  { id: "bantu", text: "Dina membantu ibu agar rumah sehat." },
+];
+
+/** Urutan tampil kartu (diacak tetap agar konsisten dan mudah diuji). */
+export const RETELL_DISPLAY_ORDER = ["sapu", "bangun", "bantu", "cuci"];
+
+const letters = ["b", "d", "p", "q"].map((id) => ({ id, label: id }));
+
+/** Kuis Evaluasi Akhir: 5 soal, masing-masing bernilai 20 (skor 0–100). */
 export const EVALUATION_QUIZ: ChoiceQuestion[] = [
   {
-    id: "s4-q1",
-    prompt: "Mana huruf d?",
-    options: ["b", "d", "p", "q"].map((id) => ({ id, label: id })),
+    id: "e1",
+    prompt: "Mana huruf d? Perutnya di kiri bawah.",
+    options: letters,
     correctOptionId: "d",
-    feedback: {
-      correct: "Hebat! Itu huruf d.",
-      incorrect: "Hampir! Ingat, perut huruf d di kiri bawah.",
-      hint: "Tongkat ke atas, perut di kiri.",
-    },
+    feedback: { correct: "", incorrect: "" },
     contentStatus: "approved",
   },
   {
-    id: "s4-q2",
-    prompt: "Susunan suku kata mana yang benar untuk kata ngaji?",
-    options: [
-      { id: "nga-ji", label: "nga-ji" },
-      { id: "nya-ji", label: "nya-ji" },
-      { id: "ji-nga", label: "ji-nga" },
-    ],
-    correctOptionId: "nga-ji",
-    feedback: {
-      correct: "Tepat! nga-ji.",
-      incorrect: "Belum pas. Ucapkan pelan-pelan: nga… ji.",
-      hint: "ngaji diawali bunyi ng.",
-    },
+    id: "e2",
+    prompt: "Mana huruf p? Tangkainya turun ke bawah.",
+    options: letters,
+    correctOptionId: "p",
+    feedback: { correct: "", incorrect: "" },
     contentStatus: "approved",
   },
   {
-    id: "s4-q3",
-    prompt: "Di cerita, apa yang dilakukan Dina agar sehat?",
+    id: "e3",
+    prompt: "Kata nya-pu diawali bunyi apa?",
     options: [
-      { id: "cuci", label: "Mencuci tangan dengan sabun" },
-      { id: "main", label: "Bermain di jalan" },
-      { id: "tidur", label: "Tidur sepanjang hari" },
+      { id: "ng", label: "ng" },
+      { id: "ny", label: "ny" },
     ],
-    correctOptionId: "cuci",
-    feedback: {
-      correct: "Benar! Dina mencuci tangan dengan sabun.",
-      incorrect: "Coba ingat lagi cerita di Kampung Cerita.",
-      hint: "Lihat kalimat kedua cerita Dina.",
-    },
+    correctOptionId: "ny",
+    feedback: { correct: "", incorrect: "" },
+    contentStatus: "approved",
+  },
+  {
+    id: "e4",
+    prompt: "Susunan suku kata mana yang benar untuk kata baju?",
+    options: [
+      { id: "ba-ju", label: "ba-ju" },
+      { id: "ju-ba", label: "ju-ba" },
+      { id: "ba-ji", label: "ba-ji" },
+    ],
+    correctOptionId: "ba-ju",
+    feedback: { correct: "", incorrect: "" },
+    contentStatus: "approved",
+  },
+  {
+    id: "e5",
+    prompt: "Di cerita, Dina mencuci tangan dengan apa?",
+    options: [
+      { id: "sabun", label: "Sabun" },
+      { id: "sapu", label: "Sapu" },
+      { id: "baju", label: "Baju" },
+    ],
+    correctOptionId: "sabun",
+    feedback: { correct: "", incorrect: "" },
     contentStatus: "approved",
   },
 ];

@@ -35,11 +35,9 @@ Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) menjalan
 
 Tidak perlu mengubah konfigurasi: `base: "./"` dan hash routing membuat aplikasi berjalan di subfolder GitHub Pages.
 
-## Alur
+## Alur (storyboard revisi "STORYBOARD RAHIMA ALIYA")
 
-Cover → Identitas & Kelompok → Peta (4 pos) → Pos 1 Gerbang Huruf → Pos 2 Hutan Suku Kata → Pos 3 Kampung Cerita → Pos 4 Puncak Tantangan (kuis evaluasi, misi tim, perasaan, checkpoint) → Apresiasi & Misi Pengayaan → Jurnal Refleksi & Komitmen → Selesai.
-
-Semua pos dapat dibuka dari peta; pos berikutnya yang disarankan ditonjolkan. Checkpoint di akhir Pos 4 memeriksa aktivitas wajib di keempat pos.
+L-01 Pembuka (maskot pemandu → Mulai → Nama Siswa/Kelompok → Lanjut, identitas pengembang) → L-02 Peta Petualangan ("Halo, [Nama]!") ↔ L-03 Panduan & CP/TP/ITP → L-04 Pos 1 → L-05 Pos 2 → L-06 Pos 3 (tiap pos: pembahasan pemandu dulu, lalu Mulai Misi) → L-07 Pos 4 (Kirim Cerita, Kuis Evaluasi Akhir, perasaan, Lihat Skor & Selesai) → L-08 Sertifikat (skor ≥ 70) atau L-09 Pop-up Remedial (skor < 70: Ulang Kuis / Ulang Materi). Halaman "Tentang Pengembang" dapat dibuka dari halaman depan.
 
 ## Data
 

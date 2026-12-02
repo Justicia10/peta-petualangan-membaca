@@ -5,10 +5,10 @@ import type { StationStatus } from "../../utils/progress";
 import { cn } from "../../utils/cn";
 
 const markerTone = {
-  coral: "bg-coral",
-  forest: "bg-sage",
-  sky: "bg-sky",
-  lavender: "bg-lavender",
+  coral: "bg-orange-dark text-white",
+  forest: "bg-leaf-dark text-white",
+  sky: "bg-ocean-dark text-white",
+  lavender: "bg-grape-dark text-white",
 };
 
 const statusText: Record<StationStatus, string> = {
@@ -38,15 +38,15 @@ export function MapLocation({ station, status, recommended, x, y }: MapLocationP
       )}
     >
       {recommended && (
-        <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-forest px-3 py-0.5 text-[14px] font-extrabold text-white shadow-card">
+        <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-berry-dark px-3 py-0.5 text-[14px] font-extrabold text-white shadow-card">
           <Sparkles size={14} aria-hidden="true" /> Disarankan
         </span>
       )}
       <span
         className={cn(
-          "relative flex size-[72px] items-center justify-center rounded-full border-4 border-surface text-[32px] font-extrabold shadow-popup transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105",
+          "relative flex size-[76px] items-center justify-center rounded-full border-[5px] border-surface text-[36px] font-black shadow-popup transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105",
           markerTone[station.theme],
-          recommended && "ring-4 ring-forest ring-offset-2 ring-offset-surface",
+          recommended && "ring-[6px] ring-sun ring-offset-2 ring-offset-surface",
         )}
       >
         {station.number}
@@ -56,8 +56,8 @@ export function MapLocation({ station, status, recommended, x, y }: MapLocationP
           </span>
         )}
       </span>
-      <span className="flex flex-col items-center rounded-card bg-surface/95 px-3 py-1.5 shadow-card group-hover:bg-white">
-        <span className="text-[18px] font-extrabold leading-tight">{station.shortTitle}</span>
+      <span className="flex flex-col items-center rounded-[18px] border-[3px] border-sun bg-surface px-3 py-1.5 shadow-card group-hover:bg-white">
+        <span className="text-[18px] font-black leading-tight text-night">{station.shortTitle}</span>
         <span
           className={cn(
             "inline-flex items-center gap-1 text-[14px] font-bold",

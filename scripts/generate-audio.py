@@ -1,7 +1,9 @@
 """
 Membuat seluruh audio berbahasa Indonesia untuk Peta Petualangan Membaca.
 
-Suara: Microsoft Neural TTS id-ID-GadisNeural (melalui paket `edge-tts`).
+Suara: Microsoft Neural TTS id-ID-GadisNeural (paket `edge-tts`) dengan nada dinaikkan
+agar terdengar seperti suara anak (layanan ini tidak punya suara anak Bahasa Indonesia asli).
+Naskah pemandu dibaca dari src/data/narration.json (sumber yang sama dengan teks di layar).
 Hanya teks materi yang dikirim ke layanan TTS (tidak ada data siswa).
 File hasil disimpan di public/audio/ sehingga aplikasi tetap berjalan offline.
 
@@ -12,16 +14,20 @@ Pemakaian:
 """
 
 import asyncio
+import json
 import pathlib
 import sys
 
 import edge_tts
 
-VOICE = "id-ID-GadisNeural"
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "public" / "audio"
+ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
+AUDIO = ROOT_DIR / "public" / "audio"
+NARRATION = json.loads((ROOT_DIR / "src" / "data" / "narration.json").read_text(encoding="utf-8"))
 
-NORMAL = "-10%"  # sedikit lebih lambat agar jelas untuk anak kelas II
-SLOW = "-25%"
+VOICE = "id-ID-GadisNeural"
+CHILD_PITCH = "+45Hz"  # menaikkan nada → kesan suara anak
+NORMAL = "+0%"
+SLOW = "-20%"
 
 # Nama huruf ditulis sesuai lafal Indonesia agar mesin suara membacanya dengan benar.
 LETTERS = {
@@ -31,9 +37,9 @@ LETTERS = {
     "e": "e.",
     "o": "o.",
     "b": "Huruf be. Bunyinya, ba. Seperti ba, pada kata baju.",
-    "d": "Huruf de. Bunyinya, da. Seperti da, pada kata dadu.",
-    "p": "Huruf pe. Bunyinya, pa. Seperti pu, pada kata nyapu.",
-    "q": "Huruf ki. Perutnya di kiri, tongkatnya turun ke bawah.",
+    "d": "Huruf de. Perutnya di kiri bawah. Bunyinya, da.",
+    "p": "Huruf pe. Tangkainya turun ke bawah. Bunyinya, pa.",
+    "q": "Huruf ki. Tangkainya turun dengan lengkungan berlawanan.",
     "ng": "Bunyi nga. Seperti pada kata, ngaji.",
     "ny": "Bunyi nya. Seperti pada kata, nyapu.",
 }
@@ -48,49 +54,21 @@ WORDS = {
     "sehat": "se... hat... sehat!",
 }
 
-CLIPS = {
-    "opening/sapaan-pembuka.mp3": (
-        "Halo, teman-teman! Selamat datang di Peta Petualangan Membaca. "
-        "Hari ini kita akan berpetualang bersama kelompok. Siap?",
-        NORMAL,
-    ),
-    "opening/ayo-kita-mulai.mp3": ("Ayo kita mulai!", "+0%"),
-    "opening/panduan-kelompok.mp3": (
-        "Ayo duduk bersama kelompokmu! Tentukan nama regu, ketua, dan giliran membaca ya. "
-        "Duduk berdekatan agar semua bisa melihat layar. Bergantian memegang mouse dan membaca. "
-        "Putuskan jawaban bersama-sama. Saling menyimak dan membantu teman.",
-        NORMAL,
-    ),
-    "opening/arahan-peta.mp3": (
-        "Pilih pos petualanganmu. Satu, Gerbang Huruf. Dua, Hutan Suku Kata. "
-        "Tiga, Kampung Cerita. Empat, Puncak Tantangan. Mulailah dari pos yang diberi tanda, ya!",
-        NORMAL,
-    ),
-    "feedback/pujian.mp3": ("Hebat! Jawaban kalian benar!", "+0%"),
-    "feedback/penyemangat.mp3": ("Hampir! Ayo coba lagi, kalian pasti bisa!", "+0%"),
-    "feedback/perasaan-happy.mp3": (
-        "Wah, hebat sekali! Kalian membaca dengan lancar. Terus semangat, ya!",
-        NORMAL,
-    ),
-    "feedback/perasaan-learning.mp3": (
-        "Bagus! Kalian sudah mulai bisa. Sedikit latihan lagi pasti makin lancar.",
-        NORMAL,
-    ),
-    "feedback/perasaan-confused.mp3": (
-        "Tidak apa-apa merasa bingung. Itu tanda kalian sedang belajar. "
-        "Ayo minta bantuan guru dan coba lagi bersama!",
-        NORMAL,
-    ),
+CLIPS: dict[str, tuple[str, str]] = {
     "stories/cerita-rumah-sehat.mp3": (
         "Rumah Sehat Dina. "
         "Pagi ini Dina bangun lebih awal. "
         "Dina mencuci tangan dengan sabun. "
         "Ibu menyapu halaman rumah. "
         "Dina membantu ibu agar rumah tetap sehat.",
-        "-15%",
+        "-10%",
     ),
+    "feedback/benar.mp3": ("Hore, benar!", NORMAL),
+    "feedback/coba-lagi.mp3": ("Ayo coba lagi!", NORMAL),
 }
 
+for key, entry in NARRATION.items():
+    CLIPS[f"guide/{key}.mp3"] = (entry.get("speech", entry["text"]), NORMAL)
 for letter, text in LETTERS.items():
     CLIPS[f"letters/{letter}.mp3"] = (text, SLOW if len(text) < 4 else NORMAL)
 for syllable in SYLLABLES:
@@ -102,11 +80,11 @@ for word, text in WORDS.items():
 async def main(force: bool) -> None:
     made = 0
     for rel, (text, rate) in CLIPS.items():
-        target = ROOT / rel
+        target = AUDIO / rel
         if target.exists() and not force:
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        await edge_tts.Communicate(text, VOICE, rate=rate).save(str(target))
+        await edge_tts.Communicate(text, VOICE, rate=rate, pitch=CHILD_PITCH).save(str(target))
         made += 1
         print(f"ok  {rel}")
     print(f"selesai: {made} file dibuat, total {len(CLIPS)} klip")

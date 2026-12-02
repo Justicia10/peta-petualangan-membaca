@@ -8,8 +8,9 @@ export type StationId =
 
 export interface GroupSession {
   id: string;
+  /** Nama siswa atau nama kelompok (L-01). Dipakai juga di sertifikat. */
   groupName: string;
-  leader: string;
+  /** Anggota kelompok (opsional) untuk fitur giliran membaca CIRC. */
   members: string[];
   readingOrder: string[];
   createdAt: string;
@@ -23,27 +24,25 @@ export interface StationProgress {
   attempts: number;
 }
 
-export type MissionMode = "oral" | "write";
-
-export interface MissionAnswer {
-  mode: MissionMode | null;
-  text: string;
+export interface EvaluationState {
+  /** Jawaban kuis evaluasi akhir: id soal → id pilihan. */
+  answers: Record<string, string>;
+  /** Skor terakhir (0–100) setelah klik "Lihat Skor & Selesai"; null jika belum. */
+  score: number | null;
 }
 
 export interface LearningProgress {
   stations: Record<StationId, StationProgress>;
   /** Indeks pada `readingOrder` untuk siswa yang sedang mendapat giliran membaca. */
   currentReaderIndex: number;
-  mission: MissionAnswer;
-  checkpointPassed: boolean;
+  /** Tulisan cerita ulang (opsional). */
+  retellText: string;
+  evaluation: EvaluationState;
   journeyCompletedAt: string | null;
 }
 
 export interface GroupReflection {
   feeling: Feeling;
-  note: string;
-  practiceAreas: StationId[];
-  commitment: string;
   updatedAt: string;
 }
 

@@ -6,6 +6,6 @@ import { ROUTES } from "./routes";
 /** Halaman petualangan membutuhkan sesi kelompok aktif. */
 export function RequireSession({ children }: { children: ReactNode }) {
   const { state } = useSession();
-  if (!state.activeSession || !state.progress) return <Navigate to={ROUTES.group} replace />;
+  if (!state.activeSession || !state.progress) return <Navigate to={ROUTES.cover} replace />;
   return <>{children}</>;
 }

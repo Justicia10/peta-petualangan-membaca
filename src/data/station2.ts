@@ -1,4 +1,4 @@
-import type { ChoiceQuestion, SyllableQuestion } from "../types/content";
+import type { SyllableQuestion } from "../types/content";
 import { audioAsset, imageAsset, PLANNED_AUDIO, PLANNED_IMAGES } from "./assetManifest";
 
 /**
@@ -44,75 +44,4 @@ export const SYLLABLE_WORDS: SyllableQuestion[] = [
   word("ngaji", ["nga", "ji"], ["nya", "ju"], "Gambar anak mengaji", "Kegiatan membaca kitab suci bersama."),
   word("nyapu", ["nya", "pu"], ["nga", "se"], "Gambar sapu", "Membersihkan lantai dengan sapu."),
   word("sehat", ["se", "hat"], ["cu", "ji"], "Gambar anak sehat", "Badan kuat dan tidak sakit."),
-];
-
-export const STATION2_QUIZ: ChoiceQuestion[] = [
-  {
-    id: "s2-q1",
-    prompt: "Suku kata apa yang hilang?",
-    display: "ba – ___ = baju",
-    options: [
-      { id: "ju", label: "ju" },
-      { id: "ji", label: "ji" },
-      { id: "pu", label: "pu" },
-    ],
-    correctOptionId: "ju",
-    feedback: {
-      correct: "Pas sekali! ba-ju.",
-      incorrect: "Belum pas. Coba baca pelan-pelan: ba… ?",
-      hint: "Ucapkan kata baju, dengarkan bunyi akhirnya.",
-    },
-    contentStatus: "approved",
-  },
-  {
-    id: "s2-q2",
-    prompt: "Suku kata apa yang hilang?",
-    display: "___ – hat = sehat",
-    options: [
-      { id: "se", label: "se" },
-      { id: "cu", label: "cu" },
-      { id: "nya", label: "nya" },
-    ],
-    correctOptionId: "se",
-    feedback: {
-      correct: "Hebat! se-hat.",
-      incorrect: "Hampir! Coba dengarkan bunyi awalnya.",
-      hint: "Ucapkan kata sehat pelan-pelan.",
-    },
-    contentStatus: "approved",
-  },
-  {
-    id: "s2-q3",
-    prompt: "Gabungan suku kata mana yang benar?",
-    display: "nyapu",
-    options: [
-      { id: "nya-pu", label: "nya-pu" },
-      { id: "nga-pu", label: "nga-pu" },
-      { id: "nya-ju", label: "nya-ju" },
-    ],
-    correctOptionId: "nya-pu",
-    feedback: {
-      correct: "Luar biasa! nya-pu.",
-      incorrect: "Belum tepat. Ingat bunyi ny dan ng berbeda, ya.",
-      hint: "nyapu diawali bunyi ny.",
-    },
-    contentStatus: "approved",
-  },
-  {
-    id: "s2-q4",
-    prompt: "Gabungan suku kata mana yang benar?",
-    display: "cuci",
-    options: [
-      { id: "cu-ji", label: "cu-ji" },
-      { id: "cu-ci", label: "cu-ci" },
-      { id: "ci-cu", label: "ci-cu" },
-    ],
-    correctOptionId: "cu-ci",
-    feedback: {
-      correct: "Tepat! cu-ci.",
-      incorrect: "Coba lagi. Perhatikan urutannya, ya.",
-      hint: "cuci diawali suku kata cu.",
-    },
-    contentStatus: "approved",
-  },
 ];

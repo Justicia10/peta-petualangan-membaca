@@ -1,9 +1,8 @@
 export const ROUTES = {
   cover: "/",
-  group: "/kelompok",
   map: "/peta",
+  guide: "/panduan",
   station: (slug: string) => `/pos/${slug}`,
-  appreciation: "/apresiasi",
-  reflection: "/refleksi",
-  finish: "/selesai",
+  certificate: "/sertifikat",
+  developer: "/pengembang",
 } as const;

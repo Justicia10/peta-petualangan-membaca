@@ -30,6 +30,8 @@ export class AudioManager {
   private element: AudioElementLike | null = null;
   private state: AudioState = { currentId: null, currentSrc: null, status: "idle", effectsMuted: false };
   private listeners = new Set<Listener>();
+  private channel: AudioChannel = "material";
+  private queue: Array<{ src: string; id: string }> = [];
   private readonly createElement: () => AudioElementLike | null;
 
   constructor(createElement?: () => AudioElementLike | null) {
@@ -58,19 +60,46 @@ export class AudioManager {
     element.addEventListener("pause", () => {
       if (this.state.status === "playing") this.setState({ status: "paused" });
     });
-    element.addEventListener("ended", () => this.setState({ status: "ended" }));
-    element.addEventListener("error", () => this.setState({ status: "error" }));
+    element.addEventListener("ended", () => {
+      const next = this.queue.shift();
+      if (next) this.start(next.src, next.id, this.channel);
+      else this.setState({ status: "ended" });
+    });
+    element.addEventListener("error", () =>
+      this.setState({ status: this.channel === "effect" ? "idle" : "error" }),
+    );
     this.element = element;
     return element;
   }
 
+  /** Memutar beberapa audio berurutan (mis. kata utuh lalu pujian pemandu). */
+  playSequence(items: Array<{ src?: string; id: string }>, channel: AudioChannel = "effect"): boolean {
+    const playable = items.filter((item): item is { src: string; id: string } => Boolean(item.src));
+    const [first, ...rest] = playable;
+    if (!first) return false;
+    const started = this.play(first.src, first.id, channel);
+    if (started) this.queue = rest;
+    return started;
+  }
+
   /** Memutar audio. Mengembalikan `false` jika tidak diputar (tanpa sumber/dibisukan/gagal). */
   play(src: string | undefined, id: string, channel: AudioChannel = "material"): boolean {
+    this.queue = [];
     if (!src) return false;
+    return this.start(src, id, channel);
+  }
+
+  private start(src: string, id: string, channel: AudioChannel): boolean {
     if (channel === "effect" && this.state.effectsMuted) return false;
     const element = this.ensureElement();
+    // Audio pemandu/efek yang gagal (mis. autoplay diblokir browser) diabaikan dengan tenang;
+    // anak tetap bisa menekan tombol speaker untuk mendengarnya.
+    const silentFailure = channel === "effect";
+    this.channel = channel;
     if (!element) {
-      this.setState({ currentId: id, currentSrc: src, status: "error" });
+      this.setState(
+        silentFailure ? { currentId: null, currentSrc: null, status: "idle" } : { currentId: id, currentSrc: src, status: "error" },
+      );
       return false;
     }
     element.pause();
@@ -81,7 +110,7 @@ export class AudioManager {
       const result = element.play();
       if (result && typeof result.catch === "function") {
         result.catch(() => {
-          if (this.state.currentId === id) this.setState({ status: "error" });
+          if (this.state.currentId === id) this.setState({ status: silentFailure ? "idle" : "error" });
         });
       }
     } catch {
@@ -108,10 +137,11 @@ export class AudioManager {
 
   replay() {
     const { currentSrc, currentId } = this.state;
-    if (currentSrc && currentId) this.play(currentSrc, currentId, "material");
+    if (currentSrc && currentId) this.play(currentSrc, currentId, this.channel);
   }
 
   stop() {
+    this.queue = [];
     if (this.element) {
       this.element.pause();
       this.element.currentTime = 0;

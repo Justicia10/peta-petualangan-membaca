@@ -26,7 +26,7 @@ export function renderApp(route = "/") {
 }
 
 /** Menyimpan sesi contoh ke localStorage sebelum aplikasi dirender. */
-export function seedSession(options: { completeAll?: boolean; checkpointPassed?: boolean } = {}) {
+export function seedSession(options: { completeAll?: boolean; retellDone?: boolean; score?: number } = {}) {
   const progress = createInitialProgress();
   if (options.completeAll) {
     for (const id of STATION_ORDER) {
@@ -38,13 +38,13 @@ export function seedSession(options: { completeAll?: boolean; checkpointPassed?:
       };
     }
   }
-  progress.checkpointPassed = Boolean(options.checkpointPassed);
+  if (options.retellDone) progress.stations["puncak-tantangan"].completedActivityIds.push("s4-cerita-ulang");
+  if (options.score !== undefined) progress.evaluation.score = options.score;
   const state: PersistedAppState = {
     schemaVersion: SCHEMA_VERSION,
     activeSession: {
       id: "uji",
-      groupName: "Pelangi",
-      leader: "Ani",
+      groupName: "Regu Pelangi",
       members: ["Ani", "Budi", "Citra", "Dodi"],
       readingOrder: ["Ani", "Budi", "Citra", "Dodi"],
       createdAt: "2026-01-01T00:00:00.000Z",

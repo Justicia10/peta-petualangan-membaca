@@ -24,15 +24,15 @@ export const VOWELS: LetterItem[] = ["a", "i", "u", "e", "o"].map((id) =>
 );
 
 export const SIMILAR_LETTERS: LetterItem[] = [
-  letter("b", "similar", "Tongkat tegak ke atas, perut bulat di kanan bawah."),
-  letter("d", "similar", "Tongkat tegak ke atas, perut bulat di kiri bawah."),
-  letter("p", "similar", "Tongkat turun ke bawah, perut bulat di kanan atas."),
-  letter("q", "similar", "Tongkat turun ke bawah, perut bulat di kiri atas."),
+  letter("b", "similar", "Perutnya di kanan bawah, seperti bola."),
+  letter("d", "similar", "Perutnya di kiri bawah."),
+  letter("p", "similar", "Tangkainya turun ke bawah, perutnya di kanan."),
+  letter("q", "similar", "Tangkainya turun dengan lengkungan berlawanan, perutnya di kiri."),
 ];
 
 export const DIGRAPHS: LetterItem[] = [
-  letter("ng", "digraph", "Dua huruf n dan g dibaca menjadi satu bunyi, seperti pada nga-ji."),
-  letter("ny", "digraph", "Dua huruf n dan y dibaca menjadi satu bunyi, seperti pada nya-pu."),
+  letter("ng", "digraph", "Huruf gandengan: n dan g bunyinya menyatu, seperti pada nga-ji."),
+  letter("ny", "digraph", "Huruf gandengan: n dan y bunyinya menyatu, seperti pada nya-pu."),
 ];
 
 /** Kartu yang wajib dibuka untuk aktivitas `s1-kenali-huruf`. */

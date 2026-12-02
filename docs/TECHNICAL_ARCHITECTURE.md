@@ -39,7 +39,9 @@ src/
 | Deploy GitHub Pages via Actions | `base: "./"` + HashRouter → berjalan di `https://<user>.github.io/<repo>/` tanpa konfigurasi tambahan. |
 | Pengaturan suara efek tidak disimpan | Preferensi perangkat sederhana; kembali “Nyala” setelah muat ulang. |
 | Font Nunito dari paket npm | Dibundel lokal, tanpa permintaan jaringan saat runtime. |
-| `--color-muted` digelapkan sedikit (#77716A → #6F6962) | Menjaga kontras teks keterangan di atas latar krem. |
+| Palet ceria (Desember 2026) | Atas permintaan pemilik, token warna di `src/styles/index.css` diganti warna cerah (sun, orange, leaf, ocean, grape, berry) dengan tombol bergaya "permen", latar langit + awan, judul kuning bergaris tepi. Teks putih hanya di atas warna gelap agar kontras tetap memadai. |
+| Satu sumber naskah pemandu | `src/data/narration.json` dipakai komponen `GuideBubble` dan script audio, sehingga teks layar = isi suara. |
+| Skor & sertifikat | `calculateScore` (0–100) dan `PASS_SCORE = 70` dari storyboard; sertifikat dicetak lewat `window.print()` dengan CSS cetak khusus. |
 
 ## Model state
 

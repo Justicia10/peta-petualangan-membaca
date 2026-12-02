@@ -46,7 +46,18 @@ export interface StationDefinition {
   goal: string;
   intro: string;
   theme: "coral" | "forest" | "sky" | "lavender";
+  /** Kunci naskah pemandu (narration.json) untuk pembahasan pos. */
+  explanationKey: NarrationKey;
+  /** Label tombol misi, mis. "Mulai Misi Bunyi". */
+  missionLabel: string;
   requiredActivities: ActivityDefinition[];
+}
+
+export type NarrationKey = keyof typeof import("../data/narration.json");
+
+export interface RetellEvent {
+  id: string;
+  text: string;
 }
 
 export type LetterGroup = "vowel" | "similar" | "digraph";

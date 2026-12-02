@@ -12,12 +12,13 @@ interface AdventureLayoutProps {
   className?: string;
 }
 
+/** Semua halaman memakai latar petualangan ceria; tema pos memberi pita warna di bagian atas. */
 const backgrounds = {
-  cream: "bg-cream",
-  coral: "bg-linear-to-b from-peach/80 to-cream",
-  forest: "bg-linear-to-b from-mist to-cream",
-  sky: "bg-linear-to-b from-skylight to-cream",
-  lavender: "bg-linear-to-b from-lilac to-cream",
+  cream: "adventure-bg",
+  coral: "adventure-bg",
+  forest: "adventure-bg",
+  sky: "adventure-bg",
+  lavender: "adventure-bg",
 };
 
 export function AdventureLayout({

@@ -17,7 +17,7 @@ export function ImageOrPlaceholder({ src, label, className }: ImagePlaceholderPr
         src={src}
         alt={label}
         onError={() => setFailed(true)}
-        className={cn("rounded-card object-cover", className)}
+        className={cn("rounded-card object-contain", className)}
       />
     );
   }

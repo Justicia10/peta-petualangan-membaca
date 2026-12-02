@@ -86,4 +86,26 @@ describe("AudioManager", () => {
     expect(listener).toHaveBeenCalled();
     unsubscribe();
   });
+
+  it("playSequence memutar audio berikutnya setelah yang pertama selesai", () => {
+    const { fake, manager } = setup();
+    manager.playSequence([
+      { src: "/kata.mp3", id: "kata" },
+      { src: undefined, id: "kosong" },
+      { src: "/pujian.mp3", id: "pujian" },
+    ]);
+    expect(fake.src).toBe("/kata.mp3");
+    fake.emit("ended");
+    expect(fake.src).toBe("/pujian.mp3");
+    expect(manager.getState().currentId).toBe("pujian");
+  });
+
+  it("audio pemandu (effect) yang gagal tidak menampilkan error", async () => {
+    const { fake, manager } = setup();
+    fake.play = vi.fn(() => Promise.reject(new Error("NotAllowedError")));
+    manager.play("/sapaan.mp3", "guide:sapaan", "effect");
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(manager.getState().status).toBe("idle");
+  });
 });

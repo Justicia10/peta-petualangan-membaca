@@ -9,7 +9,7 @@ import type {
 } from "../types/session";
 
 export const STORAGE_KEY = "peta-petualangan:session";
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 const FEELING_VALUES: Feeling[] = ["happy", "learning", "confused", null];
 
@@ -51,10 +51,9 @@ function isSession(value: unknown): value is GroupSession {
     isObject(value) &&
     typeof value.id === "string" &&
     typeof value.groupName === "string" &&
-    typeof value.leader === "string" &&
+    value.groupName.trim().length > 0 &&
     isStringArray(value.members) &&
-    isStringArray(value.readingOrder) &&
-    value.members.length > 0
+    isStringArray(value.readingOrder)
   );
 }
 
@@ -73,13 +72,15 @@ function isProgress(value: unknown): value is LearningProgress {
   return (
     STATION_ORDER.every((id) => isStationProgress(stations[id])) &&
     typeof value.currentReaderIndex === "number" &&
-    isObject(value.mission) &&
-    typeof value.checkpointPassed === "boolean"
+    typeof value.retellText === "string" &&
+    isObject(value.evaluation) &&
+    isObject(value.evaluation.answers) &&
+    (value.evaluation.score === null || typeof value.evaluation.score === "number")
   );
 }
 
 function isReflection(value: unknown): value is GroupReflection {
-  return isObject(value) && typeof value.note === "string" && typeof value.commitment === "string";
+  return isObject(value) && "feeling" in value;
 }
 
 /** Validasi bentuk data agar data rusak tidak membuat aplikasi crash. */
@@ -126,9 +127,6 @@ export function parseState(raw: string): LoadResult {
         ? {
             ...reflection,
             feeling: FEELING_VALUES.includes(reflection.feeling) ? reflection.feeling : null,
-            practiceAreas: Array.isArray(reflection.practiceAreas)
-              ? reflection.practiceAreas.filter((id) => STATION_ORDER.includes(id))
-              : [],
           }
         : null,
       updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : new Date().toISOString(),

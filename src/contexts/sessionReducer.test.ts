@@ -6,7 +6,6 @@ import { sessionReducer } from "./sessionReducer";
 const session = (name: string): GroupSession => ({
   id: name,
   groupName: name,
-  leader: "Ani",
   members: ["Ani", "Budi", "Citra", "Dodi"],
   readingOrder: ["Ani", "Budi", "Citra", "Dodi"],
   createdAt: "",
@@ -20,23 +19,39 @@ describe("sessionReducer", () => {
     const state = started();
     expect(state.activeSession?.groupName).toBe("Pelangi");
     expect(state.progress?.stations["gerbang-huruf"].completed).toBe(false);
+    expect(state.progress?.evaluation).toEqual({ answers: {}, score: null });
   });
 
-  it("TC-011: menyelesaikan semua aktivitas wajib menandai pos selesai", () => {
+  it("TC-011: menyelesaikan misi menandai pos selesai dan tidak dicabut saat dibuka ulang", () => {
     let state = started();
-    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-kenali-huruf" });
-    expect(state.progress?.stations["gerbang-huruf"].completed).toBe(false);
-    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-latihan-bunyi" });
+    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-misi-bunyi" });
     expect(state.progress?.stations["gerbang-huruf"].completed).toBe(true);
-  });
-
-  it("membuka kembali pos selesai tidak menghapus status selesai", () => {
-    let state = started();
-    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-kenali-huruf" });
-    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-latihan-bunyi" });
     state = sessionReducer(state, { type: "START_STATION", stationId: "gerbang-huruf" });
-    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-kenali-huruf" });
     expect(state.progress?.stations["gerbang-huruf"].completed).toBe(true);
+  });
+
+  it("skor ≥ 70 menyelesaikan kuis evaluasi; skor < 70 tidak", () => {
+    let state = started();
+    state = sessionReducer(state, { type: "SUBMIT_SCORE", score: 60 });
+    expect(state.progress?.evaluation.score).toBe(60);
+    expect(state.progress?.stations["puncak-tantangan"].completedActivityIds).not.toContain("s4-kuis-evaluasi");
+    state = sessionReducer(state, { type: "SUBMIT_SCORE", score: 80 });
+    expect(state.progress?.stations["puncak-tantangan"].completedActivityIds).toContain("s4-kuis-evaluasi");
+  });
+
+  it("Ulang Kuis mereset jawaban dan skor", () => {
+    let state = started();
+    state = sessionReducer(state, { type: "SET_EVALUATION_ANSWER", questionId: "e1", optionId: "d" });
+    state = sessionReducer(state, { type: "SUBMIT_SCORE", score: 40 });
+    state = sessionReducer(state, { type: "RESET_EVALUATION" });
+    expect(state.progress?.evaluation).toEqual({ answers: {}, score: null });
+  });
+
+  it("TC-014: perasaan tersimpan dan menandai misi perasaan", () => {
+    let state = started();
+    state = sessionReducer(state, { type: "SET_FEELING", feeling: "learning" });
+    expect(state.reflection?.feeling).toBe("learning");
+    expect(state.progress?.stations["puncak-tantangan"].completedActivityIds).toContain("s4-perasaan");
   });
 
   it("giliran membaca berputar sesuai urutan", () => {
@@ -45,31 +60,21 @@ describe("sessionReducer", () => {
     expect(state.progress?.currentReaderIndex).toBe(1);
   });
 
-  it("TC-014: refleksi tersimpan bersama perasaan", () => {
-    let state = started();
-    state = sessionReducer(state, { type: "SET_FEELING", feeling: "learning" });
-    state = sessionReducer(state, { type: "SAVE_REFLECTION", note: "Seru", practiceAreas: ["kampung-cerita"], commitment: "Baca tiap hari" });
-    expect(state.reflection).toMatchObject({ feeling: "learning", note: "Seru", commitment: "Baca tiap hari" });
-  });
-
   it("TC-016: sesi baru tidak membawa data sesi lama", () => {
     let state = started();
-    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-kenali-huruf" });
+    state = sessionReducer(state, { type: "COMPLETE_ACTIVITY", stationId: "gerbang-huruf", activityId: "s1-misi-bunyi" });
     state = sessionReducer(state, { type: "SET_FEELING", feeling: "happy" });
-    state = sessionReducer(state, { type: "PASS_CHECKPOINT" });
+    state = sessionReducer(state, { type: "SUBMIT_SCORE", score: 100 });
     state = sessionReducer(state, { type: "START_SESSION", session: session("Mentari") });
     expect(state.activeSession?.groupName).toBe("Mentari");
     expect(state.progress?.stations["gerbang-huruf"].completedActivityIds).toEqual([]);
-    expect(state.progress?.checkpointPassed).toBe(false);
+    expect(state.progress?.evaluation.score).toBeNull();
     expect(state.reflection).toBeNull();
   });
 
-  it("aksi tanpa sesi diabaikan", () => {
+  it("aksi tanpa sesi diabaikan, RESET mengosongkan sesi", () => {
     const empty = createEmptyState();
     expect(sessionReducer(empty, { type: "NEXT_READER" })).toBe(empty);
-  });
-
-  it("RESET mengosongkan sesi", () => {
     expect(sessionReducer(started(), { type: "RESET" }).activeSession).toBeNull();
   });
 });
