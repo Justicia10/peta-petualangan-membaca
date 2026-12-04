@@ -2,7 +2,7 @@ import { Map, Users } from "lucide-react";
 import { Link } from "react-router";
 import { ROUTES } from "../../app/routes";
 import { useSession } from "../../hooks/useSession";
-import { SoundToggle } from "../audio/SoundToggle";
+import { MusicToggle, SoundToggle } from "../audio/SoundToggle";
 import { ButtonLink } from "../ui/Button";
 import { CompassLogo } from "./CompassLogo";
 import { ReaderTurn } from "./ReaderTurn";
@@ -36,6 +36,7 @@ export function AdventureHeader({ showMapButton = true, showReaderTurn = false }
         <div className="ml-auto flex flex-wrap items-center gap-2">
           {showReaderTurn && session && <ReaderTurn compact />}
           <SoundToggle />
+          <MusicToggle />
           {showMapButton && session && (
             <ButtonLink to={ROUTES.map} variant="primary" icon={<Map size={20} aria-hidden="true" />}>
               Peta

@@ -23,6 +23,15 @@ Suara pemandu diputar otomatis saat layar dibuka (setelah ada klik pertama; brow
 
 Mengubah naskah: edit `src/data/narration.json` atau script, lalu `python scripts/generate-audio.py --force`.
 
+## Musik latar (ambience)
+
+Tidak memakai file. Musik disintesis langsung di browser oleh [`src/services/ambientMusic.ts`](../src/services/ambientMusic.ts) (Web Audio API): pad akor lembut C – Am – F – G (tiap akor ±8 detik) dengan gema halus, bas pelan, dan sesekali nada "kotak musik" pentatonik. Karena dibuat sendiri, musik ini orisinal, bebas hak cipta, ringan, dan tetap jalan offline.
+
+- Mulai setelah klik/ketukan pertama (aturan autoplay browser), lalu terus berjalan di semua halaman.
+- Volume rendah dan otomatis mengecil saat pemandu atau audio materi sedang diputar.
+- Berhenti sementara saat tab tidak terlihat.
+- Tombol **Musik Nyala/Mati** di header dan halaman depan; pilihan disimpan di perangkat (`peta-petualangan:music`).
+
 ## Gambar — 9 ilustrasi SVG
 
 Digambar sendiri lewat [`scripts/make-illustrations.mjs`](../scripts/make-illustrations.mjs) dengan gaya flat storybook dan palet design token yang sama dengan peta — tidak memakai gambar dari internet sehingga tidak ada masalah hak cipta dan gaya tetap seragam. Jalankan ulang dengan `node scripts/make-illustrations.mjs`.

@@ -1,5 +1,5 @@
 import { useCallback, useContext, useSyncExternalStore } from "react";
-import { AudioManagerContext } from "../contexts/audioStore";
+import { AmbientMusicContext, AudioManagerContext } from "../contexts/audioStore";
 import { FEEDBACK_AUDIO } from "../data/assetManifest";
 
 export function useAudioManager() {
@@ -23,4 +23,15 @@ export function useFeedbackSound() {
     },
     [manager],
   );
+}
+
+export function useAmbientMusic() {
+  const music = useContext(AmbientMusicContext);
+  if (!music) throw new Error("useAmbientMusic harus dipakai di dalam AudioProvider");
+  return music;
+}
+
+export function useAmbientState() {
+  const music = useAmbientMusic();
+  return useSyncExternalStore(music.subscribe, music.getState, music.getState);
 }

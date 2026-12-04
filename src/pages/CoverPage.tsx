@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
 import { ROUTES } from "../app/routes";
-import { SoundToggle } from "../components/audio/SoundToggle";
+import { MusicToggle, SoundToggle } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
 import { CoverScene } from "../components/illustrations/CoverScene";
 import { Stage } from "../components/layout/Stage";
@@ -64,8 +64,9 @@ export function CoverPage() {
       <div className="relative z-10">
         <StorageNotice />
       </div>
-      <div className="absolute right-5 top-4 z-20">
+      <div className="absolute right-5 top-4 z-20 flex gap-2">
         <SoundToggle />
+        <MusicToggle />
       </div>
 
       <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center">
