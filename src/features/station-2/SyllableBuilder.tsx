@@ -5,7 +5,7 @@ import { FeedbackPanel } from "../../components/feedback/FeedbackPanel";
 import { Button } from "../../components/ui/Button";
 import { ImageOrPlaceholder } from "../../components/ui/ImagePlaceholder";
 import { guideLine } from "../../data/assetManifest";
-import { useAudioManager } from "../../hooks/useAudio";
+import { useAnswerFeedback, useAudioManager, useAudioServices } from "../../hooks/useAudio";
 import type { SyllableQuestion } from "../../types/content";
 import { isSyllableOrderCorrect, joinSyllables } from "../../utils/answers";
 import { SyllableBlock } from "./SyllableBlock";
@@ -23,6 +23,8 @@ type Result = "idle" | "correct" | "incorrect";
 /** Area merangkai: klik balok → masuk ke rangkaian; dapat dihapus satu per satu atau diulang. */
 export function SyllableBuilder({ question, isLast, onSolved, onWrong, onNext }: SyllableBuilderProps) {
   const audio = useAudioManager();
+  const { sfx, settings } = useAudioServices();
+  const answerFeedback = useAnswerFeedback();
   const [selected, setSelected] = useState<number[]>([]);
   const [result, setResult] = useState<Result>("idle");
 
@@ -44,14 +46,19 @@ export function SyllableBuilder({ question, isLast, onSolved, onWrong, onNext }:
     const ok = isSyllableOrderCorrect(question, picked);
     setResult(ok ? "correct" : "incorrect");
     if (ok) {
-      // Storyboard: audio membaca kata utuh + pujian pemandu.
-      audio.playSequence([
-        { src: question.audioSrc, id: `word:${question.word}` },
-        { src: praise.audioSrc, id: "guide:pos2Benar" },
-      ]);
+      // Bunyi "benar", lalu audio membaca kata utuh + pujian pemandu (storyboard).
+      const withSfx = settings.getState().effects;
+      if (withSfx) sfx.play("success");
+      const speak = () =>
+        audio.playSequence([
+          { src: question.audioSrc, id: `word:${question.word}` },
+          { src: praise.audioSrc, id: "guide:pos2Benar" },
+        ]);
+      if (withSfx) setTimeout(speak, 520);
+      else speak();
       onSolved();
     } else {
-      audio.play(retry.audioSrc, "guide:pos2Salah", "effect");
+      answerFeedback(false, "pos2Salah");
       onWrong();
     }
   };
@@ -120,7 +127,7 @@ export function SyllableBuilder({ question, isLast, onSolved, onWrong, onNext }:
         <Button variant="secondary" onClick={clear} disabled={selected.length === 0 || result === "correct"} icon={<RotateCcw size={20} aria-hidden="true" />}>
           Ulang
         </Button>
-        <Button onClick={check} disabled={!full || result !== "idle"} icon={<SearchCheck size={20} aria-hidden="true" />} className="ml-auto">
+        <Button data-sfx="none" onClick={check} disabled={!full || result !== "idle"} icon={<SearchCheck size={20} aria-hidden="true" />} className="ml-auto">
           Periksa
         </Button>
       </div>

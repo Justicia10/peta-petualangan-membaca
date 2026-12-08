@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { STATION1_QUIZ } from "../data/station1";
 import { SYLLABLE_WORDS } from "../data/station2";
-import { isChoiceCorrect, isRetellOrderCorrect, isSyllableOrderCorrect } from "./answers";
+import { isChoiceCorrect, isSyllableOrderCorrect } from "./answers";
 import { splitSentence } from "./vocabulary";
 
 describe("pemeriksaan jawaban", () => {
@@ -34,14 +34,6 @@ describe("pemeriksaan jawaban", () => {
   it("seluruh materi berstatus final", () => {
     expect(STATION1_QUIZ.every((q) => q.contentStatus === "approved")).toBe(true);
     expect(SYLLABLE_WORDS.every((q) => q.contentStatus === "approved")).toBe(true);
-  });
-});
-
-describe("misi menceritakan kembali", () => {
-  it("urutan alur cerita harus tepat", () => {
-    expect(isRetellOrderCorrect(["bangun", "cuci", "sapu", "bantu"])).toBe(true);
-    expect(isRetellOrderCorrect(["cuci", "bangun", "sapu", "bantu"])).toBe(false);
-    expect(isRetellOrderCorrect(["bangun"])).toBe(false);
   });
 });
 

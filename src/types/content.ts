@@ -60,6 +60,22 @@ export interface RetellEvent {
   text: string;
 }
 
+export interface RetellIdea {
+  id: string;
+  /** Kalimat ringkas yang ditampilkan di umpan balik ("Coba tambahkan: ..."). */
+  label: string;
+  keywords: string[];
+}
+
+export interface RetellRubric {
+  contentStatus: ContentStatus;
+  /** Jumlah ide minimum agar cerita dianggap sesuai. */
+  minIdeas: number;
+  /** Jumlah kata minimum agar cerita tidak terlalu pendek. */
+  minWords: number;
+  ideas: RetellIdea[];
+}
+
 export type LetterGroup = "vowel" | "similar" | "digraph";
 
 export interface LetterItem {

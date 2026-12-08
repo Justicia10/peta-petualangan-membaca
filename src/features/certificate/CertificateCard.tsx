@@ -1,5 +1,5 @@
 import { Award, Star } from "lucide-react";
-import { DEVELOPER } from "../../data/developer";
+import { siteConfig } from "../../config/siteConfig";
 import { CERTIFICATE } from "../../data/journey";
 import { cn } from "../../utils/cn";
 
@@ -56,9 +56,11 @@ export function CertificateCard({ name, score, date, variant = "screen", classNa
             <p>
               <strong>Tanggal:</strong> {date}
             </p>
-            <p>
-              <strong>Pengembang:</strong> {DEVELOPER.name}
-            </p>
+            {siteConfig.owner.displayName && (
+              <p>
+                <strong>Pengembang:</strong> {siteConfig.owner.displayName}
+              </p>
+            )}
           </div>
           <p
             className={cn(

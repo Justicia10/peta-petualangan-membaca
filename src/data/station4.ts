@@ -1,4 +1,4 @@
-import type { ChoiceQuestion, FeelingOption, RetellEvent } from "../types/content";
+import type { ChoiceQuestion, FeelingOption, RetellEvent, RetellRubric } from "../types/content";
 import { guideLine } from "./assetManifest";
 
 /**
@@ -24,8 +24,8 @@ export const FEELINGS: FeelingOption[] = [
 ];
 
 /**
- * Misi Menceritakan Kembali: kelompok menyusun alur cerita "Rumah Sehat Dina"
- * sesuai urutan kejadian, lalu klik Kirim Cerita. Urutan di sini adalah kunci jawaban.
+ * Misi Menceritakan Kembali (CR-10): kelompok menceritakan kembali "Rumah Sehat Dina" dengan
+ * suara atau tulisan. Kejadian di bawah diambil dari kalimat cerita Pos 3.
  */
 export const RETELL_EVENTS: RetellEvent[] = [
   { id: "bangun", text: "Dina bangun pagi-pagi." },
@@ -34,8 +34,22 @@ export const RETELL_EVENTS: RetellEvent[] = [
   { id: "bantu", text: "Dina membantu ibu agar rumah sehat." },
 ];
 
-/** Urutan tampil kartu (diacak tetap agar konsisten dan mudah diuji). */
-export const RETELL_DISPLAY_ORDER = ["sapu", "bangun", "bantu", "cuci"];
+/**
+ * Rubrik pemeriksaan cerita ulang. STATUS: draft — kata kunci dan jumlah minimum ide perlu
+ * dikonfirmasi guru/penyusun (lihat docs/CONTENT_STATUS.md). Satu ide dianggap disebut bila
+ * salah satu kata kuncinya muncul (bentuk berimbuhan seperti "mencuci" tetap dikenali).
+ */
+export const RETELL_RUBRIC: RetellRubric = {
+  contentStatus: "draft",
+  minIdeas: 3,
+  minWords: 4,
+  ideas: [
+    { id: "bangun", label: "Dina bangun pagi", keywords: ["bangun", "pagi"] },
+    { id: "cuci", label: "Dina mencuci tangan dengan sabun", keywords: ["cuci", "sabun", "tangan"] },
+    { id: "sapu", label: "Ibu menyapu halaman", keywords: ["sapu", "nyapu", "halaman"] },
+    { id: "bantu", label: "Dina membantu ibu agar rumah sehat", keywords: ["bantu", "tolong", "sehat"] },
+  ],
+};
 
 const letters = ["b", "d", "p", "q"].map((id) => ({ id, label: id }));
 

@@ -25,6 +25,7 @@ export function LetterCard({ item, selected, colorIndex, onSelect, size = "lg" }
   return (
     <button
       type="button"
+      data-sfx="none"
       onClick={onSelect}
       aria-pressed={selected}
       aria-label={`Kartu huruf ${item.character}`}

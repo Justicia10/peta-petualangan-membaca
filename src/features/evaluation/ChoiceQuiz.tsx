@@ -7,7 +7,7 @@ import { Button, ButtonLink } from "../../components/ui/Button";
 import { ProgressIndicator } from "../../components/ui/ProgressIndicator";
 import { QuizOption } from "../../components/ui/QuizOption";
 import { guideLine } from "../../data/assetManifest";
-import { useAudioManager } from "../../hooks/useAudio";
+import { useAnswerFeedback, useAudioManager } from "../../hooks/useAudio";
 import type { ChoiceQuestion, NarrationKey } from "../../types/content";
 import { isChoiceCorrect } from "../../utils/answers";
 
@@ -48,6 +48,7 @@ export function ChoiceQuiz({
   const [finished, setFinished] = useState(false);
 
   const speak = (key: NarrationKey) => audio.play(guideLine(key).audioSrc, `guide:${key}`, "effect");
+  const answerFeedback = useAnswerFeedback();
 
   if (finished) {
     return (
@@ -76,7 +77,7 @@ export function ChoiceQuiz({
     if (answered) return;
     setSelected(optionId);
     const ok = isChoiceCorrect(question, optionId);
-    speak(ok ? voice.correct : voice.incorrect);
+    answerFeedback(ok, ok ? voice.correct : voice.incorrect);
     if (!ok) onWrongAnswer?.();
   };
 

@@ -23,6 +23,7 @@ export function QuizOption({ label, state, colorIndex = 0, disabled, large = fal
   return (
     <button
       type="button"
+      data-sfx="none"
       onClick={onSelect}
       disabled={disabled}
       aria-pressed={state === "selected" ? true : undefined}

@@ -1,10 +1,11 @@
 """
 Membuat seluruh audio berbahasa Indonesia untuk Peta Petualangan Membaca.
 
-Suara pemandu, narasi cerita, dan umpan balik: en-US-EmmaMultilingualNeural ("Emma ceria",
-dipilih pemilik) yang berbicara Bahasa Indonesia, nada sedikit dinaikkan.
-Pelafalan huruf, suku kata, dan kata: id-ID-GadisNeural (penutur asli Indonesia) agar bunyi
-pendek seperti "ba", "ju", "hat" tidak terbaca berlogat Inggris.
+SUARA SEMENTARA: suara sintetis penutur asli Indonesia (id-ID-GadisNeural) dengan nada
+dinaikkan agar ramah anak. Revisi klien (CR-06/CR-07) meminta suara anak berbahasa Indonesia
+yang jelas tanpa logat Inggris, jadi suara "Emma" (aslinya berbahasa Inggris) tidak dipakai lagi.
+Ganti dengan rekaman suara anak asli (dengan izin) dengan menimpa file bernama sama —
+daftar lengkapnya dibuat otomatis di docs/RECORDING_LIST.md oleh script ini.
 Naskah pemandu dibaca dari src/data/narration.json (sumber yang sama dengan teks di layar).
 Hanya teks materi yang dikirim ke layanan TTS (tidak ada data siswa).
 File hasil disimpan di public/audio/ sehingga aplikasi tetap berjalan offline.
@@ -26,7 +27,7 @@ ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
 AUDIO = ROOT_DIR / "public" / "audio"
 NARRATION = json.loads((ROOT_DIR / "src" / "data" / "narration.json").read_text(encoding="utf-8"))
 
-GUIDE_VOICE = ("en-US-EmmaMultilingualNeural", "+30Hz")
+GUIDE_VOICE = ("id-ID-GadisNeural", "+25Hz")
 PRONUNCIATION_VOICE = ("id-ID-GadisNeural", "+20Hz")
 NORMAL = "+0%"
 SLOW = "-20%"
@@ -67,7 +68,7 @@ CLIPS: dict[str, tuple[str, str, tuple[str, str]]] = {
         GUIDE_VOICE,
     ),
     "feedback/benar.mp3": ("Hore, benar!", NORMAL, GUIDE_VOICE),
-    "feedback/coba-lagi.mp3": ("Ayo coba lagi!", NORMAL, GUIDE_VOICE),
+    "feedback/coba-lagi.mp3": ("Belum tepat. Yuk, coba lagi!", NORMAL, GUIDE_VOICE),
 }
 
 for key, entry in NARRATION.items():
@@ -80,7 +81,66 @@ for word, text in WORDS.items():
     CLIPS[f"syllables/kata-{word}.mp3"] = (text, SLOW, PRONUNCIATION_VOICE)
 
 
+CATEGORY = {
+    "sapaan": "Pembuka", "setelahMulai": "Pembuka", "namaKosong": "Pembuka", "namaTerisi": "Pembuka (layar 2)",
+    "peta": "Instruksi", "panduan": "Instruksi", "izinMikrofon": "Instruksi",
+    "pos1Pembahasan": "Instruksi", "pos2Pembahasan": "Instruksi", "pos3Pembahasan": "Instruksi",
+    "pos4Misi": "Instruksi", "evaluasi": "Instruksi",
+    "pos1Benar": "Umpan balik benar", "pos2Benar": "Umpan balik benar", "pos3Benar": "Umpan balik benar",
+    "ceritaBenar": "Umpan balik benar", "pos1Selesai": "Umpan balik benar", "pos2Selesai": "Umpan balik benar",
+    "pos3Selesai": "Umpan balik benar",
+    "pos1Salah": "Umpan balik coba lagi", "pos2Salah": "Umpan balik coba lagi", "pos3Salah": "Umpan balik coba lagi",
+    "ceritaSalah": "Umpan balik coba lagi", "remedial": "Umpan balik coba lagi",
+    "berhasil": "Penutup", "perasaanHappy": "Penutup", "perasaanLearning": "Penutup", "perasaanConfused": "Penutup",
+}
+
+
+def category(rel: str) -> str:
+    if rel.startswith("guide/"):
+        return CATEGORY.get(rel[6:-4], "Instruksi")
+    if rel.startswith("letters/"):
+        return "Huruf"
+    if rel.startswith("syllables/"):
+        return "Suku kata & kata"
+    if rel.startswith("stories/"):
+        return "Cerita"
+    if rel == "feedback/benar.mp3":
+        return "Umpan balik benar"
+    return "Umpan balik coba lagi"
+
+
+def write_recording_list() -> None:
+    order = ["Pembuka", "Pembuka (layar 2)", "Instruksi", "Huruf", "Suku kata & kata", "Cerita",
+             "Umpan balik benar", "Umpan balik coba lagi", "Penutup"]
+    lines = [
+        "# Daftar Rekaman Suara Anak",
+        "",
+        "Dibuat otomatis oleh `scripts/generate-audio.py`. Saat ini semua file berisi **suara sintetis sementara**",
+        "(penutur asli Indonesia, nada dinaikkan). Untuk memakai suara anak asli: rekam setiap kalimat di bawah",
+        "(dengan izin orang tua/wali), simpan sebagai MP3 dengan **nama file yang sama** di `public/audio/`,",
+        "lalu build ulang. Tidak perlu mengubah kode.",
+        "",
+        "Bunyi pendek (benar, coba lagi, tombol) dan musik latar dibuat di browser; slot file penggantinya",
+        "dijelaskan di `docs/ASSET_MANIFEST.md`.",
+        "",
+    ]
+    for group in order:
+        rows = [(rel, text) for rel, (text, _r, _v) in CLIPS.items() if category(rel) == group]
+        if not rows:
+            continue
+        lines += [f"## {group}", "", "| File | Kalimat yang direkam |", "|---|---|"]
+        for rel, text in rows:
+            display = text
+            if rel.startswith("guide/"):
+                display = NARRATION[rel[6:-4]]["text"]
+            lines.append(f"| `public/audio/{rel}` | {display} |")
+        lines.append("")
+    newline = chr(10)
+    (ROOT_DIR / "docs" / "RECORDING_LIST.md").write_text(newline.join(lines) + newline, encoding="utf-8")
+
+
 async def main(force: bool) -> None:
+    write_recording_list()
     made = 0
     for rel, (text, rate, (voice, pitch)) in CLIPS.items():
         target = AUDIO / rel

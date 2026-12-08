@@ -47,7 +47,7 @@ export function CertificatePage() {
 
   if (!isPassingScore(score)) {
     return (
-      <AdventureLayout>
+      <AdventureLayout scene="celebrate">
         <section className="mx-auto flex max-w-2xl flex-col items-center gap-4 rounded-[28px] bg-surface p-8 text-center shadow-card">
           <h1 className="text-h2 font-black">Sertifikat belum terbuka</h1>
           <p className="text-body">Selesaikan Puncak Tantangan dan dapatkan skor 70 atau lebih, ya!</p>
@@ -60,7 +60,7 @@ export function CertificatePage() {
   }
 
   return (
-    <AdventureLayout>
+    <AdventureLayout scene="celebrate">
       <Confetti />
       {/* Versi cetak: di luar panggung yang diskalakan, berukuran tetap A4 lanskap. */}
       {createPortal(

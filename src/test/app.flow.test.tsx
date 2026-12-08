@@ -1,5 +1,5 @@
-import { screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { EVALUATION_QUIZ } from "../data/station4";
 import { STORAGE_KEY } from "../services/storage";
 import { readStored, renderApp, seedSession } from "./renderApp";
@@ -9,15 +9,15 @@ describe("L-01 Pembuka & identitas", () => {
     renderApp("/");
     expect(screen.getByRole("heading", { name: "Peta Petualangan Membaca" })).toBeInTheDocument();
     expect(screen.getByText("Rahima Aliya Noor Sya'ban")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Tentang Pengembang" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Suara Pemandu/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Petunjuk & Informasi" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Pengaturan Suara/ })).toBeInTheDocument();
     expect(screen.getByText(/Halo teman-teman! Sudah siap mau belajar/)).toBeInTheDocument();
   });
 
   it("TC-001: klik Mulai lalu Lanjut dengan nama kosong menampilkan pengingat", async () => {
     const { user } = renderApp("/");
     await user.click(screen.getByRole("button", { name: "Mulai" }));
-    expect(screen.getByText(/Yey, kalian hebat! Semangat sekali!/)).toBeInTheDocument();
+    expect(screen.getByText(/Yeay, kalian hebat! Semangat sekali!/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Lanjut" }));
     expect(screen.getByRole("alert")).toHaveTextContent(/belum tertulis/);
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
@@ -30,16 +30,22 @@ describe("L-01 Pembuka & identitas", () => {
     await user.type(screen.getByRole("textbox", { name: "Anggota 1" }), "Ani");
     await user.type(screen.getByRole("textbox", { name: "Anggota 2" }), "Budi");
     await user.click(screen.getByRole("button", { name: "Lanjut" }));
+    // CR-07: layar perayaan berbahasa Indonesia, teks sama dengan suara pemandu.
+    expect(screen.getByRole("status")).toHaveTextContent("Yeay, kalian hebat! Regu kalian sudah siap memulai petualangan membaca!");
+    await user.click(screen.getByRole("button", { name: "Buka Peta Petualangan" }));
     expect(screen.getByRole("heading", { name: /Halo, Regu Pelangi/ })).toBeInTheDocument();
     const stored = readStored();
     expect(stored.activeSession?.groupName).toBe("Regu Pelangi");
     expect(stored.activeSession?.readingOrder).toEqual(["Ani", "Budi"]);
   });
 
-  it("halaman Tentang Pengembang menampilkan identitas", () => {
+  it("CR-02: rute lama /pengembang membuka tab Profil tanpa biodata karangan", () => {
     renderApp("/pengembang");
-    expect(screen.getByRole("heading", { name: /Tentang Pengembang/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Petunjuk & Informasi" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Profil" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("heading", { name: "Rahima Aliya Noor Sya'ban" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Tentang Pengembang" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Kembali ke Beranda" })).toBeInTheDocument();
   });
 
   it("halaman pos tanpa sesi diarahkan ke halaman pembuka", () => {
@@ -60,11 +66,16 @@ describe("L-02 Peta & L-03 Panduan", () => {
     expect(screen.getByRole("heading", { name: /Kampung Cerita/ })).toBeInTheDocument();
   });
 
-  it("Panduan & CP/ITP memiliki dua tab dan tombol Kembali ke Peta", async () => {
+  it("CR-02: Petunjuk & Informasi punya tab petunjuk dan tombol Kembali ke Peta", async () => {
     seedSession();
     const { user } = renderApp("/peta");
-    await user.click(screen.getByRole("link", { name: /Panduan & CP\/ITP/ }));
-    expect(screen.getByRole("tab", { name: "Cara Bermain & Tombol" })).toHaveAttribute("aria-selected", "true");
+    await user.click(screen.getByRole("link", { name: /Petunjuk & Informasi/ }));
+    expect(screen.getByRole("tab", { name: "Cara Bermain" })).toHaveAttribute("aria-selected", "true");
+    for (const name of ["Kerja Kelompok", "Suara", "Menjawab", "Profil"]) {
+      expect(screen.getByRole("tab", { name })).toBeInTheDocument();
+    }
+    await user.click(screen.getByRole("tab", { name: "Menjawab" }));
+    expect(screen.getByText("Bercerita dengan suara")).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /Tujuan Belajar/ }));
     expect(screen.getByText("Indikator Tujuan Pembelajaran")).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "Kembali ke Peta" }));
@@ -116,13 +127,13 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
     await user.click(screen.getByRole("button", { name: "Mulai Misi Bunyi" }));
     const dialog = screen.getByRole("dialog");
     await user.click(within(dialog).getByRole("button", { name: "d" }));
-    expect(within(dialog).getByText(/yang ini masih salah ya/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Belum tepat. Yuk, coba lagi!/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
 
     const answers = ["b", "d", "p", "q", "a", "ng", "ny"];
     for (const [index, answer] of answers.entries()) {
       await user.click(within(dialog).getByRole("button", { name: answer }));
-      expect(within(dialog).getByText(/Wah, pintar sekali!/)).toBeInTheDocument();
+      expect(within(dialog).getByText(/Hore, benar!/)).toBeInTheDocument();
       await user.click(within(dialog).getByRole("button", { name: index === answers.length - 1 ? "Selesai" : "Soal Berikutnya" }));
     }
     expect(within(dialog).getByRole("link", { name: /Lanjut ke Pos 2/ })).toBeInTheDocument();
@@ -140,14 +151,14 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ju" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ba" }));
     await user.click(within(dialog).getByRole("button", { name: "Periksa" }));
-    expect(within(dialog).getByText(/susunan ini masih salah ya/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Susunannya belum tepat. Yuk, coba lagi!/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ci" }));
     await user.click(within(dialog).getByRole("button", { name: "Hapus Satu" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ba" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ju" }));
     await user.click(within(dialog).getByRole("button", { name: "Periksa" }));
-    expect(within(dialog).getByText(/Keren banget!/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Hore, benar! Kalian hebat menggabungkan/)).toBeInTheDocument();
   });
 
   it("FR-06: kata sulit membuka arti; tombol Dengarkan Cerita & Mulai Misi Cerita tersedia", async () => {
@@ -177,23 +188,72 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     }
   };
 
-  it("Kirim Cerita: urutan salah → coba lagi; urutan tepat → kuis terbuka", async () => {
+  it("CR-10: cerita tertulis diperiksa — kurang ide → saran; lengkap → kuis terbuka & tersimpan", async () => {
     seedSession();
     const { user } = renderApp("/pos/puncak-tantangan");
     expect(screen.getByRole("tab", { name: /Misi 2/ })).toBeDisabled();
-    for (const text of ["Ibu menyapu", "Dina bangun", "Dina membantu", "Dina mencuci"]) {
-      await user.click(screen.getByRole("button", { name: new RegExp(text) }));
-    }
+    // jsdom tidak punya SpeechRecognition → fallback tulisan.
+    expect(await screen.findByText(/Perekam suara belum bisa dipakai/)).toBeInTheDocument();
+    const box = screen.getByLabelText(/Cerita kelompok/);
+    expect(screen.getByRole("button", { name: "Kirim Cerita" })).toBeDisabled();
+    await user.type(box, "Dina bangun pagi lalu main.");
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
-    expect(screen.getByText(/cerita kalian masih salah atau belum pas/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Coba Lagi" }));
-    for (const text of ["Dina bangun", "Dina mencuci", "Ibu menyapu", "Dina membantu"]) {
-      await user.click(screen.getByRole("button", { name: new RegExp(text) }));
-    }
+    expect(screen.getByText(/Ceritanya sudah bagus! Yuk, tambahkan/)).toBeInTheDocument();
+    expect(screen.getByText(/Dina bangun pagi.*Coba tambahkan bagian "Dina mencuci tangan dengan sabun"/)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Misi 2/ })).toBeDisabled();
+    await user.type(box, " Dina mencuci tangan pakai sabun. Ibu menyapu halaman.");
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
-    expect(screen.getByText(/Cerita kalian sudah tepat!/)).toBeInTheDocument();
+    expect(screen.getByText(/Hore, hebat sekali! Cerita kalian sudah sesuai/)).toBeInTheDocument();
+    expect(readStored().progress?.retellText).toMatch(/Ibu menyapu halaman/);
     await user.click(screen.getByRole("button", { name: "Lanjut ke Kuis Evaluasi" }));
     expect(screen.getByRole("group", { name: /Mana huruf d/ })).toBeInTheDocument();
+  });
+
+  describe("CR-10: bercerita dengan suara", () => {
+    afterEach(() => {
+      delete (window as unknown as Record<string, unknown>).webkitSpeechRecognition;
+    });
+
+    it("izin diminta dulu dengan catatan guru; hanya teks yang dikenali peramban yang masuk & bisa diedit", async () => {
+      const instances: Array<{ onresult: ((e: unknown) => void) | null; onend: (() => void) | null; lang: string }> = [];
+      class FakeRecognition {
+        lang = "";
+        continuous = false;
+        interimResults = false;
+        onresult: ((e: unknown) => void) | null = null;
+        onerror = null;
+        onend: (() => void) | null = null;
+        start = vi.fn();
+        stop = () => this.onend?.();
+        abort = vi.fn();
+        constructor() {
+          instances.push(this);
+        }
+      }
+      (window as unknown as Record<string, unknown>).webkitSpeechRecognition = FakeRecognition;
+      seedSession();
+      const { user } = renderApp("/pos/puncak-tantangan");
+      await user.click(await screen.findByRole("button", { name: "Mulai Bercerita" }));
+      const dialog = screen.getByRole("dialog", { name: "Bercerita dengan Suara" });
+      expect(dialog).toHaveTextContent(/Minta izin guru dulu/);
+      expect(dialog).toHaveTextContent(/Catatan untuk guru/);
+      expect(instances).toHaveLength(0);
+      await user.click(within(dialog).getByRole("button", { name: "Guru Mengizinkan, Mulai" }));
+      expect(instances).toHaveLength(1);
+      expect(instances[0].lang).toBe("id-ID");
+      expect(screen.getByText("Sedang mendengarkan…")).toBeInTheDocument();
+      const box = screen.getByLabelText(/Cerita kelompok/);
+      expect(box).toHaveValue("");
+      act(() => {
+        instances[0].onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: "Dina bangun pagi" }], { isFinal: true })] });
+      });
+      expect(box).toHaveValue("Dina bangun pagi");
+      await user.click(screen.getByRole("button", { name: "Berhenti Merekam" }));
+      await user.type(box, " lalu mencuci tangan dengan sabun dan ibu menyapu");
+      expect(box).toHaveValue("Dina bangun pagi lalu mencuci tangan dengan sabun dan ibu menyapu");
+      await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
+      expect(screen.getByText(/Hore, hebat sekali!/)).toBeInTheDocument();
+    });
   });
 
   it("TC-012/L-09: skor < 70 membuka pop-up remedial dengan Ulang Kuis", async () => {

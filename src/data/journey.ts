@@ -16,17 +16,64 @@ export const MAP_TEXT = {
   instruction: "Di setiap pos nanti kita bahas materinya dulu, baru kerjakan misinya ya! Yuk mulai di Pos 1: Gerbang Huruf!",
 };
 
-export const GUIDE_TABS = {
-  howTo: "Cara Bermain & Tombol",
-  goals: "Tujuan Belajar (CP, TP, & ITP)",
-};
+/**
+ * Halaman Petunjuk & Informasi (CLIENT_REVISION CR-02). Kalimat pendek untuk siswa kelas II;
+ * isi tab "Profil" diambil dari src/config/siteConfig.ts.
+ */
+export type InfoIcon = "speaker" | "card" | "map" | "mission" | "turn" | "mic" | "music" | "check" | "heart" | "pencil";
 
-export const HOW_TO_PLAY = [
-  { icon: "speaker", title: "Tombol speaker", text: "Ketuk untuk mendengar penjelasan pemandu atau bunyi huruf dan kata." },
-  { icon: "card", title: "Kartu huruf & kata", text: "Ketuk kartu untuk melihat dan mendengar huruf atau suku katanya." },
-  { icon: "map", title: "Peta", text: "Ketuk nomor pos di peta untuk pindah ke pos itu. Tombol Peta selalu ada di atas." },
-  { icon: "mission", title: "Tombol Mulai Misi", text: "Setelah mendengar pembahasan, klik Mulai Misi untuk mengerjakan soal." },
-  { icon: "turn", title: "Giliran membaca", text: "Bergantian membaca dan saling menyimak bersama teman kelompok." },
+export interface InfoItem {
+  icon: InfoIcon;
+  title: string;
+  text: string;
+}
+
+export const INFO_TABS = [
+  {
+    id: "cara-bermain",
+    label: "Cara Bermain",
+    items: [
+      { icon: "map", title: "Pilih pos di peta", text: "Ketuk nomor pos di peta. Pos yang berkilau adalah pos berikutnya." },
+      { icon: "speaker", title: "Dengar pemandu", text: "Ketuk tombol speaker untuk mendengar penjelasan." },
+      { icon: "mission", title: "Mulai Misi", text: "Sesudah mendengar pembahasan, klik Mulai Misi." },
+      { icon: "check", title: "Selesaikan semua pos", text: "Kerjakan Pos 1 sampai Pos 4. Tanda centang muncul kalau pos selesai." },
+    ],
+  },
+  {
+    id: "kerja-kelompok",
+    label: "Kerja Kelompok",
+    items: [
+      { icon: "turn", title: "Bergantian membaca", text: "Lihat nama yang mendapat giliran di atas layar. Klik Giliran Berikutnya kalau sudah." },
+      { icon: "heart", title: "Saling menyimak", text: "Dengarkan temanmu membaca. Bantu dengan sopan kalau ada yang lupa." },
+      { icon: "card", title: "Putuskan bersama", text: "Diskusikan jawaban dulu bersama kelompok, baru klik jawabannya." },
+    ],
+  },
+  {
+    id: "suara",
+    label: "Suara",
+    items: [
+      { icon: "music", title: "Pengaturan Suara", text: "Klik Pengaturan Suara di atas untuk menyalakan atau mematikan musik, suara pemandu, dan bunyi." },
+      { icon: "speaker", title: "Dengar lagi", text: "Ketuk tombol speaker kapan saja untuk mengulang suara." },
+      { icon: "mic", title: "Mikrofon", text: "Mikrofon hanya dipakai di Pos 4 kalau kalian menekan Mulai Bercerita dan guru mengizinkan." },
+    ],
+  },
+  {
+    id: "menjawab",
+    label: "Menjawab",
+    items: [
+      { icon: "card", title: "Memilih jawaban", text: "Ketuk satu jawaban. Bunyi \"Hore!\" artinya benar." },
+      { icon: "heart", title: "Belum tepat? Tidak apa-apa", text: "Baca petunjuknya, lalu coba lagi bersama teman." },
+      { icon: "mic", title: "Bercerita dengan suara", text: "Di Pos 4, tekan Mulai Bercerita lalu ceritakan isi cerita. Kalian bisa memperbaiki tulisannya." },
+      { icon: "pencil", title: "Atau menulis", text: "Kalau mikrofon tidak bisa dipakai, tulis ceritanya di kotak yang tersedia." },
+    ],
+  },
+] as const satisfies ReadonlyArray<{ id: string; label: string; items: ReadonlyArray<InfoItem> }>;
+
+/** Keterangan faktual tentang bahan ajar (bukan biodata pribadi). */
+export const ABOUT_MATERIAL = [
+  "Bahan ajar digital interaktif Bahasa Indonesia untuk kelas II SD.",
+  "Model pembelajaran CIRC dengan pendekatan Deep Learning (Mindful, Meaningful, Joyful).",
+  "Dipakai bersama satu kelompok (4–5 siswa) di satu laptop dan didampingi guru.",
 ];
 
 export const LEARNING_GOALS = {
@@ -44,8 +91,8 @@ export const CERTIFICATE = {
   title: "Sertifikat Penghargaan",
   award: "Petualang Membaca Hebat",
   givenTo: "Diberikan kepada",
-  body: "atas keberhasilannya menyelesaikan Peta Petualangan Membaca dengan sangat baik. Good Job!",
-  praise: "Good Job! Kalian Hebat!",
+  body: "atas keberhasilannya menyelesaikan Peta Petualangan Membaca dengan sangat baik. Kerja bagus!",
+  praise: "Hore! Kalian Hebat!",
 };
 
 export const REMEDIAL = {

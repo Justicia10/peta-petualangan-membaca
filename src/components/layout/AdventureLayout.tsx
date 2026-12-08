@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { SceneBackdrop, type SceneVariant } from "../illustrations/SceneBackdrop";
 import { AdventureHeader } from "./AdventureHeader";
 import { Stage } from "./Stage";
 import { StorageNotice } from "./StorageNotice";
@@ -9,8 +10,8 @@ interface AdventureLayoutProps {
   showHeader?: boolean;
   showMapButton?: boolean;
   showReaderTurn?: boolean;
-  /** Dipertahankan untuk kompatibilitas; semua halaman memakai latar petualangan yang sama. */
-  background?: "cream" | "coral" | "forest" | "sky" | "lavender";
+  /** Latar ilustrasi kontekstual halaman (CR-11). */
+  scene?: SceneVariant;
   className?: string;
 }
 
@@ -20,10 +21,11 @@ export function AdventureLayout({
   showHeader = true,
   showMapButton = true,
   showReaderTurn = false,
+  scene = "map",
   className,
 }: AdventureLayoutProps) {
   return (
-    <Stage>
+    <Stage backdrop={<SceneBackdrop variant={scene} />}>
       {showHeader && <AdventureHeader showMapButton={showMapButton} showReaderTurn={showReaderTurn} />}
       <StorageNotice />
       <main id="konten" className={cn("relative flex min-h-0 w-full flex-1 flex-col px-6 pb-4 pt-3", className)}>

@@ -48,7 +48,7 @@ export function MapPage() {
             )}
             <div className="grid grid-cols-[1fr_auto] gap-2">
               <ButtonLink to={ROUTES.guide} variant="grape" className="whitespace-nowrap px-3 text-[16px]" icon={<BookOpenCheck size={20} aria-hidden="true" />}>
-                Panduan & CP/ITP
+                Petunjuk & Informasi
               </ButtonLink>
               <Button variant="secondary" onClick={() => setSessionOpen(true)} icon={<Settings2 size={20} aria-hidden="true" />}>
                 Sesi
@@ -85,7 +85,7 @@ export function MapPage() {
                   setConfirmReset(true);
                 }}
               >
-                Reset / Mulai Baru
+                Hapus Sesi / Mulai Baru
               </Button>
             </div>
           </div>

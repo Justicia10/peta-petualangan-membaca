@@ -37,7 +37,7 @@ Tidak perlu mengubah konfigurasi: `base: "./"` dan hash routing membuat aplikasi
 
 ## Alur (storyboard revisi "STORYBOARD RAHIMA ALIYA")
 
-L-01 Pembuka (maskot pemandu → Mulai → Nama Siswa/Kelompok → Lanjut, identitas pengembang) → L-02 Peta Petualangan ("Halo, [Nama]!") ↔ L-03 Panduan & CP/TP/ITP → L-04 Pos 1 → L-05 Pos 2 → L-06 Pos 3 (tiap pos: pembahasan pemandu dulu, lalu Mulai Misi) → L-07 Pos 4 (Kirim Cerita, Kuis Evaluasi Akhir, perasaan, Lihat Skor & Selesai) → L-08 Sertifikat (skor ≥ 70) atau L-09 Pop-up Remedial (skor < 70: Ulang Kuis / Ulang Materi). Halaman "Tentang Pengembang" dapat dibuka dari halaman depan.
+L-01 Pembuka (maskot pemandu → Mulai → Nama Siswa/Kelompok → Lanjut, identitas pengembang) → L-02 Peta Petualangan ("Halo, [Nama]!") ↔ Petunjuk & Informasi (cara bermain, kerja kelompok, suara, menjawab, CP/TP/ITP, profil) → L-04 Pos 1 → L-05 Pos 2 → L-06 Pos 3 (tiap pos: pembahasan pemandu dulu, lalu Mulai Misi) → L-07 Pos 4 (bercerita dengan suara atau tulisan → Kirim Cerita, Kuis Evaluasi Akhir, perasaan, Lihat Skor & Selesai) → L-08 Sertifikat (skor ≥ 70) atau L-09 Pop-up Remedial (skor < 70: Ulang Kuis / Ulang Materi). Identitas situs dan profil pemilik diatur di `src/config/siteConfig.ts`. Revisi klien: lihat `CLIENT_REVISION.md`.
 
 ## Data
 

@@ -21,6 +21,7 @@ export function SyllableBlock({ syllable, colorIndex = 0, used = false, disabled
   return (
     <button
       type="button"
+      data-sfx="none"
       onClick={onSelect}
       disabled={disabled || used}
       aria-label={label ?? `Suku kata ${syllable}`}

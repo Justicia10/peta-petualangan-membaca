@@ -16,6 +16,13 @@ const THEME_STYLES = {
   lavender: "from-grape-dark to-berry",
 } as const;
 
+const THEME_SCENES = {
+  coral: "alphabet",
+  forest: "forest",
+  sky: "village",
+  lavender: "summit",
+} as const;
+
 interface StationShellProps {
   stationId: StationId;
   children: ReactNode;
@@ -41,7 +48,7 @@ export function StationShell({ stationId, children, mission }: StationShellProps
   }, [startStation, stationId]);
 
   return (
-    <AdventureLayout showReaderTurn>
+    <AdventureLayout showReaderTurn scene={THEME_SCENES[station.theme]}>
       <section
         aria-labelledby="judul-pos"
         className={cn(
@@ -113,7 +120,7 @@ export function StationShell({ stationId, children, mission }: StationShellProps
             )}
           </nav>
         </aside>
-        <div className="flex min-h-0 flex-col overflow-y-auto">{children}</div>
+        <div className="flex min-h-0 flex-col overflow-y-auto overflow-x-hidden">{children}</div>
       </div>
     </AdventureLayout>
   );

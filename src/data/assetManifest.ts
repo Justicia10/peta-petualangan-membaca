@@ -52,6 +52,24 @@ export const AVAILABLE_ASSETS: ReadonlySet<string> = new Set<string>([
   ...VOCABULARY.map(PLANNED_IMAGES.vocabulary),
 ]);
 
+/**
+ * Slot aset dari klien yang BELUM tersedia (CLIENT_REVISION §3). Selama file belum didaftarkan
+ * di AVAILABLE_ASSETS, aplikasi memakai versi orisinal yang disintesis di browser.
+ */
+export const CLIENT_AUDIO_SLOTS = {
+  music: "audio/music/children-background.mp3",
+  correct: "audio/feedback/correct.mp3",
+  retry: "audio/feedback/retry.mp3",
+  buttonPop: "audio/ui/button-pop.mp3",
+} as const;
+
+export const MUSIC_FILE = audioAsset(CLIENT_AUDIO_SLOTS.music);
+export const SFX_FILES = {
+  success: audioAsset(CLIENT_AUDIO_SLOTS.correct),
+  retry: audioAsset(CLIENT_AUDIO_SLOTS.retry),
+  pop: audioAsset(CLIENT_AUDIO_SLOTS.buttonPop),
+};
+
 export const FEEDBACK_AUDIO = {
   correct: audioAsset(PLANNED_AUDIO.feedback.correct),
   incorrect: audioAsset(PLANNED_AUDIO.feedback.incorrect),

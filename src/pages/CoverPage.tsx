@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
 import { ROUTES } from "../app/routes";
-import { MusicToggle, SoundToggle } from "../components/audio/SoundToggle";
+import { SoundSettingsButton } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
 import { CoverScene } from "../components/illustrations/CoverScene";
 import { Stage } from "../components/layout/Stage";
@@ -10,7 +10,7 @@ import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
 import { ConfirmationDialog } from "../components/ui/ConfirmationDialog";
 import { guideLine } from "../data/assetManifest";
-import { DEVELOPER } from "../data/developer";
+import { siteConfig } from "../config/siteConfig";
 import { OPENING } from "../data/journey";
 import { useAudioManager } from "../hooks/useAudio";
 import { useSession } from "../hooks/useSession";
@@ -19,7 +19,7 @@ import { filledMembers, hasErrors, MAX_MEMBERS, validateIdentity, type IdentityE
 import { countCompletedStations } from "../utils/progress";
 import { cn } from "../utils/cn";
 
-type Stage = "greet" | "name";
+type Stage = "greet" | "name" | "celebrate";
 
 /** L-01: Halaman Pembuka & Identitas Kelompok. */
 export function CoverPage() {
@@ -54,8 +54,9 @@ export function CoverPage() {
     }
     const filled = filledMembers(members);
     startSession({ groupName: name.trim().replace(/\s+/g, " "), members: filled, readingOrder: filled });
+    // Layar perayaan: teks di layar sama persis dengan suara pemandu (CR-07).
+    setStage("celebrate");
     say("namaTerisi");
-    navigate(ROUTES.map);
   };
 
   return (
@@ -65,8 +66,7 @@ export function CoverPage() {
         <StorageNotice />
       </div>
       <div className="absolute right-5 top-4 z-20 flex gap-2">
-        <SoundToggle />
-        <MusicToggle />
+        <SoundSettingsButton />
       </div>
 
       <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center">
@@ -81,10 +81,23 @@ export function CoverPage() {
         </div>
 
         <section className="grid w-full max-w-[980px] items-end gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <GuideBubble line={session ? "sapaan" : guide} mood={stage === "name" ? "cheer" : "wave"} size="lg" className="text-left" />
+          <GuideBubble line={stage === "celebrate" ? "namaTerisi" : session ? "sapaan" : guide} mood={stage === "name" ? "cheer" : "wave"} size="lg" className="text-left" />
 
           <div className="mb-4 rounded-[28px] border-4 border-surface bg-surface/95 p-5 text-left shadow-popup">
-            {session ? (
+            {stage === "celebrate" && session ? (
+              <div role="status" className="flex flex-col items-center gap-3 py-1 text-center animate-bounce-in">
+                <span className="text-[44px] leading-none" aria-hidden="true">
+                  🎉
+                </span>
+                <p className="text-[24px] font-black leading-snug text-leaf-dark">{guideLine("namaTerisi").text}</p>
+                <p className="text-[17px]">
+                  Nama regu: <strong className="text-orange-dark">{session.groupName}</strong>
+                </p>
+                <Button size="lg" variant="mission" onClick={() => navigate(ROUTES.map)} icon={<Play size={22} aria-hidden="true" />}>
+                  Buka Peta Petualangan
+                </Button>
+              </div>
+            ) : session ? (
               <div className="flex flex-col gap-3">
                 <p className="text-[18px]">
                   Halo, <strong className="text-orange-dark">{session.groupName}</strong>! Petualanganmu tersimpan ·{" "}
@@ -168,15 +181,17 @@ export function CoverPage() {
           <span className="flex size-9 items-center justify-center rounded-full bg-berry text-white" aria-hidden="true">
             <UserRound size={20} />
           </span>
-          <p className="text-[16px]">
-            <span className="font-semibold text-muted">Dikembangkan oleh: </span>
-            <strong>{DEVELOPER.name}</strong>
-          </p>
+          {siteConfig.owner.displayName && (
+            <p className="text-[16px]">
+              <span className="font-semibold text-muted">Dikembangkan oleh: </span>
+              <strong>{siteConfig.owner.displayName}</strong>
+            </p>
+          )}
           <Link
-            to={ROUTES.developer}
+            to={siteConfig.owner.displayName ? ROUTES.profile : ROUTES.guide}
             className="rounded-full bg-grape-dark px-4 py-1.5 text-[15px] font-extrabold text-white shadow-[0_3px_0_#45289c] hover:brightness-110"
           >
-            Tentang Pengembang
+            Petunjuk & Informasi
           </Link>
         </footer>
       </main>

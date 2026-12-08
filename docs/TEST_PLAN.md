@@ -23,6 +23,12 @@ Jalankan `npm run test`. Pengujian otomatis memakai Vitest + Testing Library (js
 | TC-017 | JSON rusak | `storage.test.ts`, `app.flow.test.tsx` |
 | TC-018 | Aset audio tidak ada / gagal dimuat | `audioManager.test.ts`, `AudioButton.test.tsx` (tanpa tombol palsu), `app.flow.test.tsx` (pesan ramah saat gagal putar); `assetManifest.test.ts` memastikan semua file terdaftar ada |
 
+| CR-02 | Petunjuk & Informasi, profil tanpa biodata karangan | `app.flow.test.tsx` |
+| CR-03/09 | Pengaturan suara tersimpan, data rusak aman | `services/soundSettings.test.ts` |
+| CR-07 | Layar perayaan berbahasa Indonesia = suara | `app.flow.test.tsx` (TC-004) |
+| CR-08 | Umpan balik "Hore, benar!" / "Belum tepat. Yuk, coba lagi!" | `app.flow.test.tsx` |
+| CR-10 | Izin mikrofon setelah tombol ditekan, transkrip hanya dari pengenal suara, bisa diedit, fallback tulisan, umpan balik ide | `services/speechRecognition.test.ts`, `services/retellEvaluator.test.ts`, `app.flow.test.tsx` |
+
 ## Pemeriksaan manual (1366 × 768)
 
 Dilakukan di browser pada server pengembangan: cover, kelompok, peta, Pos 1–4, pop-up kuis, pop-up checkpoint. Tidak ada horizontal overflow. Catatan: halaman Kelompok, Pos 2–4 memerlukan sedikit gulir vertikal; umpan balik kuis/rangkai otomatis digulir ke dalam tampilan.
