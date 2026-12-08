@@ -91,7 +91,7 @@ export function StationShell({ stationId, children, mission }: StationShellProps
         </ul>
       </section>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[330px_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[330px_minmax(0,1fr)] gap-4">
         <aside className="flex min-h-0 flex-col gap-2">
           <GuideBubble line={station.explanationKey} autoPlay layout="stack" listenLabel="Dengar Pembahasan" />
           {mission}
@@ -107,14 +107,14 @@ export function StationShell({ stationId, children, mission }: StationShellProps
             {next ? (
               <ButtonLink
                 to={next.path}
-                variant={completed ? "mission" : "ocean"}
+                variant={completed ? "mission" : "secondary"}
                 className="min-h-11 px-2 text-[15px]"
                 icon={<ArrowRight size={18} aria-hidden="true" />}
               >
                 Lanjut ke Pos {next.number}
               </ButtonLink>
             ) : (
-              <ButtonLink to={ROUTES.map} variant="ocean" className="min-h-11 px-2 text-[15px]" icon={<ArrowRight size={18} aria-hidden="true" />}>
+              <ButtonLink to={ROUTES.map} variant={completed ? "mission" : "secondary"} className="min-h-11 px-2 text-[15px]" icon={<ArrowRight size={18} aria-hidden="true" />}>
                 Ke Peta
               </ButtonLink>
             )}

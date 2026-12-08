@@ -58,7 +58,7 @@ export function GuidePage() {
 
   return (
     <AdventureLayout scene="info">
-      <div className="grid min-h-0 flex-1 grid-cols-[270px_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[270px_minmax(0,1fr)] gap-4">
         <aside className="flex min-h-0 flex-col gap-3">
           <h1 className="title-candy text-center text-[30px] font-black leading-tight">Petunjuk & Informasi</h1>
           <GuideBubble line="panduan" autoPlay layout="stack" />
@@ -142,7 +142,7 @@ export function GuidePage() {
             )}
 
             {tab === "profil" && owner.displayName && (
-              <div className="grid grid-cols-[220px_minmax(0,1fr)] items-start gap-5">
+              <div className="grid grid-cols-1 min-[820px]:grid-cols-[220px_minmax(0,1fr)] items-start gap-5">
                 <div className="flex flex-col items-center gap-3 rounded-card bg-peach p-5 text-center">
                   {owner.avatar ? (
                     <img

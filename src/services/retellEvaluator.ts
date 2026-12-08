@@ -59,7 +59,8 @@ export function describeEvaluation(result: RetellEvaluation): string {
   const praise = result.matchedIdeas[0] ? `Bagus! Kalian sudah menceritakan bagian "${result.matchedIdeas[0].label}".` : "";
   if (result.passed) {
     const extra = result.missingIdeas[0] ? ` Kalau mau, tambahkan juga bagian "${result.missingIdeas[0].label}".` : "";
-    return `Hore! Cerita kalian sudah sesuai dengan isi cerita. ${praise}${extra}`.trim();
+    // Kalimat "Hore! ..." sudah disampaikan pemandu; di sini cukup rincian ide.
+    return `${praise}${extra}`.trim() || "Cerita kalian sudah sesuai dengan isi cerita.";
   }
   if (result.reason === "too-short") return `${praise} Ceritanya masih pendek. Yuk, ceritakan lebih banyak!`.trim();
   const missing = result.missingIdeas[0] ? ` Coba tambahkan bagian "${result.missingIdeas[0].label}".` : "";

@@ -27,13 +27,13 @@ export function MapPage() {
 
   return (
     <AdventureLayout showMapButton={false}>
-      <div className="grid min-h-0 flex-1 grid-cols-[340px_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[340px_minmax(0,1fr)] gap-4">
         <aside className="flex min-h-0 flex-col gap-3">
           <h1 className="truncate text-[28px] font-black leading-tight text-night">
             Halo, <span className="text-orange-dark">{session?.groupName}</span>! 👋
           </h1>
           <GuideBubble line="peta" autoPlay layout="stack" />
-          <ProgressIndicator value={countCompletedStations(progress)} max={STATION_ORDER.length} label="Jumlah pos selesai" />
+          <ProgressIndicator value={countCompletedStations(progress)} max={STATION_ORDER.length} label="Jumlah pos selesai" caption="Pos yang sudah selesai" />
           <div className="mt-auto flex flex-col gap-2">
             {passed ? (
               <ButtonLink to={ROUTES.certificate} size="lg" variant="honey" icon={<Award size={22} aria-hidden="true" />}>
@@ -42,7 +42,7 @@ export function MapPage() {
             ) : (
               recommended && (
                 <ButtonLink to={recommended.path} size="lg" variant="mission" icon={<ArrowRight size={22} aria-hidden="true" />}>
-                  Mulai Petualangan {recommended.number}
+                  {progress?.stations[recommended.id].started ? "Lanjut ke" : "Mulai"} Pos {recommended.number}
                 </ButtonLink>
               )
             )}
@@ -67,6 +67,12 @@ export function MapPage() {
             <p>
               <strong>Nama:</strong> {session.groupName}
             </p>
+            <p>
+              <strong>Pos selesai:</strong> {countCompletedStations(progress)} dari {STATION_ORDER.length}
+            </p>
+            <p className="rounded-card bg-mist px-4 py-2.5 text-[16px]">
+              Progres tersimpan otomatis di laptop ini. Kalian bisa menutup aplikasi dan melanjutkan nanti.
+            </p>
             {session.readingOrder.length > 0 && (
               <div>
                 <strong>Urutan membaca:</strong>
@@ -77,7 +83,8 @@ export function MapPage() {
                 </ol>
               </div>
             )}
-            <div className="mt-2 border-t border-border pt-4">
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <p className="text-[15px] text-muted">Untuk kelompok lain, hapus sesi ini dulu (minta bantuan guru).</p>
               <Button
                 variant="danger"
                 onClick={() => {

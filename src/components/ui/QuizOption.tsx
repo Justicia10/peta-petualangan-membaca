@@ -15,11 +15,12 @@ interface QuizOptionProps {
   colorIndex?: number;
   disabled?: boolean;
   large?: boolean;
+  className?: string;
   onSelect: () => void;
 }
 
 /** Pilihan jawaban besar. Status ditunjukkan dengan ikon + teks, bukan warna saja. */
-export function QuizOption({ label, state, colorIndex = 0, disabled, large = false, onSelect }: QuizOptionProps) {
+export function QuizOption({ label, state, colorIndex = 0, disabled, large = false, className, onSelect }: QuizOptionProps) {
   return (
     <button
       type="button"
@@ -39,6 +40,7 @@ export function QuizOption({ label, state, colorIndex = 0, disabled, large = fal
         state === "correct" && "border-success bg-[#b2f2bb]",
         state === "incorrect" && "border-warning bg-[#ffe066]",
         state === "dimmed" && "border-sand bg-surface opacity-55",
+        className,
       )}
     >
       {state === "correct" && <Check size={28} strokeWidth={3} aria-hidden="true" className="text-success" />}

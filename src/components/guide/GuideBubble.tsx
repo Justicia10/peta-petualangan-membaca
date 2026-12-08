@@ -49,7 +49,7 @@ export function GuideBubble({
       type="button"
       onClick={() => manager.play(audioSrc, id)}
       className={cn(
-        "mt-2 inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[15px] font-extrabold text-white shadow-[0_3px_0_#114a80]",
+        "mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[16px] font-extrabold text-white shadow-[0_3px_0_#114a80]",
         playing ? "bg-ocean" : "bg-ocean-dark",
       )}
     >
@@ -64,21 +64,23 @@ export function GuideBubble({
   );
 
   if (layout === "stack") {
+    // Kolom sempit: gelembung boleh menyusut (teks bergulir di dalamnya) agar tombol navigasi
+    // di bawahnya tidak pernah terdorong keluar layar. Maskot duduk di samping tombol dengar.
     return (
-      <div className={cn("flex flex-col items-start", className)}>
-        <div className="relative w-full rounded-[22px] border-[3px] border-ocean/40 bg-surface px-4 py-2.5 shadow-card">
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-[13px] left-10 size-6 rotate-45 border-b-[3px] border-r-[3px] border-ocean/40 bg-surface"
-          />
-          <p className="text-[12px] font-extrabold uppercase tracking-wider text-ocean-dark">Pemandu</p>
-          <p className="text-[14.5px] font-bold leading-[1.35]" aria-live="polite">
+      <div className={cn("flex min-h-0 shrink flex-col", className)}>
+        <div className="relative flex min-h-0 w-full flex-col rounded-[22px] border-[3px] border-ocean/40 bg-surface px-4 pb-2 pt-2.5 shadow-card">
+          <p className="text-[13px] font-extrabold uppercase tracking-wider text-ocean-dark">Pemandu</p>
+          <p className="min-h-0 overflow-y-auto text-[16px] font-bold leading-[1.4]" aria-live="polite">
             {text}
           </p>
-          {listen}
-          {error}
+          <div className="flex shrink-0 items-end justify-between gap-2">
+            <div>
+              {listen}
+              {error}
+            </div>
+            <Mascot size={58} mood={mood} className="mascot-float -mb-1 shrink-0" />
+          </div>
         </div>
-        <Mascot size={62} mood={mood} className="mascot-float ml-3 shrink-0" />
       </div>
     );
   }

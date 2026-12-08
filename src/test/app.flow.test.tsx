@@ -64,6 +64,8 @@ describe("L-02 Peta & L-03 Panduan", () => {
     const links = within(map).getAllByRole("link");
     expect(links).toHaveLength(4);
     expect(links[0]).toHaveAccessibleName(/Pos 1.*Belum dimulai.*Disarankan/);
+    expect(screen.getByRole("link", { name: "Mulai Pos 1" })).toBeInTheDocument();
+    expect(screen.getByText("Pos yang sudah selesai")).toBeInTheDocument();
     await user.click(within(map).getByRole("link", { name: /Pos 3/ }));
     expect(screen.getByRole("heading", { name: /Kampung Cerita/ })).toBeInTheDocument();
   });
@@ -207,6 +209,12 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
     expect(screen.getByText(/Hore, hebat sekali! Cerita kalian sudah sesuai/)).toBeInTheDocument();
     expect(readStored().progress?.retellText).toMatch(/Ibu menyapu halaman/);
+    // Papan diringkas: cerita tampil, kotak tulisan disembunyikan, langkah berikutnya terlihat.
+    expect(screen.queryByLabelText(/Cerita kelompok/)).toBeNull();
+    expect(screen.getByText(/Ibu menyapu halaman/, { selector: "blockquote" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Ubah Cerita" }));
+    expect((screen.getByLabelText(/Cerita kelompok/) as HTMLTextAreaElement).value).toMatch(/Ibu menyapu halaman/);
+    await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
     await user.click(screen.getByRole("button", { name: "Lanjut ke Kuis Evaluasi" }));
     expect(screen.getByRole("group", { name: /Mana huruf d/ })).toBeInTheDocument();
   });
@@ -288,9 +296,19 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     expect(stored.progress?.stations["puncak-tantangan"].completed).toBe(true);
   });
 
-  it("sertifikat terkunci jika skor belum mencapai 70", () => {
+  it("sertifikat terkunci jika skor belum mencapai 70 dan menunjukkan langkah yang tersisa", () => {
     seedSession({ score: 40 });
     renderApp("/sertifikat");
     expect(screen.getByRole("heading", { name: "Sertifikat belum terbuka" })).toBeInTheDocument();
+    const steps = screen.getByRole("list", { name: "Langkah menuju sertifikat" });
+    expect(within(steps).getAllByText("belum selesai")).toHaveLength(4);
+    expect(screen.getByText(/Skor terakhir: 40/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ke Puncak Tantangan" })).toBeInTheDocument();
+  });
+
+  it("halaman tidak ditemukan tanpa sesi mengarah ke halaman depan", () => {
+    renderApp("/tidak-ada");
+    expect(screen.getByRole("heading", { name: /jalannya tidak ditemukan/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ke Halaman Depan" })).toBeInTheDocument();
   });
 });

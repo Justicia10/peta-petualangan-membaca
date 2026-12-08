@@ -1,12 +1,13 @@
 import { useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
-import { Map, Printer } from "lucide-react";
+import { CheckCircle2, Circle, Map, Printer } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { GuideBubble } from "../components/guide/GuideBubble";
 import { AdventureLayout } from "../components/layout/AdventureLayout";
+import { MessageScreen } from "../components/layout/MessageScreen";
 import { Button, ButtonLink } from "../components/ui/Button";
-import { STATIONS } from "../data/stations";
+import { STATION_ORDER, STATIONS } from "../data/stations";
 import { CertificateCard } from "../features/certificate/CertificateCard";
 import { useSession } from "../hooks/useSession";
 import { isPassingScore } from "../utils/progress";
@@ -46,15 +47,41 @@ export function CertificatePage() {
   const date = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
   if (!isPassingScore(score)) {
+    const progress = state.progress;
     return (
       <AdventureLayout scene="celebrate">
-        <section className="mx-auto flex max-w-2xl flex-col items-center gap-4 rounded-[28px] bg-surface p-8 text-center shadow-card">
-          <h1 className="text-h2 font-black">Sertifikat belum terbuka</h1>
-          <p className="text-body">Selesaikan Puncak Tantangan dan dapatkan skor 70 atau lebih, ya!</p>
-          <ButtonLink to={STATIONS["puncak-tantangan"].path} size="lg" variant="mission">
-            Ke Puncak Tantangan
-          </ButtonLink>
-        </section>
+        <MessageScreen
+          title="Sertifikat belum terbuka"
+          message="Selesaikan semua pos dan dapatkan skor 70 atau lebih di Puncak Tantangan, ya!"
+          actions={
+            <>
+              <ButtonLink to={STATIONS["puncak-tantangan"].path} size="lg" variant="mission">
+                Ke Puncak Tantangan
+              </ButtonLink>
+              <ButtonLink to={ROUTES.map} size="lg" variant="secondary" icon={<Map size={22} aria-hidden="true" />}>
+                Peta
+              </ButtonLink>
+            </>
+          }
+        >
+          <ul className="grid w-full grid-cols-2 gap-2" aria-label="Langkah menuju sertifikat">
+            {STATION_ORDER.map((id) => {
+              const done = progress?.stations[id].completed ?? false;
+              return (
+                <li key={id} className="flex items-center gap-2 rounded-full bg-cream px-3 py-1.5 text-[16px] font-bold">
+                  {done ? (
+                    <CheckCircle2 size={20} className="shrink-0 text-success" aria-hidden="true" />
+                  ) : (
+                    <Circle size={20} className="shrink-0 text-muted" aria-hidden="true" />
+                  )}
+                  Pos {STATIONS[id].number}
+                  <span className="sr-only">{done ? "selesai" : "belum selesai"}</span>
+                </li>
+              );
+            })}
+          </ul>
+          {score !== null && <p className="text-[16px] font-bold text-muted">Skor terakhir: {score}. Yuk, coba lagi!</p>}
+        </MessageScreen>
       </AdventureLayout>
     );
   }
@@ -69,7 +96,7 @@ export function CertificatePage() {
         </div>,
         document.body,
       )}
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_310px] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[minmax(0,1fr)_310px] gap-4">
         <div className="flex min-h-0 flex-col items-center gap-3">
           <p className="no-print animate-pop-in rounded-[22px] bg-leaf-dark px-7 py-2 text-center text-[26px] font-black text-white shadow-[0_5px_0_#1b5e2a]">
             ⭐ SKOR KAMU: <span className="text-[36px] text-sun">{score}</span> — BERHASIL! ⭐

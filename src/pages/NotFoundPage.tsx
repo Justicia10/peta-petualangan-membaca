@@ -1,18 +1,28 @@
-import { Map } from "lucide-react";
+import { Home, Map } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { AdventureLayout } from "../components/layout/AdventureLayout";
+import { MessageScreen } from "../components/layout/MessageScreen";
 import { ButtonLink } from "../components/ui/Button";
+import { useSession } from "../hooks/useSession";
 
 export function NotFoundPage() {
+  const { state } = useSession();
+  const hasSession = Boolean(state.activeSession);
   return (
     <AdventureLayout>
-      <section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-popup bg-surface p-8 text-center shadow-card">
-        <h1 className="text-h2 font-extrabold">Wah, jalannya tidak ditemukan</h1>
-        <p className="text-body">Ayo kembali ke peta petualangan.</p>
-        <ButtonLink to={ROUTES.map} size="lg" icon={<Map size={22} aria-hidden="true" />}>
-          Kembali ke Peta
-        </ButtonLink>
-      </section>
+      <MessageScreen
+        title="Wah, jalannya tidak ditemukan"
+        message={hasSession ? "Tidak apa-apa! Ayo kembali ke peta petualangan." : "Tidak apa-apa! Ayo kembali ke halaman depan."}
+        actions={
+          <ButtonLink
+            to={hasSession ? ROUTES.map : ROUTES.cover}
+            size="lg"
+            icon={hasSession ? <Map size={22} aria-hidden="true" /> : <Home size={22} aria-hidden="true" />}
+          >
+            {hasSession ? "Kembali ke Peta" : "Ke Halaman Depan"}
+          </ButtonLink>
+        }
+      />
     </AdventureLayout>
   );
 }

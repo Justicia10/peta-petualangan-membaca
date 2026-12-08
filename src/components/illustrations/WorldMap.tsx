@@ -105,11 +105,11 @@ export function WorldMap({ className }: { className?: string }) {
       </g>
 
       {/* Wilayah 3: Kampung Cerita */}
-      <ellipse cx="770" cy="414" rx="214" ry="98" fill="#d0ebff" />
-      <ellipse cx="770" cy="418" rx="180" ry="74" fill="#e7f5ff" />
+      <ellipse cx="850" cy="420" rx="290" ry="100" fill="#d0ebff" />
+      <ellipse cx="850" cy="424" rx="250" ry="76" fill="#e7f5ff" />
       <House x={664} y={366} roof="#4dabf7" s={0.82} />
-      <House x={880} y={374} roof="#b197fc" s={0.82} />
-      <g transform="translate(772 434)">
+      <House x={884} y={322} roof="#b197fc" s={0.72} />
+      <g transform="translate(1010 446)">
         <rect x="-62" y="-6" width="124" height="66" rx="8" fill="#fff8e1" />
         <path d="M-74 0 0-44 74 0Z" fill="#ff922b" />
         <rect x="-48" y="-32" width="96" height="22" rx="6" fill="#ffffff" stroke="#e8590c" strokeWidth="2" />
@@ -120,13 +120,13 @@ export function WorldMap({ className }: { className?: string }) {
         <path d="M-46 14h22v26h-22ZM24 14h22v26H24Z" fill="#74c0fc" />
         <path d="M-35 14v26M35 14v26" stroke="#fff" strokeWidth="2" />
       </g>
-      <g transform="translate(950 448)">
+      <g transform="translate(1118 486)">
         <rect x="-16" y="-10" width="32" height="24" rx="4" fill="#adb5bd" />
         <path d="M-20-10h40" stroke="#8b5e3c" strokeWidth="4" />
         <path d="M-14-10V-38H14V-10M-18-38h36" stroke="#8b5e3c" strokeWidth="4" fill="none" />
       </g>
       <RoundTree x={608} y={444} s={0.6} />
-      <RoundTree x={960} y={380} s={0.55} />
+      <RoundTree x={1150} y={416} s={0.5} />
       <Flower x={700} y={470} color="#ffd43b" />
       <Flower x={848} y={474} color="#f06595" />
 
@@ -140,8 +140,8 @@ export function WorldMap({ className }: { className?: string }) {
       <Butterfly x={700} y={180} color="#b197fc" />
       <Butterfly x={1110} y={330} color="#ffd43b" />
       <SignPost x={86} y={210} label="Mulai di sini!" color="#ffe066" />
-      <Flower x={1150} y={470} color="#ff6b6b" />
-      <Flower x={1170} y={440} color="#ffd43b" />
+      <Flower x={1170} y={500} color="#ff6b6b" />
+      <Flower x={900} y={500} color="#ffd43b" />
 
       {/* Mawar angin */}
       <g transform="translate(66 64)">

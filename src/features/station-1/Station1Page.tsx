@@ -49,7 +49,7 @@ export function Station1Page() {
         </Button>
       }
     >
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-4">
         <section aria-labelledby="judul-kartu" className="flex flex-col gap-2 rounded-[26px] border-4 border-orange/40 bg-surface p-4 shadow-card">
           <h2 id="judul-kartu" className="text-[22px] font-black text-orange-dark">
             Kartu Huruf — ketuk dan dengarkan!

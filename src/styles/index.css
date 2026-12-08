@@ -177,10 +177,12 @@
     line-height: 1.5;
     overflow-x: hidden;
   }
+  /* Fokus keyboard: garis biru tebal + halo kuning, beda jelas dari status "dipilih". */
   :focus-visible {
-    outline: 3px solid var(--color-info);
-    outline-offset: 3px;
+    outline: 4px dashed var(--color-info);
+    outline-offset: 4px;
     border-radius: 6px;
+    box-shadow: 0 0 0 4px #fff3bf;
   }
   button {
     cursor: pointer;

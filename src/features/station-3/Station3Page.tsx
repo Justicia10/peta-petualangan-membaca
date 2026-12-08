@@ -1,3 +1,4 @@
+import { cn } from "../../utils/cn";
 import { useState } from "react";
 import { Rocket, Users } from "lucide-react";
 import { StoryAudioPlayer } from "../../components/audio/StoryAudioPlayer";
@@ -32,7 +33,7 @@ export function Station3Page() {
         </Button>
       }
     >
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4">
         <article aria-labelledby="judul-cerita" className="flex min-h-0 flex-col gap-2 rounded-[26px] border-4 border-ocean/40 bg-surface p-4 shadow-card">
           <div className="flex items-center gap-3">
             <ImageOrPlaceholder src={STORY.imageSrc} label={STORY.imageLabel} className="h-[104px] w-[208px] shrink-0" />
@@ -66,13 +67,16 @@ export function Station3Page() {
           </ol>
         </article>
 
-        <section aria-labelledby="judul-circ" className="flex min-h-0 flex-col gap-2 rounded-[26px] bg-skylight p-4 shadow-card">
+        <section
+          aria-labelledby="judul-circ"
+          className={cn("flex min-h-0 flex-col gap-2 rounded-[26px] bg-skylight p-4 shadow-card", !hasMembers && "self-start")}
+        >
           <h2 id="judul-circ" className="flex items-center gap-2 text-[21px] font-black text-ocean-dark">
             <Users size={24} aria-hidden="true" /> Langkah Diskusi CIRC
           </h2>
           <ol className="flex flex-col gap-2">
             {CIRC_STEPS.map((step, index) => (
-              <li key={step} className="flex items-center gap-3 rounded-[16px] bg-surface p-2.5 text-[16px] font-bold shadow-card">
+              <li key={step} className="flex items-center gap-3 rounded-[16px] bg-surface p-2.5 text-[17px] font-bold leading-snug shadow-card">
                 <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-white ${STEP_COLORS[index]}`}>
                   {index + 1}
                 </span>

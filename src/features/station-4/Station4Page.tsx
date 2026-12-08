@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Trophy, Users } from "lucide-react";
 import { ROUTES } from "../../app/routes";
 import { AudioButton } from "../../components/audio/AudioButton";
 import { FeedbackPanel } from "../../components/feedback/FeedbackPanel";
@@ -93,12 +93,8 @@ export function Station4Page() {
               onTextChange={setRetellText}
               onCorrect={() => completeActivity(STATION, "s4-cerita-ulang")}
               onWrong={() => recordAttempt(STATION)}
+              onContinue={() => setStep(2)}
             />
-            {retellDone && (
-              <Button size="lg" variant="mission" onClick={() => setStep(2)} className="self-end" icon={<ArrowRight size={22} aria-hidden="true" />}>
-                Lanjut ke Kuis Evaluasi
-              </Button>
-            )}
           </>
         )}
 
@@ -132,13 +128,17 @@ export function Station4Page() {
               <p id={`eval-${question.id}`} className="text-[26px] font-extrabold leading-snug">
                 {questionIndex + 1}. {question.prompt}
               </p>
-              <div role="group" aria-labelledby={`eval-${question.id}`} className="flex flex-wrap gap-3">
+              <p className="-mt-2 flex items-center gap-2 text-[16px] font-semibold text-muted">
+                <Users size={18} aria-hidden="true" /> Diskusikan dulu bersama kelompok, lalu pilih satu jawaban.
+              </p>
+              <div role="group" aria-labelledby={`eval-${question.id}`} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {question.options.map((option, optionIndex) => (
                   <QuizOption
                     key={option.id}
                     label={option.label}
                     colorIndex={optionIndex}
                     large={option.label.length <= 2}
+                    className="min-h-24"
                     state={answers[question.id] === option.id ? "selected" : "idle"}
                     onSelect={() => setEvaluationAnswer(question.id, option.id)}
                   />
@@ -158,11 +158,19 @@ export function Station4Page() {
                 Terjawab {answeredCount} dari {EVALUATION_QUIZ.length}
               </span>
               {isLastQuestion ? (
-                <Button variant="mission" onClick={() => setStep(3)} icon={<ArrowRight size={20} aria-hidden="true" />}>
+                <Button
+                  variant={answers[question.id] ? "mission" : "secondary"}
+                  onClick={() => setStep(3)}
+                  icon={<ArrowRight size={20} aria-hidden="true" />}
+                >
                   Lanjut ke Perasaan
                 </Button>
               ) : (
-                <Button variant="ocean" onClick={() => setQuestionIndex(questionIndex + 1)} icon={<ArrowRight size={20} aria-hidden="true" />}>
+                <Button
+                  variant={answers[question.id] ? "ocean" : "secondary"}
+                  onClick={() => setQuestionIndex(questionIndex + 1)}
+                  icon={<ArrowRight size={20} aria-hidden="true" />}
+                >
                   Soal Berikutnya
                 </Button>
               )}
