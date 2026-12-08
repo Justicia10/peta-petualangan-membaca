@@ -13,7 +13,7 @@
 | Pos 4 | 4 kejadian cerita (bantuan cerita ulang), **rubrik cerita ulang (`draft`)**, 5 soal Kuis Evaluasi Akhir, label perasaan | Storyboard + disusun pengembang | `src/data/station4.ts` |
 | Sertifikat & Remedial | Teks sertifikat “Petualang Membaca Hebat”, pesan remedial | Storyboard L-08/L-09 | `src/data/journey.ts` |
 | Naskah pemandu | Seluruh dialog maskot | Storyboard revisi | `src/data/narration.json` |
-| Profil pemilik | Nama tampilan; peran, bio, foto, institusi = `null` (belum diberikan → disembunyikan) | Nama dari pemilik | `src/config/siteConfig.ts` |
+| Profil pemilik | Nama tampilan & NIM (dari pemilik, tampil di halaman depan & tab Profil); peran, bio, foto, institusi = `null` (belum diberikan → disembunyikan) | Nama dari pemilik | `src/config/siteConfig.ts` |
 | Petunjuk & Informasi | Petunjuk siswa: cara bermain, kerja kelompok, suara, menjawab; keterangan faktual bahan ajar | Disusun pengembang (CR-02) | `src/data/journey.ts` |
 | Audio | 57 klip TTS Bahasa Indonesia (sementara, menunggu rekaman anak) | `scripts/generate-audio.py`, `docs/RECORDING_LIST.md` | `public/audio/` |
 | Gambar | 9 ilustrasi SVG | `scripts/make-illustrations.mjs` | `public/assets/learning/` |

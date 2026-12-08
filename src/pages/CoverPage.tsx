@@ -185,6 +185,7 @@ export function CoverPage() {
             <p className="text-[16px]">
               <span className="font-semibold text-muted">Dikembangkan oleh: </span>
               <strong>{siteConfig.owner.displayName}</strong>
+              {siteConfig.owner.nim && <span className="text-muted"> · NIM {siteConfig.owner.nim}</span>}
             </p>
           )}
           <Link

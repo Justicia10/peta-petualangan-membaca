@@ -9,6 +9,7 @@ describe("L-01 Pembuka & identitas", () => {
     renderApp("/");
     expect(screen.getByRole("heading", { name: "Peta Petualangan Membaca" })).toBeInTheDocument();
     expect(screen.getByText("Rahima Aliya Noor Sya'ban")).toBeInTheDocument();
+    expect(screen.getByText(/NIM 24060072/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Petunjuk & Informasi" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Pengaturan Suara/ })).toBeInTheDocument();
     expect(screen.getByText(/Halo teman-teman! Sudah siap mau belajar/)).toBeInTheDocument();
@@ -44,6 +45,7 @@ describe("L-01 Pembuka & identitas", () => {
     expect(screen.getByRole("heading", { name: "Petunjuk & Informasi" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Profil" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("heading", { name: "Rahima Aliya Noor Sya'ban" })).toBeInTheDocument();
+    expect(screen.getByText("NIM 24060072")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Tentang Pengembang" })).toBeNull();
     expect(screen.getByRole("link", { name: "Kembali ke Beranda" })).toBeInTheDocument();
   });

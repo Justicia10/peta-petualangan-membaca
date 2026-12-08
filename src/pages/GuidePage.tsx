@@ -159,6 +159,7 @@ export function GuidePage() {
                     </span>
                   )}
                   <h2 className="text-[22px] font-black leading-tight">{owner.displayName}</h2>
+                  {owner.nim && <p className="text-[16px] font-bold">NIM {owner.nim}</p>}
                   {owner.role && <p className="text-[16px] font-bold text-berry-dark">{owner.role}</p>}
                   {owner.institution && <p className="text-[15px] text-muted">{owner.institution}</p>}
                 </div>

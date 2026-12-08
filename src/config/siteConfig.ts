@@ -14,6 +14,8 @@
 export interface OwnerProfile {
   /** Nama tampilan pemilik/pengembang materi. Diberikan klien lewat pesan WhatsApp. */
   displayName: string | null;
+  /** Nomor Induk Mahasiswa pengembang. Diberikan klien lewat pesan WhatsApp (8 Des 2026). */
+  nim: string | null;
   /** Peran, mis. "Mahasiswa PGSD". BELUM diberikan klien → disembunyikan. */
   role: string | null;
   /** Biografi singkat yang disetujui klien. BELUM diberikan → disembunyikan. */
@@ -61,6 +63,7 @@ export const siteConfig: SiteConfig = {
   customDomain: null,
   owner: {
     displayName: "Rahima Aliya Noor Sya'ban",
+    nim: "24060072",
     role: null,
     bio: null,
     avatar: null,
