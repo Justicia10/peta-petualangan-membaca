@@ -269,6 +269,130 @@
   animation: float-soft 3.2s ease-in-out 2;
 }
 
+/* Hiasan peta: gerak pelan & reaksi saat disorot (dimatikan oleh prefers-reduced-motion). */
+.map-bob,
+.map-hover,
+.map-wave,
+.map-flag,
+.map-flutter,
+.map-twinkle,
+.map-pulse,
+.map-hop,
+.map-compass {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-bob {
+  animation: float-soft 4s ease-in-out infinite;
+}
+.map-drift {
+  animation: map-drift 26s ease-in-out infinite alternate;
+}
+.map-drift--slow {
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+.map-twinkle {
+  animation: map-twinkle 3s ease-in-out infinite;
+}
+.map-pulse {
+  animation: map-pulse 4s ease-in-out infinite;
+}
+.map-flutter {
+  animation: map-flutter 7s ease-in-out infinite;
+}
+.map-flag {
+  transform-origin: left center;
+  animation: map-flag 2.6s ease-in-out infinite;
+}
+.map-flow {
+  animation: map-flow 3s linear infinite;
+}
+.map-compass {
+  animation: map-compass 6s ease-in-out infinite;
+}
+.map-wave {
+  transform-origin: 50% 100%;
+}
+.map-hover {
+  cursor: pointer;
+  transition: transform 200ms ease;
+}
+.map-hover:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+.map-hover:hover .map-hop {
+  animation: map-hop 500ms ease-out;
+}
+.map-hover:hover .map-wave {
+  animation: map-wave 500ms ease-in-out 2;
+}
+@keyframes map-drift {
+  to {
+    transform: translateX(36px);
+  }
+}
+@keyframes map-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@keyframes map-pulse {
+  50% {
+    transform: scale(1.15);
+  }
+}
+@keyframes map-flutter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(14px, -10px) rotate(8deg);
+  }
+  50% {
+    transform: translate(26px, 2px) rotate(-6deg);
+  }
+  75% {
+    transform: translate(10px, 8px) rotate(4deg);
+  }
+}
+@keyframes map-flag {
+  50% {
+    transform: skewY(-6deg) scaleX(0.92);
+  }
+}
+@keyframes map-flow {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+@keyframes map-compass {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes map-hop {
+  40% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes map-wave {
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
 /* Cetak sertifikat: hanya versi cetak (.print-only) yang tampil, A4 lanskap, warna tetap. */
 .print-only {
   display: none;

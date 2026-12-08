@@ -112,3 +112,109 @@ export function SignPost({ x, y, label, color = "#ffd43b" }: { x: number; y: num
     </g>
   );
 }
+
+type KidPose = "wave" | "cheer" | "read" | "look";
+
+/** Anak kecil bergaya flat (tinggi ±72 unit, titik acuan di kaki). Pose sederhana untuk menghidupkan peta. */
+export function Kid({
+  x,
+  y,
+  s = 1,
+  skin = "#e0a878",
+  shirt = "#ff8787",
+  hair = "#3b2a20",
+  pants = "#4c6ef5",
+  pose = "wave",
+  flip = false,
+  book = "#ffd43b",
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  skin?: string;
+  shirt?: string;
+  hair?: string;
+  pants?: string;
+  pose?: KidPose;
+  flip?: boolean;
+  book?: string;
+}) {
+  const arm = { stroke: shirt, strokeWidth: 7, strokeLinecap: "round" as const, fill: "none" };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <g className="map-hop">
+        <ellipse cx="0" cy="2" rx="16" ry="4" fill="#000" opacity="0.12" />
+        <path d="M-6-24v20M6-24v20" stroke={pants} strokeWidth="8" strokeLinecap="round" />
+        <ellipse cx="-7" cy="-2" rx="6" ry="3.5" fill="#495057" />
+        <ellipse cx="7" cy="-2" rx="6" ry="3.5" fill="#495057" />
+        <rect x="-13" y="-50" width="26" height="30" rx="10" fill={shirt} />
+        {pose === "wave" && (
+          <>
+            <path d="M-11-44-19-28" {...arm} />
+            <circle cx="-19" cy="-27" r="4" fill={skin} />
+            <g className="map-wave">
+              <path d="M11-44 23-64" {...arm} />
+              <circle cx="24" cy="-66" r="4.5" fill={skin} />
+            </g>
+          </>
+        )}
+        {pose === "cheer" && (
+          <g className="map-wave">
+            <path d="M-11-44-22-64M11-44 22-64" {...arm} />
+            <circle cx="-23" cy="-66" r="4.5" fill={skin} />
+            <circle cx="23" cy="-66" r="4.5" fill={skin} />
+          </g>
+        )}
+        {pose === "read" && (
+          <>
+            <path d="M-11-44-8-32M11-44 8-32" {...arm} />
+            <path d="M-17-44 0-40 17-44 17-26 0-22-17-26Z" fill={book} stroke="#8b5e3c" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M0-40v18" stroke="#8b5e3c" strokeWidth="2" />
+            <path d="M-13-36h9M-13-31h9M4-36h9M4-31h9" stroke="#ffffff" strokeWidth="1.6" opacity="0.8" />
+          </>
+        )}
+        {pose === "look" && (
+          <>
+            <path d="M-11-44-18-28" {...arm} />
+            <circle cx="-18" cy="-27" r="4" fill={skin} />
+            <path d="M11-44 24-48" {...arm} />
+            <circle cx="25" cy="-48" r="4" fill={skin} />
+            <path d="M27-50 32-56" stroke="#8b5e3c" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="37" cy="-61" r="8" fill="#d0ebff" stroke="#495057" strokeWidth="3" />
+          </>
+        )}
+        <circle cx="0" cy="-64" r="14" fill={skin} />
+        <path d="M-14-65a14 14 0 0 1 28 0q-7-7-14-6q-8-1-14 6Z" fill={hair} />
+        <circle cx="-5" cy="-63" r="1.9" fill="#2f2a4a" />
+        <circle cx="5" cy="-63" r="1.9" fill="#2f2a4a" />
+        <circle cx="-9" cy="-58" r="2.6" fill="#ff8787" opacity="0.55" />
+        <circle cx="9" cy="-58" r="2.6" fill="#ff8787" opacity="0.55" />
+        <path d="M-4-57q4 4 8 0" stroke="#2f2a4a" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      </g>
+    </g>
+  );
+}
+
+/** Gelembung suku kata yang melayang pelan. */
+export function SyllableBubble({ x, y, text, color, delay = 0 }: { x: number; y: number; text: string; color: string; delay?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className="map-bob map-hover" style={{ animationDelay: `${delay}s` }}>
+        <circle r="24" fill={color} stroke="#ffffff" strokeWidth="4" />
+        <circle cx="-9" cy="-10" r="5" fill="#ffffff" opacity="0.55" />
+        <text y="7" textAnchor="middle" fontFamily={FONT} fontSize="19" fontWeight="900" fill="#2f2a4a">
+          {text}
+        </text>
+      </g>
+    </g>
+  );
+}
+
+/** Bintang kecil berkelip. */
+export function Sparkle({ x, y, s = 1, color = "#ffd43b", delay = 0 }: { x: number; y: number; s?: number; color?: string; delay?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path className="map-twinkle" style={{ animationDelay: `${delay}s` }} d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3Z" fill={color} />
+    </g>
+  );
+}
