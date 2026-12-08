@@ -382,6 +382,57 @@
     transform: rotate(8deg);
   }
 }
+.map-ball {
+  animation: map-ball 5s ease-in-out infinite;
+}
+.map-swing {
+  transform-origin: 50% 0%;
+  animation: map-swing 3.4s ease-in-out infinite;
+}
+.map-seesaw {
+  animation: map-seesaw 4s ease-in-out infinite;
+}
+.map-ball,
+.map-swing,
+.map-seesaw {
+  transform-box: fill-box;
+}
+.map-seesaw {
+  transform-origin: center;
+}
+@keyframes map-ball {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(34px, -14px) rotate(180deg);
+  }
+  50% {
+    transform: translate(68px, 0) rotate(360deg);
+  }
+  75% {
+    transform: translate(34px, -10px) rotate(180deg);
+  }
+}
+@keyframes map-swing {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes map-seesaw {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
 @keyframes map-hop {
   40% {
     transform: translateY(-10px);

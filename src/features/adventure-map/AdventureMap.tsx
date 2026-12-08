@@ -15,7 +15,7 @@ interface AdventureMapProps {
 export function AdventureMap({ progress, recommended }: AdventureMapProps) {
   return (
     <>
-      <nav aria-label="Peta empat pos" className="relative hidden aspect-[1200/520] w-full overflow-hidden rounded-popup shadow-popup md:block">
+      <nav aria-label="Peta empat pos" className="relative mx-auto hidden aspect-[1200/740] w-full overflow-hidden min-[820px]:w-[min(100cqw,calc(100cqh*1200/740))] rounded-popup shadow-popup md:block">
         <WorldMap className="absolute inset-0 h-full w-full" />
         {STATION_ORDER.map((id, index) => (
           <MapLocation

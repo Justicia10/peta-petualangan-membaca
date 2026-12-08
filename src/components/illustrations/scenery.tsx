@@ -218,3 +218,67 @@ export function Sparkle({ x, y, s = 1, color = "#ffd43b", delay = 0 }: { x: numb
     </g>
   );
 }
+
+/** Anak duduk (titik acuan di dudukan). Dipakai untuk ayunan, jungkat-jungkit, dan lingkaran baca. */
+export function SitKid({
+  x,
+  y,
+  s = 1,
+  skin = "#e0a878",
+  shirt = "#ff8787",
+  hair = "#3b2a20",
+  pants = "#4c6ef5",
+  flip = false,
+  armsUp = false,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  skin?: string;
+  shirt?: string;
+  hair?: string;
+  pants?: string;
+  flip?: boolean;
+  armsUp?: boolean;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <path d="M-2-4H16V12" stroke={pants} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <ellipse cx="19" cy="13" rx="6" ry="3.5" fill="#495057" />
+      <rect x="-12" y="-32" width="24" height="30" rx="10" fill={shirt} />
+      {armsUp ? (
+        <path d="M-8-26-16-42M8-26 16-42" stroke={shirt} strokeWidth="6.5" strokeLinecap="round" />
+      ) : (
+        <path d="M6-24 18-16" stroke={shirt} strokeWidth="6.5" strokeLinecap="round" />
+      )}
+      <circle cx="0" cy="-45" r="13" fill={skin} />
+      <path d="M-13-46a13 13 0 0 1 26 0q-6-6-13-5q-7-1-13 5Z" fill={hair} />
+      <circle cx="4" cy="-45" r="1.8" fill="#2f2a4a" />
+      <circle cx="-4" cy="-45" r="1.8" fill="#2f2a4a" />
+      <circle cx="8" cy="-40" r="2.4" fill="#ff8787" opacity="0.55" />
+      <path d="M-3-39q4 3.5 8 0" stroke="#2f2a4a" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** Bola sepak sederhana. */
+export function Ball({ r = 10 }: { r?: number }) {
+  return (
+    <g>
+      <circle r={r} fill="#ffffff" stroke="#343a40" strokeWidth="1.6" />
+      <path d={`M0-${r * 0.38}l${r * 0.36} ${r * 0.26}-${r * 0.14} ${r * 0.42}h-${r * 0.44}l-${r * 0.14}-${r * 0.42}Z`} fill="#343a40" />
+    </g>
+  );
+}
+
+/** Semak bulat kecil. */
+export function Bush({ x, y, s = 1, color = "#40c057" }: { x: number; y: number; s?: number; color?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx="-14" cy="0" r="14" fill={color} />
+      <circle cx="12" cy="0" r="15" fill={color} />
+      <circle cx="0" cy="-10" r="16" fill={color} />
+      <circle cx="-4" cy="-14" r="6" fill="#ffffff" opacity="0.25" />
+    </g>
+  );
+}
