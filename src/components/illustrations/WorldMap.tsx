@@ -1,7 +1,5 @@
 import {
-  Ball,
   Bunting,
-  Bush,
   Butterfly,
   Cloud,
   FONT,
@@ -12,7 +10,6 @@ import {
   PineTree,
   RoundTree,
   SignPost,
-  SitKid,
   Sparkle,
   SyllableBubble,
 } from "./scenery";
@@ -61,7 +58,7 @@ const RAINBOW = ["#ff6b6b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#9775fa
 
 export function WorldMap({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 1200 740" className={className} aria-hidden="true">
+    <svg viewBox="0 0 1200 520" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="map-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#8fd3ff" />
@@ -78,7 +75,7 @@ export function WorldMap({ className }: { className?: string }) {
       </defs>
 
       {/* Langit & latar jauh */}
-      <rect width="1200" height="740" fill="url(#map-sky)" />
+      <rect width="1200" height="520" fill="url(#map-sky)" />
       <g transform="translate(780 62)">
         <circle r="48" fill="#ffe066" opacity="0.25" className="map-pulse" />
         <circle r="34" fill="#ffe066" />
@@ -115,9 +112,8 @@ export function WorldMap({ className }: { className?: string }) {
       </g>
 
       {/* Bukit */}
-      <path d="M0 150C140 96 260 120 380 140S620 96 760 128 1000 84 1200 120V740H0Z" fill="#a9e34b" opacity="0.55" />
-      <path d="M0 176C160 136 300 170 460 166S720 140 880 170 1080 150 1200 160V740H0Z" fill="url(#map-ground)" />
-      <path d="M0 548C200 516 400 566 600 536S1000 512 1200 546V740H0Z" fill="#a9e34b" opacity="0.35" />
+      <path d="M0 150C140 96 260 120 380 140S620 96 760 128 1000 84 1200 120V520H0Z" fill="#a9e34b" opacity="0.55" />
+      <path d="M0 176C160 136 300 170 460 166S720 140 880 170 1080 150 1200 160V520H0Z" fill="url(#map-ground)" />
 
       {/* Pelangi di belakang Gerbang Huruf */}
       <g opacity="0.85">
@@ -143,8 +139,8 @@ export function WorldMap({ className }: { className?: string }) {
       <Bunting x1={900} x2={1170} y={300} sag={10} colors={["#ff6b6b", "#ffd43b", "#51cf66", "#339af0", "#845ef7"]} />
 
       {/* Sungai & jembatan balok warna-warni */}
-      <path d="M700 0C640 90 724 150 690 236S560 330 572 420S526 560 556 640S612 720 602 740" fill="none" stroke="url(#map-river)" strokeWidth="40" strokeLinecap="round" />
-      <path d="M700 0C640 90 724 150 690 236S560 330 572 420S526 560 556 640S612 720 602 740" fill="none" stroke="#d0ebff" strokeWidth="5" strokeDasharray="16 26" strokeLinecap="round" className="map-flow" />
+      <path d="M700 0C640 90 724 150 690 236S560 330 572 420 540 520 540 520" fill="none" stroke="url(#map-river)" strokeWidth="40" strokeLinecap="round" />
+      <path d="M700 0C640 90 724 150 690 236S560 330 572 420 540 520 540 520" fill="none" stroke="#d0ebff" strokeWidth="5" strokeDasharray="16 26" strokeLinecap="round" className="map-flow" />
       <g transform="translate(586 470)">
         <g className="map-bob" style={{ animationDelay: "1.2s" }}>
           <path d="M-14 0h28l-6 8h-16Z" fill="#ffffff" />
@@ -278,9 +274,6 @@ export function WorldMap({ className }: { className?: string }) {
         <Kid x={1176} y={410} s={0.6} pose="wave" flip shirt="#f783ac" pants="#5f3dc4" skin="#e0a878" hair="#3b2a20" />
       </g>
 
-      {/* Lapangan bermain di bagian bawah peta */}
-      <Playground />
-
       {/* Jalan setapak 1 → 4 dengan jejak kaki */}
       <path d={PATH} fill="none" stroke="#f1d58a" strokeWidth="30" strokeLinecap="round" />
       <path d={PATH} fill="none" stroke="#ffe8a3" strokeWidth="22" strokeLinecap="round" />
@@ -321,98 +314,7 @@ export function WorldMap({ className }: { className?: string }) {
       </g>
 
       {/* Bingkai buku cerita */}
-      <rect x="10" y="10" width="1180" height="720" rx="22" fill="none" stroke="#ffffff" strokeWidth="4" strokeDasharray="2 14" strokeLinecap="round" opacity="0.7" />
+      <rect x="10" y="10" width="1180" height="500" rx="22" fill="none" stroke="#ffffff" strokeWidth="4" strokeDasharray="2 14" strokeLinecap="round" opacity="0.7" />
     </svg>
-  );
-}
-
-/** Lapangan bermain: sepak bola, lingkaran baca bersama, ayunan, jungkat-jungkit, bebek di sungai. */
-function Playground() {
-  return (
-    <g>
-      {/* Lapangan sepak bola */}
-      <g transform="translate(262 640)">
-        <rect x="-214" y="-66" width="428" height="132" rx="34" fill="#69db7c" />
-        {[-160, -80, 0, 80, 160].map((x) => (
-          <rect key={x} x={x - 20} y="-66" width="40" height="132" fill="#8ce99a" opacity="0.6" />
-        ))}
-        <rect x="-200" y="-54" width="400" height="108" rx="24" fill="none" stroke="#ffffff" strokeWidth="4" opacity="0.9" />
-        <path d="M0-54V54" stroke="#ffffff" strokeWidth="4" opacity="0.9" />
-        <circle r="24" fill="none" stroke="#ffffff" strokeWidth="4" opacity="0.9" />
-        <path d="M-200-26h-14v52h14M200-26h14v52h-14" stroke="#ffffff" strokeWidth="5" fill="none" strokeLinejoin="round" />
-      </g>
-      <g className="map-hover">
-        <Kid x={110} y={662} s={0.7} pose="wave" shirt="#ff6b6b" pants="#343a40" skin="#c68b59" hair="#2b1d14" />
-      </g>
-      <g className="map-hover">
-        <Kid x={196} y={628} s={0.66} pose="cheer" shirt="#ffd43b" pants="#1c7ed6" skin="#e0a878" hair="#5c3b28" />
-      </g>
-      <g className="map-hover">
-        <Kid x={322} y={676} s={0.7} pose="wave" flip shirt="#4dabf7" pants="#343a40" skin="#8d5a3b" hair="#1d1410" />
-      </g>
-      <g className="map-hover">
-        <Kid x={430} y={652} s={0.64} pose="cheer" flip shirt="#9775fa" pants="#495057" skin="#e0a878" hair="#3b2a20" />
-      </g>
-      <g transform="translate(240 664)">
-        <g className="map-ball">
-          <Ball r={10} />
-        </g>
-      </g>
-      <Bush x={36} y={724} s={0.8} />
-      <Bush x={496} y={718} s={0.7} color="#51cf66" />
-
-      {/* Bebek di sungai */}
-      <g transform="translate(556 684)">
-        <g className="map-bob" style={{ animationDelay: "0.4s" }}>
-          <ellipse cx="0" cy="0" rx="14" ry="8" fill="#ffd43b" />
-          <circle cx="10" cy="-9" r="7" fill="#ffd43b" />
-          <path d="M16-9h7l-7 4Z" fill="#f08c00" />
-          <circle cx="11" cy="-10" r="1.5" fill="#2f2a4a" />
-        </g>
-      </g>
-
-      {/* Lingkaran baca bersama */}
-      <ellipse cx="772" cy="656" rx="128" ry="46" fill="#fff3bf" stroke="#ffd43b" strokeWidth="3" />
-      <ellipse cx="772" cy="656" rx="104" ry="32" fill="none" stroke="#ffe066" strokeWidth="3" strokeDasharray="6 8" />
-      <SitKid x={714} y={640} s={0.76} shirt="#ff8787" skin="#c68b59" hair="#2b1d14" pants="#1c7ed6" />
-      <SitKid x={772} y={632} s={0.72} shirt="#69db7c" skin="#e0a878" hair="#5c3b28" pants="#495057" armsUp />
-      <SitKid x={830} y={640} s={0.76} flip shirt="#b197fc" skin="#8d5a3b" hair="#1d1410" pants="#e64980" />
-      <g transform="translate(772 664)">
-        <g className="map-bob">
-          <path d="M-34-4 0 4 34-4 34 18 0 26-34 18Z" fill="#ffffff" stroke="#e8590c" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M0 4v22" stroke="#e8590c" strokeWidth="3" />
-          <path d="M-26 6h18M-26 12h18M8 6h18M8 12h18" stroke="#ced4da" strokeWidth="2.4" />
-        </g>
-      </g>
-      <SitKid x={706} y={696} s={0.8} shirt="#ffa94d" skin="#e0a878" hair="#3b2a20" pants="#5f3dc4" />
-      <SitKid x={838} y={696} s={0.8} flip shirt="#4dabf7" skin="#c68b59" hair="#2b1d14" pants="#343a40" />
-
-      {/* Ayunan */}
-      <g transform="translate(990 652)">
-        <path d="M-58 64-40-62M-22 64-40-62M22 64 40-62M58 64 40-62" stroke="#c97a40" strokeWidth="7" strokeLinecap="round" />
-        <path d="M-46-62h92" stroke="#8b5e3c" strokeWidth="8" strokeLinecap="round" />
-        <g className="map-swing">
-          <path d="M-14-60V20M14-60V20" stroke="#868e96" strokeWidth="2.5" />
-          <rect x="-20" y="18" width="40" height="7" rx="3" fill="#e8590c" />
-          <SitKid x={-4} y={20} s={0.66} shirt="#f783ac" skin="#e0a878" hair="#5c3b28" pants="#1c7ed6" />
-        </g>
-      </g>
-
-      {/* Jungkat-jungkit */}
-      <g transform="translate(1116 694)">
-        <path d="M-12 18 0-6 12 18Z" fill="#8b5e3c" />
-        <g className="map-seesaw">
-          <rect x="-72" y="-10" width="144" height="9" rx="4" fill="#ff922b" />
-          <SitKid x={-56} y={-10} s={0.62} shirt="#51cf66" skin="#8d5a3b" hair="#1d1410" pants="#495057" armsUp />
-          <SitKid x={56} y={-10} s={0.62} flip shirt="#ffd43b" skin="#e0a878" hair="#3b2a20" pants="#e64980" />
-        </g>
-      </g>
-      <Bush x={1180} y={604} s={0.7} />
-      <Bush x={646} y={724} s={0.75} color="#51cf66" />
-      <Flower x={900} y={722} color="#f06595" />
-      <Flower x={630} y={588} color="#ffd43b" />
-      <Flower x={1060} y={726} color="#845ef7" />
-      <Flower x={508} y={604} color="#ff6b6b" />
-    </g>
   );
 }

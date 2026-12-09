@@ -56,7 +56,7 @@ export function MapPage() {
             </div>
           </div>
         </aside>
-        <div className="flex min-h-0 items-center min-[820px]:[container-type:size]">
+        <div className="flex min-h-0 items-center">
           <AdventureMap progress={progress} recommended={passed ? null : recommendedId} />
         </div>
       </div>
