@@ -184,9 +184,13 @@ export function CoverPage() {
         </section>
 
         <footer className="mt-auto flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/90 py-2 pl-3 pr-2 shadow-card phone:gap-2 phone:rounded-card phone:px-3 phone:py-3">
-          <span className="flex size-9 items-center justify-center rounded-full bg-berry text-white" aria-hidden="true">
-            <UserRound size={20} />
-          </span>
+          {siteConfig.owner.avatar ? (
+            <img src={siteConfig.owner.avatar} alt="" aria-hidden="true" className="size-9 rounded-full border-2 border-surface object-cover shadow-card" />
+          ) : (
+            <span className="flex size-9 items-center justify-center rounded-full bg-berry text-white" aria-hidden="true">
+              <UserRound size={20} />
+            </span>
+          )}
           {siteConfig.owner.displayName && (
             <p className="text-[16px]">
               <span className="font-semibold text-muted">Dikembangkan oleh: </span>

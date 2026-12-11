@@ -94,3 +94,7 @@
 
 - Bunyi vokal (a, i, u, e, o) dan suku kata sebelumnya satu huruf/suku kata saja sehingga mesin suara terdengar serak dan lirih (±−30 dB). Sekarang dibingkai kalimat pendek: "Huruf a. Bunyinya, a." dan "Suku kata, ba.", kecepatan −10%.
 - Semua bunyi huruf, suku kata, kata, dan cerita diseragamkan kerasnya (loudnorm −16 LUFS) agar setara dengan rekaman pemandu.
+
+### Foto profil pengembang (11 Desember 2026)
+
+- Foto dari klien dipasang di `public/assets/ui/pengembang.jpg` (400×400, dipotong persegi dari foto asli, latar atas diperpanjang sedikit agar kepala tidak terpotong di bingkai bulat). Dipakai di tab Profil (Petunjuk & Informasi) dan di bagian "Dikembangkan oleh" halaman depan. Diatur lewat `siteConfig.owner.avatar`.
