@@ -43,5 +43,8 @@
 - **Bunyi benar/salah:** "ting-ting!" ceria untuk jawaban benar dan "uh-oh" kartun untuk jawaban salah,
   disintesis di browser (tetap bisa diganti file klien lewat slot di `assetManifest`).
 - **Daftar Isi (L-03):** halaman baru `#/daftar-isi`, tombolnya ada di header dan di halaman depan.
-- **Halaman depan:** latar memakai gambar "Visualisasi Peta Konsep" dari klien
-  (`public/assets/world/cover-peta-konsep.jpg`).
+- **Peta Petualangan:** gambar "Visualisasi Peta Konsep" dari klien kini menjadi peta utama
+  (`public/assets/world/peta-konsep.jpg`). Pulau tiap pos di gambar bisa diklik; status pos tampil
+  sebagai label kecil di atas papan nama agar tulisan gambar tidak tertutup. Posisi area klik ada di
+  `src/data/mapPositions.ts` (`MAP_IMAGE_HOTSPOTS`). Peta SVG lama tetap menjadi cadangan.
+  Halaman depan kembali memakai ilustrasi semula.

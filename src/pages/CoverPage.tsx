@@ -4,7 +4,7 @@ import { ArrowRight, ListOrdered, Play, Sparkles, UserRound, UsersRound } from "
 import { ROUTES } from "../app/routes";
 import { SoundSettingsButton } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
-import { CoverImage } from "../components/illustrations/CoverImage";
+import { CoverScene } from "../components/illustrations/CoverScene";
 import { Stage } from "../components/layout/Stage";
 import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
@@ -60,7 +60,7 @@ export function CoverPage() {
   };
 
   return (
-    <Stage backdrop={<CoverImage />}>
+    <Stage backdrop={<CoverScene className="h-full w-full" />}>
     <div className="relative flex h-full min-h-[680px] flex-col">
       <div className="relative z-10">
         <StorageNotice />
@@ -70,7 +70,7 @@ export function CoverPage() {
       </div>
 
       <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center">
-        <div className="animate-pop-in rounded-[32px] border-4 border-surface bg-surface/95 px-10 pb-4 pt-3 shadow-popup">
+        <div className="animate-pop-in">
           <p className="mx-auto mb-1 inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-1 text-[16px] font-extrabold text-grape-dark shadow-card">
             <Sparkles size={18} aria-hidden="true" /> {OPENING.topic}
           </p>
