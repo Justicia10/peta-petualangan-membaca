@@ -47,20 +47,17 @@ export function CoverScene({ className }: { className?: string }) {
         <path d="M-10 34 40 -6 90 34Z" fill="#FF8A65" />
         <rect x="30" y="56" width="20" height="34" rx="4" fill="#74C0FC" />
       </g>
-      {/* jalan setapak */}
+      {/* jalan setapak: menapak di tanah, menyempit menuju pintu rumah */}
       <path
-        d="M600 520C560 470 470 450 420 410S380 340 470 320 640 300 700 330"
-        fill="none"
-        stroke="#FFD43B"
-        strokeWidth="38"
-        strokeLinecap="round"
+        d="M470 520C520 488 588 470 628 446S684 404 692 390H708C706 408 690 432 668 452S600 492 610 520Z"
+        fill="#FFD43B"
       />
       <path
-        d="M600 520C560 470 470 450 420 410S380 340 470 320 640 300 700 330"
+        d="M540 520C566 492 620 470 648 446S694 408 700 394"
         fill="none"
         stroke="#FFFEFA"
         strokeWidth="4"
-        strokeDasharray="14 18"
+        strokeDasharray="12 16"
         strokeLinecap="round"
       />
       {/* anak */}

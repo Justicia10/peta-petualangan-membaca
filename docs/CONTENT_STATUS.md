@@ -48,3 +48,10 @@
   sebagai label kecil di atas papan nama agar tulisan gambar tidak tertutup. Posisi area klik ada di
   `src/data/mapPositions.ts` (`MAP_IMAGE_HOTSPOTS`). Peta SVG lama tetap menjadi cadangan.
   Halaman depan kembali memakai ilustrasi semula.
+- **Struktur Navigasi Media:** halaman baru `#/struktur-navigasi` memakai gambar klien
+  (`public/assets/world/struktur-navigasi.jpg`). Setiap kotak L-01–L-12 dan baris "Keterangan Alur"
+  bisa diklik untuk melihat penjelasan singkat dan tombol buka. Tautannya ada di halaman depan dan
+  Daftar Isi. Catatan: di gambar klien, kotak Pos 1 tertulis "L-04"; di aplikasi ditampilkan sebagai L-06
+  sesuai keterangan alur.
+- **Peta diperbesar** (kolom samping dipersempit) dan jalan setapak di ilustrasi halaman depan kini
+  menapak di tanah menuju rumah.

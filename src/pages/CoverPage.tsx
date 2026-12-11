@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
-import { ArrowRight, ListOrdered, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
+import { ArrowRight, ListOrdered, Network, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { SoundSettingsButton } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
@@ -199,6 +199,12 @@ export function CoverPage() {
             className="inline-flex items-center gap-1.5 rounded-full bg-ocean-dark px-4 py-1.5 text-[15px] font-extrabold text-white shadow-[0_3px_0_#114a80] hover:brightness-110"
           >
             <ListOrdered size={16} aria-hidden="true" /> Daftar Isi
+          </Link>
+          <Link
+            to={ROUTES.navigation}
+            className="inline-flex items-center gap-1.5 rounded-full bg-leaf-dark px-4 py-1.5 text-[15px] font-extrabold text-white shadow-[0_3px_0_#1b5e2a] hover:brightness-110"
+          >
+            <Network size={16} aria-hidden="true" /> Struktur Navigasi
           </Link>
         </footer>
       </main>

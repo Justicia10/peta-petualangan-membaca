@@ -1,4 +1,4 @@
-import { act, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EVALUATION_QUIZ } from "../data/station4";
 import { STORAGE_KEY } from "../services/storage";
@@ -329,5 +329,23 @@ describe("L-03 Daftar Isi", () => {
     expect(screen.getByRole("link", { name: /Pos 1: Gerbang Huruf/ })).toHaveAttribute("href", expect.stringContaining("/pos/gerbang-huruf"));
     expect(screen.getAllByText("Selesai")).toHaveLength(4);
     expect(screen.getByRole("link", { name: /Daftar Isi/ })).toBeInTheDocument();
+  });
+});
+
+describe("Struktur Navigasi Media", () => {
+  it("klik kotak di gambar menampilkan penjelasan singkat dan tombol buka", () => {
+    seedSession();
+    renderApp("/struktur-navigasi");
+    expect(screen.getByText(/Klik salah satu kotak di gambar/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /L-07: Pos 2/ }));
+    expect(screen.getByRole("heading", { name: /Pos 2 — Hutan Suku Kata/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Buka L-07/ })).toHaveAttribute("href", expect.stringContaining("/pos/hutan-suku-kata"));
+  });
+
+  it("tanpa sesi, bagian peta dan pos terkunci", () => {
+    renderApp("/struktur-navigasi");
+    fireEvent.click(screen.getByRole("button", { name: /L-05: Beranda Peta/ }));
+    expect(screen.getByText(/Tulis nama kelompok di Halaman Pembuka dulu/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Buka L-05/ })).not.toBeInTheDocument();
   });
 });

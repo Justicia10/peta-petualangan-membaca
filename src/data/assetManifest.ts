@@ -37,6 +37,8 @@ export const PLANNED_AUDIO = {
 
 /** Gambar peta dari klien ("Visualisasi Peta Konsep", Desember 2026), dipakai sebagai Peta Petualangan. */
 const MAP_IMAGE_PATH = "assets/world/peta-konsep.jpg";
+/** Gambar "Struktur Navigasi Media" dari klien (Desember 2026). */
+const NAVIGATION_IMAGE_PATH = "assets/world/struktur-navigasi.jpg";
 
 export const PLANNED_IMAGES = {
   word: (word: string) => `assets/learning/kata-${word}.svg`,
@@ -55,9 +57,11 @@ export const AVAILABLE_ASSETS: ReadonlySet<string> = new Set<string>([
   ...STORY_IDS.map(PLANNED_IMAGES.story),
   ...VOCABULARY.map(PLANNED_IMAGES.vocabulary),
   MAP_IMAGE_PATH,
+  NAVIGATION_IMAGE_PATH,
 ]);
 
 export const MAP_IMAGE = imageAsset(MAP_IMAGE_PATH);
+export const NAVIGATION_IMAGE = imageAsset(NAVIGATION_IMAGE_PATH);
 
 /**
  * Slot aset dari klien yang BELUM tersedia (CLIENT_REVISION §3). Selama file belum didaftarkan

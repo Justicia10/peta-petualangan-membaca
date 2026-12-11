@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { Award, BookOpenCheck, CheckCircle2, CircleDashed, Footprints, Home, Lock, Map, Target, UserRound } from "lucide-react";
+import { Award, BookOpenCheck, Network, CheckCircle2, CircleDashed, Footprints, Home, Lock, Map, Target, UserRound } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { AdventureLayout } from "../components/layout/AdventureLayout";
 import { siteConfig } from "../config/siteConfig";
@@ -124,6 +124,12 @@ export function TableOfContentsPage() {
           <p className="text-[17px] font-bold text-muted">
             {session ? "Klik bagian yang ingin dibuka." : "Tulis nama kelompok di Halaman Pembuka dulu untuk membuka peta dan pos."}
           </p>
+          <Link
+            to={ROUTES.navigation}
+            className="inline-flex items-center gap-1.5 rounded-full bg-grape-dark px-4 py-1.5 text-[16px] font-extrabold text-white shadow-[0_3px_0_#45289c] hover:brightness-110"
+          >
+            <Network size={18} aria-hidden="true" /> Struktur Navigasi
+          </Link>
         </div>
         <ol className="grid min-h-0 flex-1 auto-rows-fr grid-cols-1 gap-2.5 overflow-y-auto p-1 min-[820px]:grid-cols-2">
           {entries.map((entry, index) => {
