@@ -83,3 +83,9 @@
 - Kalimat yang tidak ada rekamannya (pembahasan Pos 1–3, akhir Pos 3, Pos 1 benar/salah, Pos 2 benar, pesan perasaan, izin mikrofon) tampil sebagai tulisan saja, tanpa suara sintetis.
 - Jawaban benar/salah tetap diiringi musik pendek.
 - Suara jawaban benar/salah tiap soal (Pos 1 & 2) dipotong dari rekaman klien pada jeda kalimat: `pos1Benar` = awal rekaman Pos 1 benar ("Wah hebat!"), `pos2Benar` = awal rekaman Pos 2 benar ("Wihh, keren banget!"), `pos1Salah` = awal rekaman Pos 2 salah ("Oow, masih salah."). Rekaman utuh "…Yuk klik Lanjut ke Pos 2/3!" tetap diputar setelah soal terakhir.
+
+### Keselarasan suara pemandu dengan soal (11 Desember 2026)
+
+- Pos 1 ("Yuk dengarkan dan pilih huruf yang tepat ya!"): setiap soal kini punya tombol **Dengarkan bunyinya** dan bunyinya diputar otomatis saat soal muncul (huruf b/d/p/q; soal vokal memperdengarkan a, b, d, p berurutan; soal nga-ji/nya-pu memperdengarkan katanya). Memakai file bunyi huruf/kata yang sudah ada.
+- Pos 3 ("Coba baca lagi ceritanya"): jendela soal memuat kotak **Baca lagi ceritanya** yang otomatis terbuka saat jawaban salah, karena cerita tertutup oleh jendela soal.
+- Pos 2 ("Lihat gambarnya lagi") dan Pos 4 (Kirim Cerita, Lihat Skor, Ulang Kuis/Ulang Materi) sudah sesuai dengan tampilan, tidak diubah.

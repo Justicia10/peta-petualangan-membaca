@@ -1,6 +1,6 @@
 import { cn } from "../../utils/cn";
 import { useState } from "react";
-import { Rocket, Users } from "lucide-react";
+import { BookOpen, Rocket, Users } from "lucide-react";
 import { StoryAudioPlayer } from "../../components/audio/StoryAudioPlayer";
 import { ReaderTurn } from "../../components/layout/ReaderTurn";
 import { StationShell } from "../../components/layout/StationShell";
@@ -23,12 +23,18 @@ export function Station3Page() {
   const done = state.progress?.stations[STATION].completedActivityIds ?? [];
   const hasMembers = (state.activeSession?.readingOrder.length ?? 0) > 0;
   const [quizOpen, setQuizOpen] = useState(false);
+  // Suara salah Pos 3 mengajak "baca lagi ceritanya": cerita dibuka di dalam jendela soal.
+  const [storyOpen, setStoryOpen] = useState(false);
+  const openQuiz = () => {
+    setStoryOpen(false);
+    setQuizOpen(true);
+  };
 
   return (
     <StationShell
       stationId={STATION}
       mission={
-        <Button size="lg" variant="mission" onClick={() => setQuizOpen(true)} className="min-h-14 text-[21px]" icon={<Rocket size={24} aria-hidden="true" />}>
+        <Button size="lg" variant="mission" onClick={openQuiz} className="min-h-14 text-[21px]" icon={<Rocket size={24} aria-hidden="true" />}>
           {done.includes("s3-misi-cerita") ? "Ulangi Misi Cerita" : STATIONS[STATION].missionLabel}
         </Button>
       }
@@ -89,11 +95,31 @@ export function Station3Page() {
       </div>
 
       <Modal open={quizOpen} title="Misi Cerita: Soal Cerita" onClose={() => setQuizOpen(false)} accent="sky" size="lg">
+        <details
+          open={storyOpen}
+          onToggle={(event) => setStoryOpen(event.currentTarget.open)}
+          className="mb-4 rounded-card border-2 border-ocean/40 bg-skylight/40 px-4 py-2"
+        >
+          <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[18px] font-extrabold text-ocean-dark">
+            <BookOpen size={20} aria-hidden="true" /> Baca lagi ceritanya: {STORY.title}
+          </summary>
+          <ol className="mt-1 flex flex-col gap-1 pb-1 text-[19px] leading-[1.5]">
+            {STORY.sentences.map((sentence, index) => (
+              <li key={index}>
+                <span className="mr-2 font-extrabold text-ocean-dark">{index + 1}.</span>
+                {sentence}
+              </li>
+            ))}
+          </ol>
+        </details>
         <ChoiceQuiz
           questions={STORY.questions}
           voice={{ intro: "pos3Soal", correct: "pos3Benar", incorrect: "pos3Salah", complete: "pos3Selesai" }}
           tone="sky"
-          onWrongAnswer={() => recordAttempt(STATION)}
+          onWrongAnswer={() => {
+            recordAttempt(STATION);
+            setStoryOpen(true);
+          }}
           onComplete={() => completeActivity(STATION, "s3-misi-cerita")}
           onClose={() => setQuizOpen(false)}
           next={{ path: STATIONS["puncak-tantangan"].path, label: "Lanjut ke Pos 4" }}
