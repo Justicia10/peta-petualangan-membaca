@@ -120,8 +120,8 @@ export function TableOfContentsPage() {
     <AdventureLayout scene="info">
       <div className="flex min-h-0 flex-1 flex-col gap-3">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h1 className="text-[30px] font-black leading-tight text-night">Daftar Isi</h1>
-          <p className="text-[17px] font-bold text-muted">
+          <h1 className="on-scene text-[30px] font-black leading-tight text-night">Daftar Isi</h1>
+          <p className="on-scene text-[17px] font-bold text-muted">
             {session ? "Klik bagian yang ingin dibuka." : "Tulis nama kelompok di Halaman Pembuka dulu untuk membuka peta dan pos."}
           </p>
           <Link

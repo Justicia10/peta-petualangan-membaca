@@ -4,7 +4,7 @@ import { ArrowRight, ListOrdered, Network, Play, Sparkles, UserRound, UsersRound
 import { ROUTES } from "../app/routes";
 import { SoundSettingsButton } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
-import { CoverScene } from "../components/illustrations/CoverScene";
+import { SceneBackdrop } from "../components/illustrations/SceneBackdrop";
 import { Stage } from "../components/layout/Stage";
 import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
@@ -60,7 +60,7 @@ export function CoverPage() {
   };
 
   return (
-    <Stage backdrop={<CoverScene className="h-full w-full" />}>
+    <Stage backdrop={<SceneBackdrop />}>
     <div className="relative flex h-full min-h-[680px] flex-col phone:min-h-screen">
       <div className="relative z-10">
         <StorageNotice />

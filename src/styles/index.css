@@ -221,6 +221,14 @@
   background-attachment: fixed;
 }
 
+/* Teks yang berdiri langsung di atas gambar latar: diberi papan putih agar tetap jelas dibaca. */
+.on-scene {
+  border-radius: 16px;
+  background-color: rgb(255 254 250 / 0.9);
+  padding: 4px 14px;
+  box-shadow: 0 4px 14px rgb(71 61 46 / 0.12);
+}
+
 /* Judul ala buku cerita: kuning keemasan dengan garis tepi ungu tua. */
 .title-candy {
   color: #ffd43b;

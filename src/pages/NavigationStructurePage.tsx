@@ -76,7 +76,7 @@ export function NavigationStructurePage() {
         </div>
 
         <aside className="flex min-h-0 flex-col gap-3">
-          <h1 className="text-[26px] font-black leading-tight text-night">Struktur Navigasi</h1>
+          <h1 className="on-scene self-start text-[26px] font-black leading-tight text-night">Struktur Navigasi</h1>
           <div ref={panel} aria-live="polite" className="flex flex-1 flex-col gap-3 phone:min-h-48 rounded-card border-[3px] border-sun bg-surface p-4 shadow-card">
             {selected ? (
               <>

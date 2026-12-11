@@ -70,3 +70,9 @@
 - **Tampilan HP** (lebar < 820px, varian `phone:` di `src/styles/index.css`): header ringkas, judul pos
   tidak terjepit, peta gambar tampil di atas daftar pos, kartu cerita & Pos 4 tidak terpotong,
   Daftar Isi dan Petunjuk tidak meregang, dan tidak ada gulir ke samping (dicek di 360 dan 375px).
+
+### Latar semua halaman (11 Desember 2026)
+
+- Semua halaman (halaman depan, peta, pos 1–4, sertifikat, petunjuk, daftar isi, struktur navigasi) memakai satu gambar latar dari klien: `public/assets/world/latar-danau.jpg` (danau, jalan setapak, rumah). File asli PNG dikompres menjadi JPG 1780 px (±240 KB).
+- Latar SVG per halaman (`SceneBackdrop`) tetap ada sebagai cadangan bila gambar tidak tersedia. Ilustrasi `CoverScene` dihapus karena digantikan gambar ini.
+- Judul yang berdiri langsung di atas gambar diberi papan putih (`.on-scene`) agar tetap mudah dibaca.
