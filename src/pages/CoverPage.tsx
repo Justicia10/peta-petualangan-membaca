@@ -59,6 +59,8 @@ export function CoverPage() {
     say("namaTerisi");
   };
 
+  const greetingLine: NarrationKey = stage === "celebrate" ? "namaTerisi" : session ? "sapaan" : guide;
+
   return (
     <Stage backdrop={<SceneBackdrop />}>
     <div className="relative flex h-full min-h-[680px] flex-col phone:min-h-screen">
@@ -81,7 +83,11 @@ export function CoverPage() {
         </div>
 
         <section className="grid w-full max-w-[980px] items-end gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <GuideBubble line={stage === "celebrate" ? "namaTerisi" : session ? "sapaan" : guide} mood={stage === "name" ? "cheer" : "wave"} size="lg" className="text-left" />
+          <GuideBubble
+            line={greetingLine}
+            // Sapaan rekaman klien diputar otomatis bila browser mengizinkan; tombol Dengar tetap ada.
+            autoPlay={greetingLine === "sapaan"}
+            mood={stage === "name" ? "cheer" : "wave"} size="lg" className="text-left" />
 
           <div className="mb-4 rounded-[28px] border-4 border-surface bg-surface/95 p-5 text-left shadow-popup phone:mb-2 phone:p-4">
             {stage === "celebrate" && session ? (
