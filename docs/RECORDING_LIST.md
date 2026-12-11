@@ -75,7 +75,6 @@ dijelaskan di `docs/ASSET_MANIFEST.md`.
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
 | `public/audio/feedback/coba-lagi.mp3` | Belum tepat. Yuk, coba lagi! | Suara sintetis |
-| `public/audio/guide/pos1Salah.mp3` | Masih kurang tepat nih. Coba dengar lagi bunyinya, lalu pilih lagi ya! | Suara sintetis |
 | `public/audio/guide/pos2Salah.mp3` | Oow, masih salah. Lihat gambarnya lagi, lalu coba pilih bareng temanmu ya! | Rekaman klien |
 | `public/audio/guide/pos3Salah.mp3` | Belum tepat nih, teman-teman. Coba baca lagi ceritanya, lalu jawab lagi ya! | Rekaman klien |
 | `public/audio/guide/ceritaSalah.mp3` | Oow, ceritanya masih kurang pas. Coba ulang lagi bareng temanmu ya! | Rekaman klien |

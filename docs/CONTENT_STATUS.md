@@ -76,3 +76,8 @@
 - Semua halaman (halaman depan, peta, pos 1–4, sertifikat, petunjuk, daftar isi, struktur navigasi) memakai satu gambar latar dari klien: `public/assets/world/latar-danau.jpg` (danau, jalan setapak, rumah). File asli PNG dikompres menjadi JPG 1780 px (±240 KB).
 - Latar SVG per halaman (`SceneBackdrop`) tetap ada sebagai cadangan bila gambar tidak tersedia. Ilustrasi `CoverScene` dihapus karena digantikan gambar ini.
 - Judul yang berdiri langsung di atas gambar diberi papan putih (`.on-scene`) agar tetap mudah dibaca.
+
+### Suara pemandu hanya rekaman klien (11 Desember 2026)
+
+- Suara pemandu hanya diputar untuk kalimat yang ada rekamannya di folder `suara/` klien (14 kalimat). Kalimat naskah yang belum direkam (Pos 1 jawaban benar, Pos 1 jawaban salah, Pos 2 jawaban benar) tampil sebagai tulisan saja, tanpa suara sintetis. File `audio/guide/pos1Salah.mp3` (suara sintetis) dihapus.
+- Jawaban benar/salah tetap diiringi musik pendek.
