@@ -95,7 +95,7 @@ export function StationShell({ stationId, children, mission }: StationShellProps
         <aside className="flex min-h-0 flex-col gap-2">
           <GuideBubble line={station.explanationKey} autoPlay layout="stack" listenLabel="Dengar Pembahasan" />
           {mission}
-          <nav aria-label="Navigasi pos" className="mt-auto phone:mt-1 grid grid-cols-[auto_1fr] gap-2">
+          <nav aria-label="Navigasi pos" className="mt-auto phone:mt-1 grid grid-cols-[auto_1fr] gap-2 max-[359px]:grid-cols-1">
             <ButtonLink
               to={prev ? prev.path : ROUTES.map}
               variant="secondary"

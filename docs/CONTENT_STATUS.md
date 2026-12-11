@@ -86,6 +86,11 @@
 
 ### Keselarasan suara pemandu dengan soal (11 Desember 2026)
 
-- Pos 1 ("Yuk dengarkan dan pilih huruf yang tepat ya!"): setiap soal kini punya tombol **Dengarkan bunyinya** dan bunyinya diputar otomatis saat soal muncul (huruf b/d/p/q; soal vokal memperdengarkan a, b, d, p berurutan; soal nga-ji/nya-pu memperdengarkan katanya). Memakai file bunyi huruf/kata yang sudah ada.
+- Pos 1 ("Yuk dengarkan dan pilih huruf yang tepat ya!"): setiap soal kini punya tombol **Dengarkan bunyinya** dan bunyinya diputar otomatis saat soal muncul (huruf b/d/p/q; soal vokal memperdengarkan bunyi huruf a; soal nga-ji/nya-pu memperdengarkan katanya). Memakai file bunyi huruf/kata yang sudah ada.
 - Pos 3 ("Coba baca lagi ceritanya"): jendela soal memuat kotak **Baca lagi ceritanya** yang otomatis terbuka saat jawaban salah, karena cerita tertutup oleh jendela soal.
 - Pos 2 ("Lihat gambarnya lagi") dan Pos 4 (Kirim Cerita, Lihat Skor, Ulang Kuis/Ulang Materi) sudah sesuai dengan tampilan, tidak diubah.
+
+### Perbaikan suara huruf & suku kata (11 Desember 2026)
+
+- Bunyi vokal (a, i, u, e, o) dan suku kata sebelumnya satu huruf/suku kata saja sehingga mesin suara terdengar serak dan lirih (±−30 dB). Sekarang dibingkai kalimat pendek: "Huruf a. Bunyinya, a." dan "Suku kata, ba.", kecepatan −10%.
+- Semua bunyi huruf, suku kata, kata, dan cerita diseragamkan kerasnya (loudnorm −16 LUFS) agar setara dengan rekaman pemandu.

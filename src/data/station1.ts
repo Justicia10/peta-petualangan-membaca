@@ -103,9 +103,8 @@ export const STATION1_QUIZ: ChoiceQuestion[] = [
   },
   {
     id: "s1-q5",
-    // Bunyi keempat pilihan diperdengarkan berurutan: a, b, d, p.
-    audioSrc: ["a", "b", "d", "p"].map(letterSound).filter((src): src is string => Boolean(src)),
-    audioLabel: "Dengarkan bunyi pilihannya",
+    audioSrc: letterSound("a"),
+    audioLabel: LISTEN_LETTER,
     prompt: "Mana yang huruf vokal?",
     options: [
       { id: "a", label: "a" },

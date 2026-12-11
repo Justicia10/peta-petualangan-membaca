@@ -34,11 +34,12 @@ SLOW = "-20%"
 
 # Nama huruf ditulis sesuai lafal Indonesia agar mesin suara membacanya dengan benar.
 LETTERS = {
-    "a": "a.",
-    "i": "i.",
-    "u": "u.",
-    "e": "e.",
-    "o": "o.",
+    # Vokal dibingkai kalimat pendek: satu huruf saja terdengar serak/lirih dari mesin suara.
+    "a": "Huruf a. Bunyinya, a.",
+    "i": "Huruf i. Bunyinya, i.",
+    "u": "Huruf u. Bunyinya, u.",
+    "e": "Huruf e. Bunyinya, e.",
+    "o": "Huruf o. Bunyinya, o.",
     "b": "Huruf be. Bunyinya, ba. Seperti ba, pada kata baju.",
     "d": "Huruf de. Perutnya di kiri bawah. Bunyinya, da.",
     "p": "Huruf pe. Tangkainya turun ke bawah. Bunyinya, pa.",
@@ -80,9 +81,10 @@ for key, entry in NARRATION.items():
         continue
     CLIPS[f"guide/{key}.mp3"] = (entry.get("speech", entry["text"]), NORMAL, GUIDE_VOICE)
 for letter, text in LETTERS.items():
-    CLIPS[f"letters/{letter}.mp3"] = (text, SLOW if len(text) < 4 else NORMAL, PRONUNCIATION_VOICE)
+    CLIPS[f"letters/{letter}.mp3"] = (text, "-10%" if len(text) < 30 else NORMAL, PRONUNCIATION_VOICE)
 for syllable in SYLLABLES:
-    CLIPS[f"syllables/{syllable}.mp3"] = (f"{syllable}.", SLOW, PRONUNCIATION_VOICE)
+    # Dibingkai "Suku kata, …" agar mesin suara tidak terdengar serak/lirih pada satu suku kata.
+    CLIPS[f"syllables/{syllable}.mp3"] = (f"Suku kata, {syllable}.", "-10%", PRONUNCIATION_VOICE)
 for word, text in WORDS.items():
     CLIPS[f"syllables/kata-{word}.mp3"] = (text, SLOW, PRONUNCIATION_VOICE)
 

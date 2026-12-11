@@ -38,11 +38,11 @@ dijelaskan di `docs/ASSET_MANIFEST.md`.
 
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
-| `public/audio/letters/a.mp3` | a. | Suara sintetis |
-| `public/audio/letters/i.mp3` | i. | Suara sintetis |
-| `public/audio/letters/u.mp3` | u. | Suara sintetis |
-| `public/audio/letters/e.mp3` | e. | Suara sintetis |
-| `public/audio/letters/o.mp3` | o. | Suara sintetis |
+| `public/audio/letters/a.mp3` | Huruf a. Bunyinya, a. | Suara sintetis |
+| `public/audio/letters/i.mp3` | Huruf i. Bunyinya, i. | Suara sintetis |
+| `public/audio/letters/u.mp3` | Huruf u. Bunyinya, u. | Suara sintetis |
+| `public/audio/letters/e.mp3` | Huruf e. Bunyinya, e. | Suara sintetis |
+| `public/audio/letters/o.mp3` | Huruf o. Bunyinya, o. | Suara sintetis |
 | `public/audio/letters/b.mp3` | Huruf be. Bunyinya, ba. Seperti ba, pada kata baju. | Suara sintetis |
 | `public/audio/letters/d.mp3` | Huruf de. Perutnya di kiri bawah. Bunyinya, da. | Suara sintetis |
 | `public/audio/letters/p.mp3` | Huruf pe. Tangkainya turun ke bawah. Bunyinya, pa. | Suara sintetis |
