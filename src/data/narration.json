@@ -33,12 +33,12 @@
     "recorded": true
   },
   "pos1Benar": {
-    "text": "Hore, benar! Kalian sudah paham bentuk dan bunyinya!",
-    "textOnly": true
+    "text": "Wah hebat!",
+    "recorded": true
   },
   "pos1Salah": {
-    "text": "Masih kurang tepat nih. Coba dengar lagi bunyinya, lalu pilih lagi ya!",
-    "textOnly": true
+    "text": "Oow, masih salah. Coba dengar lagi bunyinya, lalu pilih lagi ya!",
+    "recorded": true
   },
   "pos1Selesai": {
     "text": "Wah hebat! Yuk klik Lanjut ke Pos 2!",
@@ -54,8 +54,8 @@
     "recorded": true
   },
   "pos2Benar": {
-    "text": "Hore, benar! Kalian hebat menggabungkan suku katanya!",
-    "textOnly": true
+    "text": "Wihh, keren banget!",
+    "recorded": true
   },
   "pos2Salah": {
     "text": "Oow, masih salah. Lihat gambarnya lagi, lalu coba pilih bareng temanmu ya!",

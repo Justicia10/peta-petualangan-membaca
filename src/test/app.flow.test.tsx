@@ -131,13 +131,13 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
     await user.click(screen.getByRole("button", { name: "Mulai Misi Bunyi" }));
     const dialog = screen.getByRole("dialog");
     await user.click(within(dialog).getByRole("button", { name: "d" }));
-    expect(within(dialog).getByText(/Masih kurang tepat nih. Coba dengar lagi bunyinya/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Oow, masih salah. Coba dengar lagi bunyinya/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
 
     const answers = ["b", "d", "p", "q", "a", "ng", "ny"];
     for (const [index, answer] of answers.entries()) {
       await user.click(within(dialog).getByRole("button", { name: answer }));
-      expect(within(dialog).getByText(/Hore, benar!/)).toBeInTheDocument();
+      expect(within(dialog).getByText(/Wah hebat!/)).toBeInTheDocument();
       await user.click(within(dialog).getByRole("button", { name: index === answers.length - 1 ? "Selesai" : "Soal Berikutnya" }));
     }
     expect(within(dialog).getByRole("link", { name: /Lanjut ke Pos 2/ })).toBeInTheDocument();
@@ -162,7 +162,7 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ba" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ju" }));
     await user.click(within(dialog).getByRole("button", { name: "Periksa" }));
-    expect(within(dialog).getByText(/Hore, benar! Kalian hebat menggabungkan/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Wihh, keren banget!/)).toBeInTheDocument();
   });
 
   it("FR-06: kata sulit membuka arti; tombol Dengarkan Cerita & Mulai Misi Cerita tersedia", async () => {

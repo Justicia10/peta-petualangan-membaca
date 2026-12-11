@@ -82,3 +82,4 @@
 - Semua 20 rekaman di folder `suara/` klien dipakai di tempatnya: pembuka (sapaan, setelah klik Mulai, nama kosong, nama terisi), Peta, Petunjuk, soal & hasil Pos 1–3, misi/cerita benar/cerita salah/kuis Pos 4, sertifikat, dan remedial.
 - Kalimat yang tidak ada rekamannya (pembahasan Pos 1–3, akhir Pos 3, Pos 1 benar/salah, Pos 2 benar, pesan perasaan, izin mikrofon) tampil sebagai tulisan saja, tanpa suara sintetis.
 - Jawaban benar/salah tetap diiringi musik pendek.
+- Suara jawaban benar/salah tiap soal (Pos 1 & 2) dipotong dari rekaman klien pada jeda kalimat: `pos1Benar` = awal rekaman Pos 1 benar ("Wah hebat!"), `pos2Benar` = awal rekaman Pos 2 benar ("Wihh, keren banget!"), `pos1Salah` = awal rekaman Pos 2 salah ("Oow, masih salah."). Rekaman utuh "…Yuk klik Lanjut ke Pos 2/3!" tetap diputar setelah soal terakhir.

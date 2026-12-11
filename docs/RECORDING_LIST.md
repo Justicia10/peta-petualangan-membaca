@@ -81,7 +81,9 @@ dijelaskan di `docs/ASSET_MANIFEST.md`.
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
 | `public/audio/feedback/benar.mp3` | Hore, benar! | Suara sintetis |
+| `public/audio/guide/pos1Benar.mp3` | Wah hebat! | Rekaman klien |
 | `public/audio/guide/pos1Selesai.mp3` | Wah hebat! Yuk klik Lanjut ke Pos 2! | Rekaman klien |
+| `public/audio/guide/pos2Benar.mp3` | Wihh, keren banget! | Rekaman klien |
 | `public/audio/guide/pos2Selesai.mp3` | Wihh, keren banget! Yuk klik Lanjut ke Pos 3! | Rekaman klien |
 | `public/audio/guide/pos3Benar.mp3` | Hebat! Kalian kompak banget! | Rekaman klien |
 | `public/audio/guide/ceritaBenar.mp3` | Yey, hebat sekali! Cerita kalian sudah pas! | Rekaman klien |
@@ -91,6 +93,7 @@ dijelaskan di `docs/ASSET_MANIFEST.md`.
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
 | `public/audio/feedback/coba-lagi.mp3` | Belum tepat. Yuk, coba lagi! | Suara sintetis |
+| `public/audio/guide/pos1Salah.mp3` | Oow, masih salah. Coba dengar lagi bunyinya, lalu pilih lagi ya! | Rekaman klien |
 | `public/audio/guide/pos2Salah.mp3` | Oow, masih salah. Lihat gambarnya lagi, lalu coba pilih bareng temanmu ya! | Rekaman klien |
 | `public/audio/guide/pos3Salah.mp3` | Belum tepat nih, teman-teman. Coba baca lagi ceritanya, lalu jawab lagi ya! | Rekaman klien |
 | `public/audio/guide/ceritaSalah.mp3` | Oow, ceritanya masih kurang pas. Coba ulang lagi bareng temanmu ya! | Rekaman klien |
