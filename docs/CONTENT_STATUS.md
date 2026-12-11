@@ -77,7 +77,8 @@
 - Latar SVG per halaman (`SceneBackdrop`) tetap ada sebagai cadangan bila gambar tidak tersedia. Ilustrasi `CoverScene` dihapus karena digantikan gambar ini.
 - Judul yang berdiri langsung di atas gambar diberi papan putih (`.on-scene`) agar tetap mudah dibaca.
 
-### Suara pemandu hanya rekaman klien (11 Desember 2026)
+### Suara pemandu = 20 rekaman klien (11 Desember 2026)
 
-- Suara pemandu hanya diputar untuk kalimat yang ada rekamannya di folder `suara/` klien (14 kalimat). Kalimat naskah yang belum direkam (Pos 1 jawaban benar, Pos 1 jawaban salah, Pos 2 jawaban benar) tampil sebagai tulisan saja, tanpa suara sintetis. File `audio/guide/pos1Salah.mp3` (suara sintetis) dihapus.
+- Semua 20 rekaman di folder `suara/` klien dipakai di tempatnya: pembuka (sapaan, setelah klik Mulai, nama kosong, nama terisi), Peta, Petunjuk, soal & hasil Pos 1–3, misi/cerita benar/cerita salah/kuis Pos 4, sertifikat, dan remedial.
+- Kalimat yang tidak ada rekamannya (pembahasan Pos 1–3, akhir Pos 3, Pos 1 benar/salah, Pos 2 benar, pesan perasaan, izin mikrofon) tampil sebagai tulisan saja, tanpa suara sintetis.
 - Jawaban benar/salah tetap diiringi musik pendek.

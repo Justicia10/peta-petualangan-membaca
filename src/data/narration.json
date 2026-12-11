@@ -1,27 +1,27 @@
 {
   "sapaan": {
     "text": "Halo teman-teman! Sudah siap untuk belajar? Yuk klik Mulai!",
-    "textOnly": true
+    "recorded": true
   },
   "setelahMulai": {
     "text": "Yey, hebat! Sekarang tulis nama kamu atau nama kelompokmu ya, lalu klik Lanjut!",
-    "textOnly": true
+    "recorded": true
   },
   "namaKosong": {
     "text": "Ups, namanya belum ditulis nih! Tulis dulu ya, baru klik Lanjut!",
-    "textOnly": true
+    "recorded": true
   },
   "namaTerisi": {
     "text": "Hebat! Ayo kita mulai petualangannya!",
-    "textOnly": true
+    "recorded": true
   },
   "peta": {
     "text": "Ini Peta Petualangan kita! Kita bahas dulu, baru kerjakan misinya. Klik Pos 1 ya!",
-    "textOnly": true
+    "recorded": true
   },
   "panduan": {
     "text": "Ketuk gambar speaker kalau mau dengar penjelasannya ya. Sudah paham? Klik Kembali ke Peta!",
-    "textOnly": true
+    "recorded": true
   },
   "pos1Pembahasan": {
     "text": "Di Pos 1 ini kita bahas huruf dulu ya! Lihat, huruf b punya perut di kanan bawah seperti bola, sedangkan d perutnya di kiri bawah. Huruf p tangkainya turun ke bawah, dan q tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan ng dan ny seperti pada nga-ji dan nya-pu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya!",

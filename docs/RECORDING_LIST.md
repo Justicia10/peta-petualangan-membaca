@@ -8,10 +8,26 @@ rekam kalimatnya, simpan sebagai MP3 dengan **nama file yang sama** di `public/a
 Bunyi pendek (benar, coba lagi, tombol) dan musik latar dibuat di browser; slot file penggantinya
 dijelaskan di `docs/ASSET_MANIFEST.md`.
 
+## Pembuka
+
+| File | Kalimat yang direkam | Sumber |
+|---|---|---|
+| `public/audio/guide/sapaan.mp3` | Halo teman-teman! Sudah siap untuk belajar? Yuk klik Mulai! | Rekaman klien |
+| `public/audio/guide/setelahMulai.mp3` | Yey, hebat! Sekarang tulis nama kamu atau nama kelompokmu ya, lalu klik Lanjut! | Rekaman klien |
+| `public/audio/guide/namaKosong.mp3` | Ups, namanya belum ditulis nih! Tulis dulu ya, baru klik Lanjut! | Rekaman klien |
+
+## Pembuka (layar 2)
+
+| File | Kalimat yang direkam | Sumber |
+|---|---|---|
+| `public/audio/guide/namaTerisi.mp3` | Hebat! Ayo kita mulai petualangannya! | Rekaman klien |
+
 ## Instruksi
 
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
+| `public/audio/guide/peta.mp3` | Ini Peta Petualangan kita! Kita bahas dulu, baru kerjakan misinya. Klik Pos 1 ya! | Rekaman klien |
+| `public/audio/guide/panduan.mp3` | Ketuk gambar speaker kalau mau dengar penjelasannya ya. Sudah paham? Klik Kembali ke Peta! | Rekaman klien |
 | `public/audio/guide/pos1Soal.mp3` | Yuk dengarkan dan pilih huruf yang tepat ya! | Rekaman klien |
 | `public/audio/guide/pos2Soal.mp3` | Sekarang susun suku katanya ya! Pilih yang paling pas! | Rekaman klien |
 | `public/audio/guide/pos3Soal.mp3` | Yuk jawab pertanyaan ceritanya bareng teman kelompokmu! | Rekaman klien |
