@@ -40,7 +40,7 @@ export function MapHotspot({ station, status, recommended, area, badge }: MapHot
         aria-hidden="true"
         style={{ left: `${badge.x}%`, top: `${badge.y}%` }}
         className={cn(
-          "pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 px-2.5 py-0.5 text-[14px] font-extrabold shadow-card",
+          "pointer-events-none absolute flex -translate-x-1/2 phone:hidden -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 px-2.5 py-0.5 text-[14px] font-extrabold shadow-card",
           recommended
             ? "border-surface bg-berry-dark text-white"
             : status === "completed"

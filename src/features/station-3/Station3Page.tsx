@@ -34,10 +34,10 @@ export function Station3Page() {
       }
     >
       <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4">
-        <article aria-labelledby="judul-cerita" className="flex min-h-0 flex-col gap-2 rounded-[26px] border-4 border-ocean/40 bg-surface p-4 shadow-card">
-          <div className="flex items-center gap-3">
-            <ImageOrPlaceholder src={STORY.imageSrc} label={STORY.imageLabel} className="h-[104px] w-[208px] shrink-0" />
-            <div className="flex flex-col gap-2">
+        <article aria-labelledby="judul-cerita" className="flex min-h-0 flex-col gap-2 rounded-[26px] border-4 border-ocean/40 bg-surface p-4 shadow-card phone:p-3">
+          <div className="flex items-center gap-3 phone:flex-col phone:items-stretch">
+            <ImageOrPlaceholder src={STORY.imageSrc} label={STORY.imageLabel} className="h-[104px] w-[208px] shrink-0 phone:h-auto phone:w-full phone:aspect-[2/1]" />
+            <div className="flex min-w-0 flex-col gap-2">
               <h2 id="judul-cerita" className="text-[28px] font-black leading-tight text-ocean-dark">
                 {STORY.title}
               </h2>
@@ -53,7 +53,7 @@ export function Station3Page() {
                 >
                   {index + 1}
                 </span>
-                <p className="text-[24px] font-semibold leading-[1.5]">
+                <p className="text-[24px] font-semibold leading-[1.5] phone:text-[21px]">
                   {splitSentence(sentence, STORY.vocabulary).map((part, partIndex) =>
                     part.vocabulary ? (
                       <VocabularyPopup key={partIndex} item={part.vocabulary} text={part.text} />

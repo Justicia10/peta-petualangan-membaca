@@ -1,31 +1,32 @@
 {
   "sapaan": {
     "text": "Halo teman-teman! Sudah siap untuk belajar? Yuk klik Mulai!",
-    "recorded": true
+    "textOnly": true
   },
   "setelahMulai": {
     "text": "Yey, hebat! Sekarang tulis nama kamu atau nama kelompokmu ya, lalu klik Lanjut!",
-    "recorded": true
+    "textOnly": true
   },
   "namaKosong": {
     "text": "Ups, namanya belum ditulis nih! Tulis dulu ya, baru klik Lanjut!",
-    "recorded": true
+    "textOnly": true
   },
   "namaTerisi": {
     "text": "Hebat! Ayo kita mulai petualangannya!",
-    "recorded": true
+    "textOnly": true
   },
   "peta": {
     "text": "Ini Peta Petualangan kita! Kita bahas dulu, baru kerjakan misinya. Klik Pos 1 ya!",
-    "recorded": true
+    "textOnly": true
   },
   "panduan": {
     "text": "Ketuk gambar speaker kalau mau dengar penjelasannya ya. Sudah paham? Klik Kembali ke Peta!",
-    "recorded": true
+    "textOnly": true
   },
   "pos1Pembahasan": {
     "text": "Di Pos 1 ini kita bahas huruf dulu ya! Lihat, huruf b punya perut di kanan bawah seperti bola, sedangkan d perutnya di kiri bawah. Huruf p tangkainya turun ke bawah, dan q tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan ng dan ny seperti pada nga-ji dan nya-pu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya!",
-    "speech": "Di Pos satu ini kita bahas huruf dulu ya! Lihat, huruf be, punya perut di kanan bawah seperti bola, sedangkan de, perutnya di kiri bawah. Huruf pe, tangkainya turun ke bawah, dan ki, tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan, nga, dan nya, seperti pada ngaji, dan nyapu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya!"
+    "speech": "Di Pos satu ini kita bahas huruf dulu ya! Lihat, huruf be, punya perut di kanan bawah seperti bola, sedangkan de, perutnya di kiri bawah. Huruf pe, tangkainya turun ke bawah, dan ki, tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan, nga, dan nya, seperti pada ngaji, dan nyapu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya!",
+    "textOnly": true
   },
   "pos1Soal": {
     "text": "Yuk dengarkan dan pilih huruf yang tepat ya!",
@@ -44,7 +45,8 @@
   },
   "pos2Pembahasan": {
     "text": "Sekarang kita bahas suku kata dulu ya! Kalau huruf-huruf digabung, jadilah suku kata. Contohnya: ba digabung ju dibaca baju; cu digabung ci dibaca cuci; nga digabung ji dibaca ngaji; nya digabung pu dibaca nyapu; dan se digabung hat dibaca sehat. Klik gambarnya untuk mendengar bunyi suku katanya dulu, baru klik Mulai Misi Kata ya!",
-    "speech": "Sekarang kita bahas suku kata dulu ya! Kalau huruf-huruf digabung, jadilah suku kata. Contohnya: ba, digabung ju, dibaca baju. Cu, digabung ci, dibaca cuci. Nga, digabung ji, dibaca ngaji. Nya, digabung pu, dibaca nyapu. Dan se, digabung hat, dibaca sehat. Klik gambarnya untuk mendengar bunyi suku katanya dulu, baru klik Mulai Misi Kata ya!"
+    "speech": "Sekarang kita bahas suku kata dulu ya! Kalau huruf-huruf digabung, jadilah suku kata. Contohnya: ba, digabung ju, dibaca baju. Cu, digabung ci, dibaca cuci. Nga, digabung ji, dibaca ngaji. Nya, digabung pu, dibaca nyapu. Dan se, digabung hat, dibaca sehat. Klik gambarnya untuk mendengar bunyi suku katanya dulu, baru klik Mulai Misi Kata ya!",
+    "textOnly": true
   },
   "pos2Soal": {
     "text": "Sekarang susun suku katanya ya! Pilih yang paling pas!",
@@ -63,7 +65,8 @@
     "recorded": true
   },
   "pos3Pembahasan": {
-    "text": "Kita sampai di Kampung Cerita! Sebelum menjawab soal, baca dulu ceritanya bergantian bersama teman satu kelompokmu ya, teman yang lain menyimak. Kalau ada kata yang belum tahu artinya, klik katanya untuk melihat penjelasan, atau klik Dengarkan Cerita. Sudah paham isinya? Klik Mulai Misi Cerita ya!"
+    "text": "Kita sampai di Kampung Cerita! Sebelum menjawab soal, baca dulu ceritanya bergantian bersama teman satu kelompokmu ya, teman yang lain menyimak. Kalau ada kata yang belum tahu artinya, klik katanya untuk melihat penjelasan, atau klik Dengarkan Cerita. Sudah paham isinya? Klik Mulai Misi Cerita ya!",
+    "textOnly": true
   },
   "pos3Soal": {
     "text": "Yuk jawab pertanyaan ceritanya bareng teman kelompokmu!",
@@ -79,7 +82,8 @@
   },
   "pos3Selesai": {
     "text": "Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak! Yuk klik Lanjut ke Pos 4!",
-    "speech": "Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak! Yuk klik Lanjut ke Pos empat!"
+    "speech": "Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak! Yuk klik Lanjut ke Pos empat!",
+    "textOnly": true
   },
   "pos4Misi": {
     "text": "Sekarang ceritakan lagi isi cerita tadi pakai bahasamu sendiri ya! Kalau sudah, klik Kirim Cerita!",
@@ -106,15 +110,19 @@
     "recorded": true
   },
   "perasaanHappy": {
-    "text": "Wah, hebat sekali! Kalian membaca dengan lancar. Terus semangat, ya!"
+    "text": "Wah, hebat sekali! Kalian membaca dengan lancar. Terus semangat, ya!",
+    "textOnly": true
   },
   "perasaanLearning": {
-    "text": "Bagus! Kalian sudah mulai bisa. Sedikit latihan lagi pasti makin lancar."
+    "text": "Bagus! Kalian sudah mulai bisa. Sedikit latihan lagi pasti makin lancar.",
+    "textOnly": true
   },
   "perasaanConfused": {
-    "text": "Tidak apa-apa merasa bingung. Itu tanda kalian sedang belajar. Ayo minta bantuan guru dan coba lagi bersama!"
+    "text": "Tidak apa-apa merasa bingung. Itu tanda kalian sedang belajar. Ayo minta bantuan guru dan coba lagi bersama!",
+    "textOnly": true
   },
   "izinMikrofon": {
-    "text": "Untuk bercerita dengan suara, aplikasi perlu memakai mikrofon. Minta izin guru dulu, ya. Kalau tidak bisa, kalian boleh menulis ceritanya."
+    "text": "Untuk bercerita dengan suara, aplikasi perlu memakai mikrofon. Minta izin guru dulu, ya. Kalau tidak bisa, kalian boleh menulis ceritanya.",
+    "textOnly": true
   }
 }

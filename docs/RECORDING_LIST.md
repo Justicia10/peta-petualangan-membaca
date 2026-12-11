@@ -8,35 +8,15 @@ rekam kalimatnya, simpan sebagai MP3 dengan **nama file yang sama** di `public/a
 Bunyi pendek (benar, coba lagi, tombol) dan musik latar dibuat di browser; slot file penggantinya
 dijelaskan di `docs/ASSET_MANIFEST.md`.
 
-## Pembuka
-
-| File | Kalimat yang direkam | Sumber |
-|---|---|---|
-| `public/audio/guide/sapaan.mp3` | Halo teman-teman! Sudah siap untuk belajar? Yuk klik Mulai! | Rekaman klien |
-| `public/audio/guide/setelahMulai.mp3` | Yey, hebat! Sekarang tulis nama kamu atau nama kelompokmu ya, lalu klik Lanjut! | Rekaman klien |
-| `public/audio/guide/namaKosong.mp3` | Ups, namanya belum ditulis nih! Tulis dulu ya, baru klik Lanjut! | Rekaman klien |
-
-## Pembuka (layar 2)
-
-| File | Kalimat yang direkam | Sumber |
-|---|---|---|
-| `public/audio/guide/namaTerisi.mp3` | Hebat! Ayo kita mulai petualangannya! | Rekaman klien |
-
 ## Instruksi
 
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
-| `public/audio/guide/peta.mp3` | Ini Peta Petualangan kita! Kita bahas dulu, baru kerjakan misinya. Klik Pos 1 ya! | Rekaman klien |
-| `public/audio/guide/panduan.mp3` | Ketuk gambar speaker kalau mau dengar penjelasannya ya. Sudah paham? Klik Kembali ke Peta! | Rekaman klien |
-| `public/audio/guide/pos1Pembahasan.mp3` | Di Pos 1 ini kita bahas huruf dulu ya! Lihat, huruf b punya perut di kanan bawah seperti bola, sedangkan d perutnya di kiri bawah. Huruf p tangkainya turun ke bawah, dan q tangkainya turun dengan lengkungan berlawanan. Lalu ada huruf gandengan ng dan ny seperti pada nga-ji dan nya-pu. Ketuk kartunya dan dengarkan bunyinya dulu, baru klik Mulai Misi Bunyi ya! | Suara sintetis |
 | `public/audio/guide/pos1Soal.mp3` | Yuk dengarkan dan pilih huruf yang tepat ya! | Rekaman klien |
-| `public/audio/guide/pos2Pembahasan.mp3` | Sekarang kita bahas suku kata dulu ya! Kalau huruf-huruf digabung, jadilah suku kata. Contohnya: ba digabung ju dibaca baju; cu digabung ci dibaca cuci; nga digabung ji dibaca ngaji; nya digabung pu dibaca nyapu; dan se digabung hat dibaca sehat. Klik gambarnya untuk mendengar bunyi suku katanya dulu, baru klik Mulai Misi Kata ya! | Suara sintetis |
 | `public/audio/guide/pos2Soal.mp3` | Sekarang susun suku katanya ya! Pilih yang paling pas! | Rekaman klien |
-| `public/audio/guide/pos3Pembahasan.mp3` | Kita sampai di Kampung Cerita! Sebelum menjawab soal, baca dulu ceritanya bergantian bersama teman satu kelompokmu ya, teman yang lain menyimak. Kalau ada kata yang belum tahu artinya, klik katanya untuk melihat penjelasan, atau klik Dengarkan Cerita. Sudah paham isinya? Klik Mulai Misi Cerita ya! | Suara sintetis |
 | `public/audio/guide/pos3Soal.mp3` | Yuk jawab pertanyaan ceritanya bareng teman kelompokmu! | Rekaman klien |
 | `public/audio/guide/pos4Misi.mp3` | Sekarang ceritakan lagi isi cerita tadi pakai bahasamu sendiri ya! Kalau sudah, klik Kirim Cerita! | Rekaman klien |
 | `public/audio/guide/evaluasi.mp3` | Sekarang kerjakan soal evaluasinya, pilih gambar perasaanmu hari ini, lalu klik Lihat Skor! | Rekaman klien |
-| `public/audio/guide/izinMikrofon.mp3` | Untuk bercerita dengan suara, aplikasi perlu memakai mikrofon. Minta izin guru dulu, ya. Kalau tidak bisa, kalian boleh menulis ceritanya. | Suara sintetis |
 
 ## Huruf
 
@@ -88,7 +68,6 @@ dijelaskan di `docs/ASSET_MANIFEST.md`.
 | `public/audio/guide/pos1Selesai.mp3` | Wah hebat! Yuk klik Lanjut ke Pos 2! | Rekaman klien |
 | `public/audio/guide/pos2Selesai.mp3` | Wihh, keren banget! Yuk klik Lanjut ke Pos 3! | Rekaman klien |
 | `public/audio/guide/pos3Benar.mp3` | Hebat! Kalian kompak banget! | Rekaman klien |
-| `public/audio/guide/pos3Selesai.mp3` | Hebat sekali! Kalian sudah membaca dan berdiskusi dengan sangat kompak! Yuk klik Lanjut ke Pos 4! | Suara sintetis |
 | `public/audio/guide/ceritaBenar.mp3` | Yey, hebat sekali! Cerita kalian sudah pas! | Rekaman klien |
 
 ## Umpan balik coba lagi
@@ -107,7 +86,4 @@ dijelaskan di `docs/ASSET_MANIFEST.md`.
 | File | Kalimat yang direkam | Sumber |
 |---|---|---|
 | `public/audio/guide/berhasil.mp3` | Good job teman-teman! Nilai kalian bagus! Ini sertifikat hebat buat kalian! | Rekaman klien |
-| `public/audio/guide/perasaanHappy.mp3` | Wah, hebat sekali! Kalian membaca dengan lancar. Terus semangat, ya! | Suara sintetis |
-| `public/audio/guide/perasaanLearning.mp3` | Bagus! Kalian sudah mulai bisa. Sedikit latihan lagi pasti makin lancar. | Suara sintetis |
-| `public/audio/guide/perasaanConfused.mp3` | Tidak apa-apa merasa bingung. Itu tanda kalian sedang belajar. Ayo minta bantuan guru dan coba lagi bersama! | Suara sintetis |
 

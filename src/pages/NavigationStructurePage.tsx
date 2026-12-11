@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, ListOrdered, Lock, MousePointerClick } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { AdventureLayout } from "../components/layout/AdventureLayout";
@@ -13,6 +13,12 @@ export function NavigationStructurePage() {
   const { state } = useSession();
   const hasSession = Boolean(state.activeSession);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const select = (id: string) => {
+    setSelectedId(id);
+    // Di HP panel penjelasan ada di bawah gambar: gulir ke sana agar langsung terlihat.
+    if (window.innerWidth < 820) requestAnimationFrame(() => panel.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }));
+  };
   const selected = NAVIGATION_NODES.find((node) => node.id === selectedId) ?? null;
   const locked = selected ? selected.needsSession && !hasSession : false;
 
@@ -34,7 +40,7 @@ export function NavigationStructurePage() {
                 type="button"
                 tabIndex={-1}
                 aria-hidden="true"
-                onClick={() => setSelectedId(node.id)}
+                onClick={() => select(node.id)}
                 style={{
                   left: `${node.legendArea.left}%`,
                   top: `${node.legendArea.top}%`,
@@ -53,7 +59,7 @@ export function NavigationStructurePage() {
                 type="button"
                 aria-pressed={selectedId === node.id}
                 aria-label={`${node.code}: ${node.title}`}
-                onClick={() => setSelectedId(node.id)}
+                onClick={() => select(node.id)}
                 style={{
                   left: `${node.area.left}%`,
                   top: `${node.area.top}%`,
@@ -71,7 +77,7 @@ export function NavigationStructurePage() {
 
         <aside className="flex min-h-0 flex-col gap-3">
           <h1 className="text-[26px] font-black leading-tight text-night">Struktur Navigasi</h1>
-          <div aria-live="polite" className="flex flex-1 flex-col gap-3 rounded-card border-[3px] border-sun bg-surface p-4 shadow-card">
+          <div ref={panel} aria-live="polite" className="flex flex-1 flex-col gap-3 phone:min-h-48 rounded-card border-[3px] border-sun bg-surface p-4 shadow-card">
             {selected ? (
               <>
                 <span className="self-start rounded-full bg-grape-dark px-3 py-0.5 text-[15px] font-extrabold text-white">{selected.code}</span>

@@ -1,6 +1,9 @@
 @import "@fontsource-variable/nunito/wght.css";
 @import "tailwindcss";
 
+/* Layar HP/tablet tegak: sama dengan batas Stage (di bawah 820px tata letak mengalir, tidak diskalakan). */
+@custom-variant phone (@media (width < 820px));
+
 /* Design tokens — palet ceria ramah anak (diperbarui dari CLAUDE.md §5.2 atas permintaan pemilik). */
 @theme {
   --color-forest: #2b8a4b;

@@ -61,21 +61,21 @@ export function CoverPage() {
 
   return (
     <Stage backdrop={<CoverScene className="h-full w-full" />}>
-    <div className="relative flex h-full min-h-[680px] flex-col">
+    <div className="relative flex h-full min-h-[680px] flex-col phone:min-h-screen">
       <div className="relative z-10">
         <StorageNotice />
       </div>
-      <div className="absolute right-5 top-4 z-20 flex gap-2">
+      <div className="absolute right-5 top-4 z-20 flex gap-2 phone:static phone:justify-end phone:px-3 phone:pt-3">
         <SoundSettingsButton />
       </div>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center">
+      <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center phone:px-3 phone:pt-2">
         <div className="animate-pop-in">
           <p className="mx-auto mb-1 inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-1 text-[16px] font-extrabold text-grape-dark shadow-card">
             <Sparkles size={18} aria-hidden="true" /> {OPENING.topic}
           </p>
-          <h1 className="title-candy text-[58px] font-black leading-[1.1]">{OPENING.title}</h1>
-          <p className="mt-2 inline-block rounded-full bg-ocean-dark px-5 py-1.5 text-[20px] font-extrabold text-white shadow-[0_4px_0_#114a80]">
+          <h1 className="title-candy text-[58px] font-black leading-[1.1] phone:text-[38px]">{OPENING.title}</h1>
+          <p className="mt-2 inline-block rounded-full bg-ocean-dark px-5 py-1.5 text-[20px] font-extrabold phone:px-4 phone:text-[16px] text-white shadow-[0_4px_0_#114a80]">
             {OPENING.subtitle}
           </p>
         </div>
@@ -83,7 +83,7 @@ export function CoverPage() {
         <section className="grid w-full max-w-[980px] items-end gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <GuideBubble line={stage === "celebrate" ? "namaTerisi" : session ? "sapaan" : guide} mood={stage === "name" ? "cheer" : "wave"} size="lg" className="text-left" />
 
-          <div className="mb-4 rounded-[28px] border-4 border-surface bg-surface/95 p-5 text-left shadow-popup">
+          <div className="mb-4 rounded-[28px] border-4 border-surface bg-surface/95 p-5 text-left shadow-popup phone:mb-2 phone:p-4">
             {stage === "celebrate" && session ? (
               <div role="status" className="flex flex-col items-center gap-3 py-1 text-center animate-bounce-in">
                 <span className="text-[44px] leading-none" aria-hidden="true">
@@ -113,7 +113,7 @@ export function CoverPage() {
             ) : stage === "greet" ? (
               <div className="flex flex-col items-center gap-3 py-2 text-center">
                 <p className="text-[18px] font-bold">Siap berpetualang membaca hari ini?</p>
-                <Button size="lg" onClick={start} className="min-w-60 text-[26px]" icon={<Play size={26} aria-hidden="true" />}>
+                <Button size="lg" onClick={start} className="min-w-60 text-[26px] phone:w-full phone:min-w-0" icon={<Play size={26} aria-hidden="true" />}>
                   {OPENING.startLabel}
                 </Button>
               </div>
@@ -177,7 +177,7 @@ export function CoverPage() {
           </div>
         </section>
 
-        <footer className="mt-auto flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/90 py-2 pl-3 pr-2 shadow-card">
+        <footer className="mt-auto flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/90 py-2 pl-3 pr-2 shadow-card phone:gap-2 phone:rounded-card phone:px-3 phone:py-3">
           <span className="flex size-9 items-center justify-center rounded-full bg-berry text-white" aria-hidden="true">
             <UserRound size={20} />
           </span>

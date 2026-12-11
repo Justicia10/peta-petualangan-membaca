@@ -27,14 +27,14 @@ export function MapPage() {
 
   return (
     <AdventureLayout showMapButton={false}>
-      <div className="grid min-h-0 flex-1 grid-cols-1 min-[820px]:grid-cols-[250px_minmax(0,1fr)] gap-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 phone:flex-none phone:content-start min-[820px]:grid-cols-[250px_minmax(0,1fr)] gap-3">
         <aside className="flex min-h-0 flex-col gap-3">
           <h1 className="line-clamp-2 break-words text-[24px] font-black leading-tight text-night">
             Halo, <span className="text-orange-dark">{session?.groupName}</span>! 👋
           </h1>
           <GuideBubble line="peta" autoPlay layout="stack" />
           <ProgressIndicator value={countCompletedStations(progress)} max={STATION_ORDER.length} label="Jumlah pos selesai" caption="Pos yang sudah selesai" />
-          <div className="mt-auto flex flex-col gap-2">
+          <div className="mt-auto flex flex-col gap-2 phone:mt-0">
             {passed ? (
               <ButtonLink to={ROUTES.certificate} size="lg" variant="honey" icon={<Award size={22} aria-hidden="true" />}>
                 Lihat Sertifikat
@@ -56,7 +56,7 @@ export function MapPage() {
             </div>
           </div>
         </aside>
-        <div className="flex min-h-0 items-center">
+        <div className="flex min-h-0 items-center phone:block">
           <AdventureMap progress={progress} recommended={passed ? null : recommendedId} />
         </div>
       </div>

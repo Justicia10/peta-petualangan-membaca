@@ -131,7 +131,7 @@ export function TableOfContentsPage() {
             <Network size={18} aria-hidden="true" /> Struktur Navigasi
           </Link>
         </div>
-        <ol className="grid min-h-0 flex-1 auto-rows-fr grid-cols-1 gap-2.5 overflow-y-auto p-1 min-[820px]:grid-cols-2">
+        <ol className="grid min-h-0 flex-1 auto-rows-fr grid-cols-1 gap-2.5 overflow-y-auto p-1 phone:auto-rows-auto phone:overflow-visible min-[820px]:grid-cols-2">
           {entries.map((entry, index) => {
             const disabled = entry.needsSession && !session;
             const content = (
@@ -154,7 +154,7 @@ export function TableOfContentsPage() {
                 {entry.status && (
                   <span
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[14px] font-extrabold",
+                      "inline-flex shrink-0 items-center gap-1 rounded-full phone:ml-14 px-2.5 py-1 text-[14px] font-extrabold",
                       entry.status === "completed" ? "bg-mist text-success-dark" : "bg-cream text-muted",
                     )}
                   >
@@ -169,13 +169,13 @@ export function TableOfContentsPage() {
                   </span>
                 )}
                 {(disabled || entry.locked) && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-[14px] font-extrabold text-muted">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full phone:ml-14 bg-cream px-2.5 py-1 text-[14px] font-extrabold text-muted">
                     <Lock size={16} aria-hidden="true" /> {disabled ? "Tulis nama dulu" : "Belum terbuka"}
                   </span>
                 )}
               </>
             );
-            const base = "flex h-full items-center gap-3 rounded-card border-[3px] bg-surface px-4 py-2 shadow-card";
+            const base = "flex h-full items-center gap-3 rounded-card border-[3px] bg-surface px-4 py-2 shadow-card phone:flex-wrap phone:gap-y-1.5";
             return (
               <li key={entry.key}>
                 {disabled ? (

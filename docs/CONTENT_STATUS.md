@@ -55,3 +55,18 @@
   sesuai keterangan alur.
 - **Peta diperbesar** (kolom samping dipersempit) dan jalan setapak di ilustrasi halaman depan kini
   menapak di tanah menuju rumah.
+
+## Revisi klien 11 Desember 2026 (lanjutan)
+
+- **Suara pemandu hanya saat soal dan hasil.** Yang masih bersuara (15 kalimat): saat soal muncul,
+  jawaban benar, dan jawaban salah di Pos 1–3; misi cerita, cerita benar/salah, dan kuis evaluasi di
+  Pos 4; apresiasi sertifikat; dan pop-up remedial. Sapaan halaman depan, isian nama, peta, panduan,
+  pembahasan Pos 1–3, akhir Pos 3, pesan perasaan, dan izin mikrofon kini **tulisan saja** (`textOnly`
+  di `src/data/narration.json`, file MP3-nya dihapus). Audio materi (bunyi huruf, ejaan suku kata,
+  narasi cerita) tetap ada karena bagian dari latihan.
+- **Musik benar/salah:** bunyi pendek diganti musik singkat yang dibuat di browser: fanfar ceria
+  ±1,4 detik untuk jawaban benar, dan "wah-wah-wah-waaah" yang lucu ±1,2 detik untuk jawaban salah.
+  Suara pemandu menunggu musik selesai.
+- **Tampilan HP** (lebar < 820px, varian `phone:` di `src/styles/index.css`): header ringkas, judul pos
+  tidak terjepit, peta gambar tampil di atas daftar pos, kartu cerita & Pos 4 tidak terpotong,
+  Daftar Isi dan Petunjuk tidak meregang, dan tidak ada gulir ke samping (dicek di 360 dan 375px).
