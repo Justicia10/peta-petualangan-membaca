@@ -1,7 +1,8 @@
 /**
  * Efek suara pendek (CLIENT_REVISION CR-08, CR-09), disintesis orisinal dengan Web Audio:
- * - "success": denting ceria naik (jawaban benar),
- * - "retry":   dua nada lembut turun, tidak mengagetkan (coba lagi),
+ * - "success": "ting-ting!" lonceng ceria + kilau naik (jawaban benar) — revisi klien 11 Des 2026
+ *              meminta bunyi benar/salah yang jelas terdengar,
+ * - "retry":   "uh-oh" kartun dua nada meluncur turun (jawaban salah), jelas tapi tidak mengagetkan,
  * - "pop":     bunyi "pop" memantul yang halus untuk tombol.
  * Jika klien menyediakan file (lihat assetManifest SFX_FILES), file itu dipakai sebagai gantinya.
  * Efek sejenis tidak bertumpuk: efek baru menghentikan efek sebelumnya.
@@ -52,7 +53,7 @@ export class SoundEffects {
     if (!ctx) return { stop: () => undefined };
     void ctx.resume?.();
     const out = ctx.createGain();
-    out.gain.value = name === "pop" ? 0.16 : 0.22;
+    out.gain.value = name === "pop" ? 0.16 : name === "success" ? 0.3 : 0.34;
     out.connect(ctx.destination);
     const t = ctx.currentTime + 0.01;
     const nodes: OscillatorNode[] = [];
@@ -73,15 +74,19 @@ export class SoundEffects {
     };
 
     if (name === "success") {
-      // C6 – E6 – G6 – C7: naik cepat seperti lonceng ceria.
-      [1046.5, 1318.5, 1568, 2093].forEach((f, i) => {
-        tone(f, t + i * 0.085, 0.55, "sine", 0.7);
-        tone(f * 2, t + i * 0.085, 0.25, "sine", 0.12);
+      // "Ting-ting!": dua denting lonceng (E6, A6), lalu kilau arpeggio naik C7–E7–G7.
+      [1318.5, 1760].forEach((f, i) => {
+        tone(f, t + i * 0.13, 0.6, "sine", 0.8);
+        tone(f * 2.01, t + i * 0.13, 0.3, "sine", 0.18);
+        tone(f * 3, t + i * 0.13, 0.15, "triangle", 0.08);
       });
+      [2093, 2637, 3136].forEach((f, i) => tone(f, t + 0.3 + i * 0.06, 0.35, "sine", 0.25));
     } else if (name === "retry") {
-      // Dua nada lembut turun (G4 → E4), gelombang segitiga yang hangat.
-      tone(392, t, 0.28, "triangle", 0.55);
-      tone(329.6, t + 0.2, 0.42, "triangle", 0.5);
+      // "Uh-oh": dua nada kartun yang meluncur turun (A4→G4, lalu E4→C4).
+      tone(440, t, 0.22, "triangle", 0.75, 392);
+      tone(440, t, 0.22, "square", 0.08, 392);
+      tone(329.6, t + 0.24, 0.42, "triangle", 0.75, 247);
+      tone(329.6, t + 0.24, 0.42, "square", 0.08, 247);
     } else {
       // "Pop" memantul: nada naik cepat lalu pantulan kecil.
       tone(420, t, 0.09, "sine", 0.9, 880);

@@ -2,6 +2,8 @@ export const ROUTES = {
   cover: "/",
   map: "/peta",
   guide: "/panduan",
+  /** L-03: Daftar Isi. */
+  contents: "/daftar-isi",
   station: (slug: string) => `/pos/${slug}`,
   certificate: "/sertifikat",
   /** Rute lama "Tentang Pengembang", kini dialihkan ke tab Profil. */

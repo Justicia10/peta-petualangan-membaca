@@ -1,4 +1,4 @@
-import { Map, Users } from "lucide-react";
+import { ListOrdered, Map, Users } from "lucide-react";
 import { Link } from "react-router";
 import { ROUTES } from "../../app/routes";
 import { useSession } from "../../hooks/useSession";
@@ -35,6 +35,9 @@ export function AdventureHeader({ showMapButton = true, showReaderTurn = false }
         )}
         <div className="ml-auto flex flex-wrap items-center gap-2">
           {showReaderTurn && session && <ReaderTurn compact />}
+          <ButtonLink to={ROUTES.contents} variant="secondary" icon={<ListOrdered size={20} aria-hidden="true" />}>
+            Daftar Isi
+          </ButtonLink>
           <SoundSettingsButton />
           {showMapButton && session && (
             <ButtonLink to={ROUTES.map} variant="primary" icon={<Map size={20} aria-hidden="true" />}>

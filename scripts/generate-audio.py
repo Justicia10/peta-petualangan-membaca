@@ -71,7 +71,13 @@ CLIPS: dict[str, tuple[str, str, tuple[str, str]]] = {
     "feedback/coba-lagi.mp3": ("Belum tepat. Yuk, coba lagi!", NORMAL, GUIDE_VOICE),
 }
 
+# Kalimat bertanda "textOnly" hanya tampil sebagai teks (tidak ada audionya).
+# Kalimat bertanda "recorded" sudah memakai rekaman suara dari klien (Desember 2026) dan
+# TIDAK PERNAH ditimpa oleh script ini, juga dengan --force.
+RECORDED = {key for key, entry in NARRATION.items() if entry.get("recorded")}
 for key, entry in NARRATION.items():
+    if entry.get("textOnly"):
+        continue
     CLIPS[f"guide/{key}.mp3"] = (entry.get("speech", entry["text"]), NORMAL, GUIDE_VOICE)
 for letter, text in LETTERS.items():
     CLIPS[f"letters/{letter}.mp3"] = (text, SLOW if len(text) < 4 else NORMAL, PRONUNCIATION_VOICE)
@@ -86,6 +92,7 @@ CATEGORY = {
     "peta": "Instruksi", "panduan": "Instruksi", "izinMikrofon": "Instruksi",
     "pos1Pembahasan": "Instruksi", "pos2Pembahasan": "Instruksi", "pos3Pembahasan": "Instruksi",
     "pos4Misi": "Instruksi", "evaluasi": "Instruksi",
+    "pos1Soal": "Instruksi", "pos2Soal": "Instruksi", "pos3Soal": "Instruksi",
     "pos1Benar": "Umpan balik benar", "pos2Benar": "Umpan balik benar", "pos3Benar": "Umpan balik benar",
     "ceritaBenar": "Umpan balik benar", "pos1Selesai": "Umpan balik benar", "pos2Selesai": "Umpan balik benar",
     "pos3Selesai": "Umpan balik benar",
@@ -115,10 +122,10 @@ def write_recording_list() -> None:
     lines = [
         "# Daftar Rekaman Suara Anak",
         "",
-        "Dibuat otomatis oleh `scripts/generate-audio.py`. Saat ini semua file berisi **suara sintetis sementara**",
-        "(penutur asli Indonesia, nada dinaikkan). Untuk memakai suara anak asli: rekam setiap kalimat di bawah",
-        "(dengan izin orang tua/wali), simpan sebagai MP3 dengan **nama file yang sama** di `public/audio/`,",
-        "lalu build ulang. Tidak perlu mengubah kode.",
+        "Dibuat otomatis oleh `scripts/generate-audio.py`. Kolom **Sumber** menunjukkan apakah file sudah",
+        "memakai **rekaman klien** (dikirim 10 Desember 2026, tidak akan ditimpa script) atau masih",
+        "**suara sintetis sementara** (penutur asli Indonesia, nada dinaikkan). Untuk mengganti suara sintetis:",
+        "rekam kalimatnya, simpan sebagai MP3 dengan **nama file yang sama** di `public/audio/`, lalu build ulang.",
         "",
         "Bunyi pendek (benar, coba lagi, tombol) dan musik latar dibuat di browser; slot file penggantinya",
         "dijelaskan di `docs/ASSET_MANIFEST.md`.",
@@ -128,12 +135,13 @@ def write_recording_list() -> None:
         rows = [(rel, text) for rel, (text, _r, _v) in CLIPS.items() if category(rel) == group]
         if not rows:
             continue
-        lines += [f"## {group}", "", "| File | Kalimat yang direkam |", "|---|---|"]
+        lines += [f"## {group}", "", "| File | Kalimat yang direkam | Sumber |", "|---|---|---|"]
         for rel, text in rows:
             display = text
             if rel.startswith("guide/"):
                 display = NARRATION[rel[6:-4]]["text"]
-            lines.append(f"| `public/audio/{rel}` | {display} |")
+            source = "Rekaman klien" if rel.startswith("guide/") and rel[6:-4] in RECORDED else "Suara sintetis"
+            lines.append(f"| `public/audio/{rel}` | {display} | {source} |")
         lines.append("")
     newline = chr(10)
     (ROOT_DIR / "docs" / "RECORDING_LIST.md").write_text(newline.join(lines) + newline, encoding="utf-8")
@@ -144,6 +152,8 @@ async def main(force: bool) -> None:
     made = 0
     for rel, (text, rate, (voice, pitch)) in CLIPS.items():
         target = AUDIO / rel
+        if rel.startswith("guide/") and rel[6:-4] in RECORDED:
+            continue
         if target.exists() and not force:
             continue
         target.parent.mkdir(parents=True, exist_ok=True)

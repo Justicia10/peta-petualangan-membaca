@@ -9,6 +9,7 @@ import { CoverPage } from "../pages/CoverPage";
 import { GuidePage } from "../pages/GuidePage";
 import { MapPage } from "../pages/MapPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
+import { TableOfContentsPage } from "../pages/TableOfContentsPage";
 import { RequireSession } from "./RequireSession";
 import { ROUTES } from "./routes";
 
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path={ROUTES.developer} element={<Navigate to={ROUTES.profile} replace />} />
         <Route path={ROUTES.map} element={guarded(<MapPage />)} />
         <Route path={ROUTES.guide} element={<GuidePage />} />
+        <Route path={ROUTES.contents} element={<TableOfContentsPage />} />
         <Route path={ROUTES.station("gerbang-huruf")} element={guarded(<Station1Page />)} />
         <Route path={ROUTES.station("hutan-suku-kata")} element={guarded(<Station2Page />)} />
         <Route path={ROUTES.station("kampung-cerita")} element={guarded(<Station3Page />)} />

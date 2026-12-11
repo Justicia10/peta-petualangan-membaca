@@ -12,13 +12,13 @@ describe("L-01 Pembuka & identitas", () => {
     expect(screen.getByText(/NIM 24060072/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Petunjuk & Informasi" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Pengaturan Suara/ })).toBeInTheDocument();
-    expect(screen.getByText(/Halo teman-teman! Sudah siap mau belajar/)).toBeInTheDocument();
+    expect(screen.getByText(/Halo teman-teman! Sudah siap untuk belajar/)).toBeInTheDocument();
   });
 
   it("TC-001: klik Mulai lalu Lanjut dengan nama kosong menampilkan pengingat", async () => {
     const { user } = renderApp("/");
     await user.click(screen.getByRole("button", { name: "Mulai" }));
-    expect(screen.getByText(/Yeay, kalian hebat! Semangat sekali!/)).toBeInTheDocument();
+    expect(screen.getByText(/Yey, hebat! Sekarang tulis nama/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Lanjut" }));
     expect(screen.getByRole("alert")).toHaveTextContent(/belum tertulis/);
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
@@ -32,7 +32,7 @@ describe("L-01 Pembuka & identitas", () => {
     await user.type(screen.getByRole("textbox", { name: "Anggota 2" }), "Budi");
     await user.click(screen.getByRole("button", { name: "Lanjut" }));
     // CR-07: layar perayaan berbahasa Indonesia, teks sama dengan suara pemandu.
-    expect(screen.getByRole("status")).toHaveTextContent("Yeay, kalian hebat! Regu kalian sudah siap memulai petualangan membaca!");
+    expect(screen.getByRole("status")).toHaveTextContent("Hebat! Ayo kita mulai petualangannya!");
     await user.click(screen.getByRole("button", { name: "Buka Peta Petualangan" }));
     expect(screen.getByRole("heading", { name: /Halo, Regu Pelangi/ })).toBeInTheDocument();
     const stored = readStored();
@@ -131,7 +131,7 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
     await user.click(screen.getByRole("button", { name: "Mulai Misi Bunyi" }));
     const dialog = screen.getByRole("dialog");
     await user.click(within(dialog).getByRole("button", { name: "d" }));
-    expect(within(dialog).getByText(/Belum tepat. Yuk, coba lagi!/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Masih kurang tepat nih. Coba dengar lagi bunyinya/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
 
     const answers = ["b", "d", "p", "q", "a", "ng", "ny"];
@@ -155,7 +155,7 @@ describe("Pos 1–3: pembahasan lalu misi", () => {
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ju" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ba" }));
     await user.click(within(dialog).getByRole("button", { name: "Periksa" }));
-    expect(within(dialog).getByText(/Susunannya belum tepat. Yuk, coba lagi!/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Oow, masih salah. Lihat gambarnya lagi/)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: "Coba Lagi" }));
     await user.click(within(dialog).getByRole("button", { name: "Suku kata ci" }));
     await user.click(within(dialog).getByRole("button", { name: "Hapus Satu" }));
@@ -202,12 +202,12 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     expect(screen.getByRole("button", { name: "Kirim Cerita" })).toBeDisabled();
     await user.type(box, "Dina bangun pagi lalu main.");
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
-    expect(screen.getByText(/Ceritanya sudah bagus! Yuk, tambahkan/)).toBeInTheDocument();
+    expect(screen.getByText(/Oow, ceritanya masih kurang pas/)).toBeInTheDocument();
     expect(screen.getByText(/Dina bangun pagi.*Coba tambahkan bagian "Dina mencuci tangan dengan sabun"/)).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Misi 2/ })).toBeDisabled();
     await user.type(box, " Dina mencuci tangan pakai sabun. Ibu menyapu halaman.");
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
-    expect(screen.getByText(/Hore, hebat sekali! Cerita kalian sudah sesuai/)).toBeInTheDocument();
+    expect(screen.getByText(/Yey, hebat sekali! Cerita kalian sudah pas/)).toBeInTheDocument();
     expect(readStored().progress?.retellText).toMatch(/Ibu menyapu halaman/);
     // Papan diringkas: cerita tampil, kotak tulisan disembunyikan, langkah berikutnya terlihat.
     expect(screen.queryByLabelText(/Cerita kelompok/)).toBeNull();
@@ -262,7 +262,7 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
       await user.type(box, " lalu mencuci tangan dengan sabun dan ibu menyapu");
       expect(box).toHaveValue("Dina bangun pagi lalu mencuci tangan dengan sabun dan ibu menyapu");
       await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
-      expect(screen.getByText(/Hore, hebat sekali!/)).toBeInTheDocument();
+      expect(screen.getByText(/Yey, hebat sekali!/)).toBeInTheDocument();
     });
   });
 
@@ -310,5 +310,24 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     renderApp("/tidak-ada");
     expect(screen.getByRole("heading", { name: /jalannya tidak ditemukan/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ke Halaman Depan" })).toBeInTheDocument();
+  });
+});
+
+describe("L-03 Daftar Isi", () => {
+  it("tanpa sesi: halaman informasi terbuka, peta & pos terkunci sampai nama ditulis", () => {
+    renderApp("/daftar-isi");
+    expect(screen.getByRole("heading", { name: "Daftar Isi" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Halaman Pembuka/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /CP, TP & ITP/ })).toHaveAttribute("href", expect.stringContaining("/panduan?tab=tujuan"));
+    expect(screen.queryByRole("link", { name: /Menu utama dan jalur/ })).not.toBeInTheDocument();
+    expect(screen.getAllByText("Tulis nama dulu")).toHaveLength(6);
+  });
+
+  it("dengan sesi: semua pos bisa dibuka dan statusnya terlihat", () => {
+    seedSession({ completeAll: true });
+    renderApp("/daftar-isi");
+    expect(screen.getByRole("link", { name: /Pos 1: Gerbang Huruf/ })).toHaveAttribute("href", expect.stringContaining("/pos/gerbang-huruf"));
+    expect(screen.getAllByText("Selesai")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: /Daftar Isi/ })).toBeInTheDocument();
   });
 });

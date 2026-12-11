@@ -27,3 +27,21 @@
 5. **Identitas:** cukup Nama Siswa/Nama Kelompok (wajib). Nama anggota opsional (maks. 5) untuk fitur giliran membaca.
 6. **Profil (CR-02):** halaman "Tentang Pengembang" lama digabung ke tab **Profil** di Petunjuk & Informasi. Biodata/peran/tujuan yang sebelumnya disusun pengembang dihapus karena tidak diberikan klien. Isi `role`, `bio`, `avatar`, `institution` di `src/config/siteConfig.ts` bila sudah tersedia (foto di `public/assets/ui/`). Tanpa foto tampil inisial.
 7. Huruf mirip memakai b, p, d, q (indikator & storyboard).
+
+## Revisi klien 11 Desember 2026
+
+- **Suara pemandu:** 20 kalimat kini memakai rekaman dari klien (video WhatsApp 10 Des 2026, suara
+  diambil dan dinormalkan ke MP3). Teks di layar disamakan dengan isi rekaman. Daftar lengkap dan
+  sumber tiap file ada di `docs/RECORDING_LIST.md` (kolom **Sumber**); `scripts/generate-audio.py`
+  tidak akan menimpa rekaman klien.
+- **Kalimat baru "saat pertanyaan muncul":** `pos1Soal`, `pos2Soal`, `pos3Soal`, diputar saat misi dibuka.
+- **Masih suara sintetis** (belum ada rekaman): pembahasan Pos 1–3, `pos1Salah` (teks baru dari naskah
+  klien), `pos3Selesai`, tiga pesan perasaan, dan `izinMikrofon`. Dua voice note WhatsApp (±32 dan ±37
+  detik) tidak dipakai sesuai arahan pemilik proyek.
+- **Pujian per soal Pos 1 & Pos 2** (`pos1Benar`, `pos2Benar`) kini hanya teks + bunyi "benar", karena
+  rekaman klien untuk Pos 1/2 berisi ajakan "Lanjut ke Pos berikutnya" dan dipakai di akhir misi.
+- **Bunyi benar/salah:** "ting-ting!" ceria untuk jawaban benar dan "uh-oh" kartun untuk jawaban salah,
+  disintesis di browser (tetap bisa diganti file klien lewat slot di `assetManifest`).
+- **Daftar Isi (L-03):** halaman baru `#/daftar-isi`, tombolnya ada di header dan di halaman depan.
+- **Halaman depan:** latar memakai gambar "Visualisasi Peta Konsep" dari klien
+  (`public/assets/world/cover-peta-konsep.jpg`).

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, RotateCcw, Users } from "lucide-react";
 import { AudioButton } from "../../components/audio/AudioButton";
 import { FeedbackPanel } from "../../components/feedback/FeedbackPanel";
@@ -12,6 +12,8 @@ import type { ChoiceQuestion, NarrationKey } from "../../types/content";
 import { isChoiceCorrect } from "../../utils/answers";
 
 export interface QuizVoice {
+  /** Diputar sekali saat misi dibuka (naskah "Saat Pertanyaan Muncul"). */
+  intro?: NarrationKey;
   correct: NarrationKey;
   incorrect: NarrationKey;
   complete: NarrationKey;
@@ -49,6 +51,10 @@ export function ChoiceQuiz({
 
   const speak = (key: NarrationKey) => audio.play(guideLine(key).audioSrc, `guide:${key}`, "effect");
   const answerFeedback = useAnswerFeedback();
+
+  useEffect(() => {
+    if (voice.intro) audio.play(guideLine(voice.intro).audioSrc, `guide:${voice.intro}`, "effect");
+  }, [audio, voice.intro]);
 
   if (finished) {
     return (

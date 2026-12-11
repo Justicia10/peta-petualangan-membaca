@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
-import { ArrowRight, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
+import { ArrowRight, ListOrdered, Play, Sparkles, UserRound, UsersRound } from "lucide-react";
 import { ROUTES } from "../app/routes";
 import { SoundSettingsButton } from "../components/audio/SoundToggle";
 import { GuideBubble } from "../components/guide/GuideBubble";
-import { CoverScene } from "../components/illustrations/CoverScene";
+import { CoverImage } from "../components/illustrations/CoverImage";
 import { Stage } from "../components/layout/Stage";
 import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
@@ -60,7 +60,7 @@ export function CoverPage() {
   };
 
   return (
-    <Stage backdrop={<CoverScene className="h-full w-full" />}>
+    <Stage backdrop={<CoverImage />}>
     <div className="relative flex h-full min-h-[680px] flex-col">
       <div className="relative z-10">
         <StorageNotice />
@@ -70,7 +70,7 @@ export function CoverPage() {
       </div>
 
       <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center gap-3 px-6 pb-4 pt-6 text-center">
-        <div className="animate-pop-in">
+        <div className="animate-pop-in rounded-[32px] border-4 border-surface bg-surface/95 px-10 pb-4 pt-3 shadow-popup">
           <p className="mx-auto mb-1 inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-1 text-[16px] font-extrabold text-grape-dark shadow-card">
             <Sparkles size={18} aria-hidden="true" /> {OPENING.topic}
           </p>
@@ -193,6 +193,12 @@ export function CoverPage() {
             className="rounded-full bg-grape-dark px-4 py-1.5 text-[15px] font-extrabold text-white shadow-[0_3px_0_#45289c] hover:brightness-110"
           >
             Petunjuk & Informasi
+          </Link>
+          <Link
+            to={ROUTES.contents}
+            className="inline-flex items-center gap-1.5 rounded-full bg-ocean-dark px-4 py-1.5 text-[15px] font-extrabold text-white shadow-[0_3px_0_#114a80] hover:brightness-110"
+          >
+            <ListOrdered size={16} aria-hidden="true" /> Daftar Isi
           </Link>
         </footer>
       </main>

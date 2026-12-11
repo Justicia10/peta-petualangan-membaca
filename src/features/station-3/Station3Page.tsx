@@ -91,7 +91,7 @@ export function Station3Page() {
       <Modal open={quizOpen} title="Misi Cerita: Soal Cerita" onClose={() => setQuizOpen(false)} accent="sky" size="lg">
         <ChoiceQuiz
           questions={STORY.questions}
-          voice={{ correct: "pos3Benar", incorrect: "pos3Salah", complete: "pos3Selesai" }}
+          voice={{ intro: "pos3Soal", correct: "pos3Benar", incorrect: "pos3Salah", complete: "pos3Selesai" }}
           tone="sky"
           onWrongAnswer={() => recordAttempt(STATION)}
           onComplete={() => completeActivity(STATION, "s3-misi-cerita")}
