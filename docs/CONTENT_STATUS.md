@@ -99,11 +99,9 @@
 
 - Foto dari klien dipasang di `public/assets/ui/pengembang.jpg` (400×400, dipotong persegi dari foto asli, latar atas diperpanjang sedikit agar kepala tidak terpotong di bingkai bulat). Dipakai di tab Profil (Petunjuk & Informasi) dan di bagian "Dikembangkan oleh" halaman depan. Diatur lewat `siteConfig.owner.avatar`.
 
-### Revisi klien 18 Desember 2026: latar tenang & peta jalur baru
+### Revisi klien 18 Desember 2026: peta jalur & latar baru
 
-- **Latar semua halaman**: gambar danau (`latar-danau.jpg`) dihapus karena terasa "pusing" bagi anak. Diganti latar SVG tenang (`SceneBackdrop`): gradasi langit pucat, dua awan samar, bukit landai pucat; tanpa gerak dan tanpa pohon/batu/bunga. Nuansa warna bukit sedikit mengikuti tema pos.
-- **Peta Petualangan**: gambar peta konsep (`peta-konsep.jpg`, banyak tulisan kecil) diganti gambar jalur empat pos dari klien (`public/assets/world/peta-pos.webp`). Latar hitam gambar asli dibuat transparan lalu dipotong.
-  - Lingkaran nomor pos menjadi tombol bulat besar; pos berikutnya diberi cincin kuning tetap (tanpa animasi berkedip), pos selesai diberi centang hijau.
-  - Papan nama di gambar ditimpa papan HTML berisi nama pos dari aplikasi dan status bertulisan ("Ayo ke sini!", "Dikerjakan", "✓ Selesai"). Gambar klien menulis Pos 2 "Hutan Huruf", sedangkan materi dan semua halaman memakai "Hutan Suku Kata"; papan HTML memakai "Hutan Suku Kata" agar konsisten.
-  - Di HP, daftar pos di bawah peta memakai warna nomor yang sama dengan peta.
-- **Halaman depan**: pratinjau peta jalur (tanpa tombol) mengisi ruang kosong di bawah kartu, supaya anak langsung melihat empat pos yang akan dijelajahi.
+- **Latar semua halaman**: `public/assets/world/latar-danau.jpg` diganti gambar baru dari klien (danau dan rumah, tanpa jalan setapak). Halaman depan tidak diubah selain gambar latarnya.
+- **Peta Petualangan**: gambar peta konsep diganti jalur empat pos dari klien (`public/assets/world/peta-pos.webp`, latar hitam dibuat transparan) yang diletakkan langsung di atas gambar latar.
+  - Lingkaran nomor adalah tombol; pos berikutnya diberi cincin kuning, pos selesai diberi centang hijau, dan status ditulis di papan nama.
+  - Gambar klien menulis Pos 2 "Hutan Huruf"; papan nama memakai "Hutan Suku Kata" agar sama dengan materi.

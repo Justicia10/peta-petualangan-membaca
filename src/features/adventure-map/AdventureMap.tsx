@@ -4,7 +4,7 @@ import { MAP_IMAGE_SIZE, MAP_IMAGE_SPOTS, MAP_POSITIONS } from "../../data/mapPo
 import { STATION_ORDER, STATIONS } from "../../data/stations";
 import type { LearningProgress, StationId } from "../../types/session";
 import { getStationStatus } from "../../utils/progress";
-import { MapHotspot, MapLabel } from "./MapHotspot";
+import { MapHotspot } from "./MapHotspot";
 import { MapLocation } from "./MapLocation";
 import { Link } from "react-router";
 import { cn } from "../../utils/cn";
@@ -21,7 +21,7 @@ export function AdventureMap({ progress, recommended }: AdventureMapProps) {
       {MAP_IMAGE ? (
         <nav
           aria-label="Peta empat pos"
-          className="w-full rounded-popup border-4 border-white bg-linear-to-b from-[#e6f4ff] to-[#edf8e7] p-[1.5%] shadow-card phone:rounded-card"
+          className="w-full"
         >
           <div className="@container relative w-full" style={{ aspectRatio: `${MAP_IMAGE_SIZE.width} / ${MAP_IMAGE_SIZE.height}` }}>
             <img
@@ -89,22 +89,5 @@ export function AdventureMap({ progress, recommended }: AdventureMapProps) {
         </ol>
       </nav>
     </>
-  );
-}
-
-/** Pratinjau peta jalur tanpa tombol (dekorasi halaman depan); papan nama tetap memakai nama pos aplikasi. */
-export function JourneyMapPreview({ className }: { className?: string }) {
-  if (!MAP_IMAGE) return null;
-  return (
-    <div
-      aria-hidden="true"
-      className={cn("@container relative", className)}
-      style={{ aspectRatio: `${MAP_IMAGE_SIZE.width} / ${MAP_IMAGE_SIZE.height}` }}
-    >
-      <img src={MAP_IMAGE} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none" />
-      {STATION_ORDER.map((id) => (
-        <MapLabel key={id} title={STATIONS[id].shortTitle} number={STATIONS[id].number} spot={MAP_IMAGE_SPOTS[id]} />
-      ))}
-    </div>
   );
 }

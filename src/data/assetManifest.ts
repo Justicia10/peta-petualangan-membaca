@@ -40,6 +40,8 @@ export const PLANNED_AUDIO = {
  * dihapus menjadi transparan; papan nama dan status ditimpa label HTML (lihat MAP_IMAGE_SPOTS).
  */
 const MAP_IMAGE_PATH = "assets/world/peta-pos.webp";
+/** Latar bersama semua halaman: danau & rumah tanpa jalan setapak, dari klien (18 Desember 2026). */
+const BACKGROUND_IMAGE_PATH = "assets/world/latar-danau.jpg";
 /** Gambar "Struktur Navigasi Media" dari klien (Desember 2026). */
 const NAVIGATION_IMAGE_PATH = "assets/world/struktur-navigasi.jpg";
 
@@ -61,10 +63,12 @@ export const AVAILABLE_ASSETS: ReadonlySet<string> = new Set<string>([
   ...VOCABULARY.map(PLANNED_IMAGES.vocabulary),
   MAP_IMAGE_PATH,
   NAVIGATION_IMAGE_PATH,
+  BACKGROUND_IMAGE_PATH,
 ]);
 
 export const MAP_IMAGE = imageAsset(MAP_IMAGE_PATH);
 export const NAVIGATION_IMAGE = imageAsset(NAVIGATION_IMAGE_PATH);
+export const BACKGROUND_IMAGE = imageAsset(BACKGROUND_IMAGE_PATH);
 
 /**
  * Slot aset dari klien yang BELUM tersedia (CLIENT_REVISION §3). Selama file belum didaftarkan

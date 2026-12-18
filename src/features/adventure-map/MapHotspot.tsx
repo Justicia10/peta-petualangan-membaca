@@ -94,19 +94,3 @@ export function MapHotspot({ station, status, recommended, spot }: MapHotspotPro
     </>
   );
 }
-
-/** Papan nama statis (tanpa tautan/status) untuk pratinjau peta. */
-export function MapLabel({ title, number, spot }: { title: string; number: number; spot: Spot }) {
-  const { label, color } = spot;
-  return (
-    <span
-      style={{ left: `${label.x}%`, top: `${label.y}%`, minWidth: `${label.w}%`, minHeight: `${label.h}%`, borderColor: color }}
-      className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-[1.3cqw] border-[0.4cqw] bg-white px-[1.2cqw] py-[0.4cqw] text-center"
-    >
-      <span className="whitespace-nowrap text-[2.35cqw] font-extrabold leading-tight text-night">{title}</span>
-      <span style={{ color }} className="whitespace-nowrap text-[1.8cqw] font-extrabold leading-tight">
-        Pos {number}
-      </span>
-    </span>
-  );
-}
