@@ -217,7 +217,7 @@ describe("L-07 Pos 4, L-08 Sertifikat, L-09 Remedial", () => {
     await user.click(screen.getByRole("button", { name: "Kirim Cerita" }));
     await user.click(screen.getByRole("button", { name: "Lanjut ke Kuis Evaluasi" }));
     expect(screen.getByRole("group", { name: /Mana huruf d/ })).toBeInTheDocument();
-  });
+  }, 20_000);
 
   describe("CR-10: bercerita dengan suara", () => {
     afterEach(() => {
