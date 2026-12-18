@@ -10,6 +10,7 @@ import { StorageNotice } from "../components/layout/StorageNotice";
 import { Button } from "../components/ui/Button";
 import { ConfirmationDialog } from "../components/ui/ConfirmationDialog";
 import { guideLine } from "../data/assetManifest";
+import { JourneyMapPreview } from "../features/adventure-map/AdventureMap";
 import { siteConfig } from "../config/siteConfig";
 import { OPENING } from "../data/journey";
 import { useAudioManager } from "../hooks/useAudio";
@@ -182,6 +183,13 @@ export function CoverPage() {
             )}
           </div>
         </section>
+
+        {/* Pratinjau jalur empat pos (gambar peta klien) di ruang kosong halaman depan. */}
+        {stage !== "name" && (
+          <div className="flex min-h-24 w-full flex-1 items-center justify-center phone:min-h-0 phone:flex-none">
+            <JourneyMapPreview className="h-full max-h-[230px] max-w-full phone:h-auto phone:w-full" />
+          </div>
+        )}
 
         <footer className="mt-auto flex flex-wrap items-center justify-center gap-3 rounded-full bg-surface/90 py-2 pl-3 pr-2 shadow-card phone:gap-2 phone:rounded-card phone:px-3 phone:py-3">
           {siteConfig.owner.avatar ? (

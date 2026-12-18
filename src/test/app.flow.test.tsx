@@ -63,7 +63,7 @@ describe("L-02 Peta & L-03 Panduan", () => {
     const map = screen.getByRole("navigation", { name: "Peta empat pos" });
     const links = within(map).getAllByRole("link");
     expect(links).toHaveLength(4);
-    expect(links[0]).toHaveAccessibleName(/Pos 1.*Belum dimulai.*Disarankan/);
+    expect(links[0]).toHaveAccessibleName(/Pos 1.*Belum dimulai.*Ayo ke sini/);
     expect(screen.getByRole("link", { name: "Mulai Pos 1" })).toBeInTheDocument();
     expect(screen.getByText("Pos yang sudah selesai")).toBeInTheDocument();
     await user.click(within(map).getByRole("link", { name: /Pos 3/ }));
